@@ -44,5 +44,3 @@ export const WindowBorder = ({
     </div>
   );
 };
-
-export default WindowBorder;

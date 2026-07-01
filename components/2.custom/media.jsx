@@ -8,19 +8,6 @@ const RATIO = {
   wide: "aspect-wide",
 };
 
-export const MediaVideo = ({ src, ratio = "wide", className }) => (
-  <div className={cn("relative overflow-hidden", RATIO[ratio], className)}>
-    <video
-      src={src}
-      autoPlay
-      loop
-      muted
-      playsInline
-      className="h-full w-full object-cover"
-    />
-  </div>
-);
-
 export const MediaStatic = ({
   src,
   alt = "",

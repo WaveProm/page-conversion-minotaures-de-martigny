@@ -1,12 +1,8 @@
 "use client"; // créer un îlot
 
-import { useState } from "react";
-
 import { WindowBorder } from "@/components/2.custom/windowBorder";
 
 export const InscriptionForm = ({ onClose }) => {
-  //const [close, setClose] = useState(false);
-  //const onSubmit = () => {};
 
   return (
     <WindowBorder asChild variant="light">

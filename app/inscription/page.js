@@ -1,5 +1,4 @@
 import { InscriptionForm } from "@/components/2.custom/inscriptionForm";
-import { Form } from "radix-ui";
 
 // Route d'apercu isolee (etape 1) : le formulaire seul, cadre a une largeur mobile,
 // dans une coque qui simule le futur dialog / drawer. Aucun branchement au CTA encore.

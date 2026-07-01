@@ -67,9 +67,6 @@ const Page = () => {
             </FrostedCard>
 
             <WidgetGoogleHero note={5} avis={13} />
-            {/*         <p className="col-span-12 mt-xs text-cap text-white/70">
-              Depuis 2008 · membre SBSF · membre Swiss Olympic
-            </p>*/}
 
             <FrostedCard>
               <p className="text-white text-body">

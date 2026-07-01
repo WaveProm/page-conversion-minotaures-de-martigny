@@ -46,5 +46,3 @@ export const CTA = ({
     </button>
   );
 };
-
-export default { CTA, CTAIcon, CTAWrap };
