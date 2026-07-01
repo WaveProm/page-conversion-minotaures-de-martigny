@@ -1,0 +1,412 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.04);
+  --shadow-s: 0 4px 10px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-m: 0 12px 32px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.08);
+  --shadow-l: 0px 10px 30px rgb(0 0 0 / 0.05);
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  --text-display: clamp(3rem, 1.5rem + 5vw, 5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
+
+  --text-h1: clamp(2.5rem, 2.23rem + 1.2vw, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--font-weight: 500;
+
+  --text-h2: clamp(1.75rem, 1.62rem + 0.6vw, 2rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--font-weight: 500;
+
+  --text-h3: clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--font-weight: 500;
+
+  --text-sub: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --text-sub--line-height: 1.4;
+  --text-sub--font-weight: 500;
+
+  --text-body: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --text-body--line-height: 1.4;
+
+  --text-cap: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-cap--line-height: 1.4;
+
+  --container-content: 75rem;
+
+  --aspect-square: 1 / 1;
+  --aspect-portrait: 4 / 5;
+  --aspect-photo: 2 / 3; /* portrait photo 2:3 — cadre 35mm vertical (ex : photos joueurs) */
+  --aspect-vertical: 9 / 16;
+  --aspect-wide: 16 / 9;
+
+  --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-smooth-entrance: cubic-bezier(0, 1, 0.75, 1);
+
+  --blur-swap: 2px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-heading: var(--font-sf-display);
+  --font-sans: var(--font-sf-text);
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-xs: var(--space-xs);
+  --spacing-s: var(--space-s);
+  --spacing-m: var(--space-m);
+  --spacing-l: var(--space-l);
+  --spacing-xl: var(--space-xl);
+  --spacing-2xl: var(--space-2xl);
+  --spacing-page: var(--space-page);
+  --spacing-gutter: var(--space-gutter);
+  --spacing-gutter-wide: var(--space-gutter-wide);
+
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-link: var(--link);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+
+  --color-separator: var(--separator);
+}
+
+:root {
+  --background: rgb(255, 255, 255);
+  --foreground: var(--ink-1);
+  --link: oklch(35.058% 0.22171 269.11);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: var(--ink-3);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+
+  --radius: 8px;
+
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  --space-xs: 0.5rem; /* 8 */
+  --space-s: 1rem; /* 16 */
+  --space-m: 1rem; /* 16 -> 24 */
+  --space-l: 1.5rem; /* 24 -> 32 */
+  --space-xl: 2rem; /* 32 -> 48 */
+  --space-2xl: 2.5rem; /* 40 -> 64 */
+  --space-page: 1.5rem; /* 24 -> 48 (marge laterale de page) */
+  --space-gutter: 1rem; /* 16 -> 24 (gouttiere de grille) */
+  --space-gutter-wide: 3.5rem; /* 56 (7x8) gouttiere 3 colonnes egales, fixe */
+
+  --ink-1: oklch(0.145 0 0); /* titres + emphase */
+  --ink-2: oklch(0.37 0 0); /* corps */
+  --ink-3: oklch(0.556 0 0); /* légende, label, small */
+
+  --surface-1: var(--background); /* alias : fini le doublon du blanc */
+  --surface-2: oklch(0.984 0.004 247); /* micro-teinte bleutée assumée */
+
+  --separator: oklch(0 0 0 / 0.15);
+
+  --letterbox-bar: 12.2%;
+
+  --icon-xs: 0.75rem; /* 12 */
+  --icon-s: 1rem; /* 16 — défaut */
+  --icon-m: 1.25rem; /* 20 */
+  --icon-l: 1.5rem; /* 24 */
+  --icon-xl: 2rem; /* 32 */
+  --icon-2xl: 6rem; /* 96 */
+
+  --low-backdrop-saturation: 1.25;
+  --medium-backdrop-saturation: 1.35;
+  --high-backdrop-saturation: 1.45;
+
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+
+  --duration-100: 100ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-250: 250ms;
+  --duration-300: 300ms;
+  --duration-350: 350ms;
+  --duration-400: 400ms;
+  --duration-450: 450ms;
+  --duration-500: 500ms;
+  --duration-600: 600ms;
+  --duration-700: 700ms;
+  --duration-800: 800ms;
+  --duration-900: 900ms;
+  --duration-1000: 1000ms;
+  --duration-1200: 1200ms;
+  --duration-1500: 1500ms;
+  --duration-2000: 2000ms;
+
+  --scale-press: 0.97; /* press bouton + icône en transition */
+  --scale-enter-sm: 0.97; /* scale d'entrée, éléments i <= 1 */
+  --scale-enter-lg: 0.95; /* scale d'entrée, éléments i >= 2 */
+
+  --motion-step-0: var(--duration-100); /* 100ms, i0, A < 96px */
+  --motion-step-1: var(--duration-150); /* 150ms, i1, 96-191px */
+  --motion-step-2: var(--duration-200); /* 200ms, i2, 192-287px */
+  --motion-step-3: var(--duration-250); /* 250ms, i3, 288-383px */
+  --motion-step-4: var(--duration-300); /* 300ms, i4, A >= 384px */
+  --motion-threshold: 96px;
+  --motion-exit-factor: 0.8;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: var(--ink-1);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: var(--ink-3);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  --ink-1: oklch(0.985 0 0);
+  --ink-2: oklch(89.143% 0.0001 271.152);
+  --ink-3: oklch(84.832% 0.0001 271.152);
+
+  --surface-2: oklch(0.205 0 0);
+
+  --separator: oklch(1 0 0 / 0.15);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --space-m: 1.5rem; /* 24 */
+    --space-l: 2rem; /* 32 */
+    --space-xl: 3rem; /* 48 */
+    --space-2xl: 4rem; /* 64 */
+    --space-page: 3rem; /* 48 */
+    --space-gutter: 1.5rem; /* 24 */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+button,
+a,
+select {
+  cursor: pointer;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-track[data-direction="right"] {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Letterbox cinématique : au montage, les bandes naissent des bords et se referment.
+   Keyframe (one-shot, non interruptible) → joue au montage sans JS ni @starting-style,
+   donc aucune règle plate générée par Lightning CSS qui épinglerait la bande.
+   translate seul = compositor pur. 800ms assumé — moment cinématique, hors plafond UI motion2. */
+@keyframes letterbox-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes letterbox-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letterbox-bar[data-edge="top"] {
+    animation: letterbox-in-top var(--duration-1200) var(--ease-smooth-entrance)
+      both;
+  }
+  .letterbox-bar[data-edge="bottom"] {
+    animation: letterbox-in-bottom var(--duration-1200)
+      var(--ease-smooth-entrance) both;
+  }
+}
+
+/* Reveal en stagger des premières photos joueurs : entrée à l'écran, one-shot.
+   Keyframe (pas transition) : déclenchée une fois, non interruptible (choix Gray).
+   Courbe + durée = tokens motion2 (--ease-out-quint = entrée de viewport, 300ms).
+   Le délai par photo est posé inline. translate + opacity seuls = compositor pur. */
+@keyframes player-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .player-reveal {
+    opacity: 0;
+  }
+  [data-shown] .player-reveal {
+    animation: player-reveal var(--motion-step-4) var(--ease-out-quint) both;
+  }
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1b1b1b !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  transition: background-color 9999s ease-in-out 0s !important;
+}
+
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill {
+  -moz-text-fill-color: #1b1b1b !important;
+  box-shadow: 0 0 0 1000px #111827 inset !important;
+}
+
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill:focus {
+  outline: none !important;
+}
