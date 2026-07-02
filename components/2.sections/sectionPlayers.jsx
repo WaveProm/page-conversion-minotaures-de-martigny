@@ -1,20 +1,12 @@
-import { MediaStatic } from "@/components/1.custom/media";
 import { CTA, CTAIcon } from "@/components/1.custom/CTA";
-import { InView } from "@/components/1.custom/inView";
-import { cn } from "@/lib/utils";
-
-const PHOTO_COUNT = 25;
-
-// Nombre de photos visibles d'emblée (4 + 1 de sécurité) : seules celles-là sont
-// chargées en priorité et révélées en stagger ; le reste reste en lazy load.
-const STAGGER_COUNT = 5;
-
-const PLAYER_PHOTOS = Array.from(
-  { length: PHOTO_COUNT },
-  (_, i) => `/player/160403-BASEBALL-${i + 1}.jpg`,
-);
+import Image from "next/image";
 
 export const SectionPlayers = () => {
+  const PHOTO_COUNT = 25;
+  const PLAYER_PHOTOS = Array.from(
+    { length: PHOTO_COUNT },
+    (_, i) => `/player/160403-BASEBALL-${i + 1}.jpg`,
+  );
   return (
     <>
       <section className="dark relative w-full overflow-hidden bg-black pt-2xl">
@@ -58,32 +50,22 @@ export const SectionPlayers = () => {
           </CTA>
         </div>
 
-        <InView className="mt-l overflow-x-auto overflow-y-hidden overscroll-x-none scrollbar-none [&::-webkit-scrollbar]:hidden">
-          <div className="flex">
-            {PLAYER_PHOTOS.map((src, i) => {
-              const lead = i < STAGGER_COUNT;
-              return (
-                <div
-                  key={src}
-                  className={cn(
-                    "relative aspect-photo h-[70vh] shrink-0",
-                    lead && "player-reveal",
-                  )}
-                  style={lead ? { animationDelay: `${i * 80}ms` } : undefined}
-                >
-                  <MediaStatic
-                    src={src}
-                    alt="Joueur des Minotaures de Martigny"
-                    fill
-                    sizes="(max-width: 768px) 60vw, 40vw"
-                    className={"saturate-[1.2]"}
-                    priority={lead}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </InView>
+        <div className="flex flex-row mt-l overflow-x-auto overflow-y-hidden overscroll-x-none scrollbar-none [&::-webkit-scrollbar]:hidden">
+          {PLAYER_PHOTOS.map((src, i) => {
+            return (
+              <Image
+                key={src}
+                src={src}
+                alt="Joueur des Minotaures de Martigny"
+                width={3000}
+                height={4500}
+                sizes="(max-width: 768px) 100vw, 30vw"
+                loading="lazy"
+                className="relative aspect-photo h-[70vh] w-auto shrink-0"
+              />
+            );
+          })}
+        </div>
       </section>
     </>
   );
