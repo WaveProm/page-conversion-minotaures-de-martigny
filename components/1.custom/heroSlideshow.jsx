@@ -76,7 +76,7 @@ export const HeroSlideshow = () => {
             alt={slide.alt}
             fill
             sizes="100vw"
-            quality={100}
+            quality={90}
             preload
             decoding="async"
             fetchPriority={lcp ? "high" : "low"}
