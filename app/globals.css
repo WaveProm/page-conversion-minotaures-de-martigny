@@ -4,6 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
+}
+
 @theme {
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.04);
   --shadow-s: 0 4px 10px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06);
@@ -62,9 +66,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-heading: var(--font-sf-display);
-  --font-sans: var(--font-sf-text);
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

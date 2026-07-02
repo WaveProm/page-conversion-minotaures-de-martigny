@@ -1,43 +1,15 @@
-import localFont from "next/font/local";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const sfDisplay = localFont({
-  variable: "--font-sf-display",
+// Polices : on ne livre AUCUN fichier SF Pro.
+// - Apple (Mac/iPhone) : system-ui / -apple-system => San Francisco déjà installé → 0 octet.
+// - Non-Apple : fallback Geist. `preload: false` => Geist n'est téléchargé que s'il sert
+//   réellement (donc jamais sur Apple, où system-ui gagne).
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
   display: "swap",
-  src: [
-    {
-      path: "./fonts/SFProDisplay/SF-Pro-Display-Regular.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/SFProDisplay/SF-Pro-Display-Medium.otf",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/SFProDisplay/SF-Pro-Display-Bold.otf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
-});
-
-const sfText = localFont({
-  variable: "--font-sf-text",
-  display: "swap",
-  src: [
-    {
-      path: "./fonts/SFProText/SF-Pro-Text-Regular.otf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/SFProText/SF-Pro-Text-Medium.otf",
-      weight: "500",
-      style: "normal",
-    },
-  ],
+  preload: false,
 });
 
 export const metadata = {
@@ -49,7 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="fr"
-      className={`${sfDisplay.variable} ${sfText.variable} h-full antialiased selection:bg-black selection:text-white`}
+      className={`${geist.variable} h-full antialiased selection:bg-black selection:text-white`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
