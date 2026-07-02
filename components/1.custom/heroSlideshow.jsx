@@ -1,9 +1,10 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 // Diaporama plein cadre du hero. Server Component pur (zéro JS envoyé).
-// Fond croisé 100 % CSS. Un seul visuel est l'élément LCP (le premier) : lui seul
-// charge en priorité haute, les autres passent derrière l'ordonnanceur du navigateur.
-// jpg servis en statique (aucune conversion Next).
+// Fond croisé 100 % CSS. Chaque visuel passe par next/image (fill) : Next fabrique
+// l'AVIF/WebP + les tailles responsive à partir du JPG source. Tous preload (hero =
+// premier écran) ; la slide 1 est l'élément LCP et garde la priorité haute.
 
 const CYCLE = 12; // secondes — durée d'un tour complet (cinématique, hors plafond motion2)
 const FADE = 0.5; // secondes — durée du fondu croisé entre deux visuels
@@ -69,16 +70,17 @@ export const HeroSlideshow = () => {
       {SLIDES.map((slide, i) => {
         const lcp = i === 0;
         return (
-          <img
+          <Image
             key={slide.src}
             src={slide.src}
             alt={slide.alt}
+            fill
+            sizes="100vw"
+            quality={100}
+            preload
             decoding="async"
             fetchPriority={lcp ? "high" : "low"}
-            className={cn(
-              "hero-slide h-full w-full object-cover",
-              lcp && "hero-slide--lcp",
-            )}
+            className={cn("hero-slide object-cover", lcp && "hero-slide--lcp")}
             style={{
               animationDelay: `${(i * slot - FADE).toFixed(3)}s`,
               ...positionVars(slide.position),

@@ -6,7 +6,7 @@ export const SectionBaseball = () => {
       <section className="relative w-full h-full overflow-hidden lg:flex lg:min-h-screen lg:items-center bg-white">
         <div className="hidden lg:absolute lg:inset-y-0 lg:right-0 lg:top-20 lg:block lg:w-[60%] lg:h-[120vh]">
           <Image
-            src="/baseball-player.png"
+            src="/baseball-player.jpg"
             alt="Joueur des Minotaures de Martigny en plein élan, balle de baseball en main"
             fill
             quality={75}
@@ -30,7 +30,7 @@ export const SectionBaseball = () => {
 
               <div className="relative mt-xl -mx-page h-[58vh] overflow-hidden lg:hidden">
                 <Image
-                  src="/baseball-player.png"
+                  src="/baseball-player.jpg"
                   alt="Joueur des Minotaures de Martigny en plein élan, balle de baseball en main"
                   fill
                   quality={75}
