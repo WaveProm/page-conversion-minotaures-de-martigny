@@ -10,7 +10,7 @@ export const SectionBaseball = () => {
             alt="Joueur des Minotaures de Martigny en plein élan, balle de baseball en main"
             fill
             quality={75}
-            loading="eager"
+            loading="lazy"
             sizes="55vw"
             className="object-cover object-[0%_0%]"
           />
@@ -34,7 +34,7 @@ export const SectionBaseball = () => {
                   alt="Joueur des Minotaures de Martigny en plein élan, balle de baseball en main"
                   fill
                   quality={75}
-                  loading="eager"
+                  loading="lazy"
                   sizes="55vw"
                   className="object-cover object-[-50%_0%]"
                 />
