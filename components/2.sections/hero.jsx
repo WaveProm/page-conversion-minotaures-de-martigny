@@ -16,6 +16,7 @@ export const Hero = () => {
 
       <img
         src="/hero/logo-minotaures.svg"
+        alt=""
         className="absolute top-0 left-0 h-16 md:h-24 w-auto md:mx-12 md:my-6 mx-6 my-3"
       />
 

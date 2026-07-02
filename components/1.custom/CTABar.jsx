@@ -107,8 +107,8 @@ export const CtaBar = () => {
       <div className="mx-auto flex max-w-content items-center justify-between px-page py-xs">
         <span className="text-sub font-medium transition-colors group-data-[bg=dark]:text-white group-data-[bg=light]:text-ink-1">
           <div className="flex flex-row items-center gap-2">
-            <img src="/martigny-baseball-icon.svg" className="h-7" />
-            <img src="/martignylion.svg" className="h-9" />
+            <img src="/martigny-baseball-icon.svg" alt="" className="h-7" />
+            <img src="/martignylion.svg" alt="" className="h-9" />
           </div>
         </span>
 
