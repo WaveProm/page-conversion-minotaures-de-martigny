@@ -1,6 +1,6 @@
-import { MediaStatic } from "@/components/2.custom/media";
-import { CTA, CTAIcon } from "@/components/2.custom/CTA";
-import { InView } from "@/components/2.custom/inView";
+import { MediaStatic } from "@/components/1.custom/media";
+import { CTA, CTAIcon } from "@/components/1.custom/CTA";
+import { InView } from "@/components/1.custom/inView";
 import { cn } from "@/lib/utils";
 
 const PHOTO_COUNT = 25;

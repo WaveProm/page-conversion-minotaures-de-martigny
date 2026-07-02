@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CTA, CTAIcon } from "@/components/2.custom/CTA";
-import { InscriptionForm } from "@/components/2.custom/inscriptionForm";
+import { CTA, CTAIcon } from "@/components/1.custom/CTA";
+import { InscriptionForm } from "@/components/1.custom/inscriptionForm";
 
 // Barre de CTA. Transparente + backdrop-blur. Cachée sur le
 // hero, elle glisse en place juste après (drawer) et s'ajuste au fond : texte clair
@@ -102,11 +102,14 @@ export const CtaBar = () => {
       ref={ref}
       data-bg="light"
       style={{ transform: "translateY(-100%)" }}
-      className="group fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-[transform,background-color,border-color] duration-200 ease-out-quint will-change-transform data-[bg=dark]:border-white/10 data-[bg=dark]:bg-black/50 data-[bg=light]:border-black/10 data-[bg=light]:bg-white/40"
+      className="group fixed inset-x-0 top-0 z-50 h-13 border-b backdrop-blur-md transition-[transform,background-color,border-color] duration-200 ease-out-quint will-change-transform data-[bg=dark]:border-white/10 data-[bg=dark]:bg-black/50 data-[bg=light]:border-black/10 data-[bg=light]:bg-white/40"
     >
       <div className="mx-auto flex max-w-content items-center justify-between px-page py-xs">
         <span className="text-sub font-medium transition-colors group-data-[bg=dark]:text-white group-data-[bg=light]:text-ink-1">
-          <img src="/martignylion.svg" className="h-9" />
+          <div className="flex flex-row items-center gap-2">
+            <img src="/martigny-baseball-icon.svg" className="h-7" />
+            <img src="/martignylion.svg" className="h-9" />
+          </div>
         </span>
 
         <CTA

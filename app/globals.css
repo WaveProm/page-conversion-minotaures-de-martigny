@@ -325,6 +325,43 @@ select {
   }
 }
 
+/* Diaporama du hero : visuels empilés qui se fondent en boucle. Comportement stable ici ;
+   le @keyframes (hero-slide-fade) est GÉNÉRÉ dans heroSlideshow.jsx car ses points-clés
+   dépendent du nombre de slides. opacity seule = compositeur pur.
+   Reduced-motion : on fige sur le 1er visuel (--lcp), les autres restent cachés. */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  object-position: var(--op, center);
+  animation: hero-slide-fade var(--hero-cycle, 12s) linear infinite both;
+}
+/* Cadrage responsive du sujet : chaque slide expose --op / --op-sm / --op-md / --op-lg
+   (voir heroSlideshow.jsx). Cascade mobile-first : un palier omis hérite du précédent. */
+@media (min-width: 40rem) {
+  .hero-slide {
+    object-position: var(--op-sm, var(--op, center));
+  }
+}
+@media (min-width: 48rem) {
+  .hero-slide {
+    object-position: var(--op-md, var(--op-sm, var(--op, center)));
+  }
+}
+@media (min-width: 64rem) {
+  .hero-slide {
+    object-position: var(--op-lg, var(--op-md, var(--op-sm, var(--op, center))));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    animation: none;
+  }
+  .hero-slide--lcp {
+    opacity: 1;
+  }
+}
+
 /* Letterbox cinématique : au montage, les bandes naissent des bords et se referment.
    Keyframe (one-shot, non interruptible) → joue au montage sans JS ni @starting-style,
    donc aucune règle plate générée par Lightning CSS qui épinglerait la bande.

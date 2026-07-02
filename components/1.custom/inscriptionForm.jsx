@@ -1,17 +1,16 @@
 "use client"; // créer un îlot
 
-import { WindowBorder } from "@/components/2.custom/windowBorder";
+import { WindowBorder } from "@/components/1.custom/windowBorder";
 
 export const InscriptionForm = ({ onClose }) => {
-
   return (
     <WindowBorder asChild variant="light">
       <form
         onSubmit={(e) => e.preventDefault()}
-        className="md:w-fit max-w-86 w-86 py-8 px-4 rounded-2xl flex flex-col gap-3 bg-[#F6F6F6] [&_input]:bg-transparent [&_input]:text-base [&_input]:caret-[#1b1b1b] [&_label]:text-base [&_input:not([type=radio])]:py-1.5 [&_input:not([type=radio])]:px-2.5 [&_input:not([type=radio])]:w-full"
+        className="max-w-86 w-86 md:max-w-96 md:w-96 py-8 px-4 md:px-6 rounded-2xl flex flex-col gap-3 bg-[#F6F6F6] [&_input]:bg-transparent [&_input]:text-base [&_input]:caret-[#1b1b1b] [&_label]:text-base [&_input:not([type=radio])]:py-1.5 [&_input:not([type=radio])]:px-2.5 [&_input:not([type=radio])]:w-full"
         //onSubmit={handleSubmit(onSubmit)}
       >
-        <div className="bg-surface-1 rounded-xl py-2 px-2.5" draggable={true}>
+        <div className="bg-surface-1 rounded-xl py-2 px-2.5">
           <fieldset>
             <label htmlFor="name" />
             <input
@@ -61,7 +60,7 @@ export const InscriptionForm = ({ onClose }) => {
 
         <div className="bg-surface-1 border border-white/20 rounded-xl py-2.5 px-4">
           <fieldset className="flex flex-col gap-2">
-            <legend className="text-base my-xs font-medium text-[#7b7b7b]">
+            <legend className="text-base my-xs text-[#7b7b7b]">
               Je souhaite m'inscrire :
             </legend>
             <label className="flex items-center gap-3 cursor-pointer">
@@ -72,7 +71,7 @@ export const InscriptionForm = ({ onClose }) => {
                 value="trial"
                 required
               />
-              <span className="text-base font-medium text-[#5b5b5b] transition-colors duration-100 ease-[ease] peer-checked:text-blue-500">
+              <span className="text-base text-[#5b5b5b] transition-colors duration-100 ease-[ease] peer-checked:text-blue-500">
                 Aux entraînements offerts
               </span>
             </label>
@@ -84,7 +83,7 @@ export const InscriptionForm = ({ onClose }) => {
                 name="requestType"
                 value="registration"
               />
-              <span className="text-base font-medium text-[#5b5b5b] transition-colors duration-100 ease-[ease] peer-checked:text-blue-500">
+              <span className="text-base text-[#5b5b5b] transition-colors duration-100 ease-[ease] peer-checked:text-blue-500">
                 Pour la saison
               </span>
             </label>

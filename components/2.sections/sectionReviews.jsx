@@ -1,8 +1,8 @@
 import {
   WidgetGoogleReview,
   AvatarGroup,
-} from "@/components/2.custom/widget-google/widget.googleReview";
-import Stars from "@/components/2.custom/widget-google/widget.stars";
+} from "@/components/1.custom/widget-google/widget.googleReview";
+import Stars from "@/components/1.custom/widget-google/widget.stars";
 
 const REVIEWS = [
   {

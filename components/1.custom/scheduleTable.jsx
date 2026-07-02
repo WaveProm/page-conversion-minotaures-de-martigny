@@ -1,22 +1,19 @@
 import { cn } from "@/lib/utils";
 
-// Tableau d'horaires — un tableau = une catégorie + ses saisons empilées.
-// `seasons` : [{ name, days, addresses }]. La catégorie n'apparaît que sur
-// la 1ʳᵉ saison (à droite du nom de saison).
-// `days` : 2 colonnes (Mardi | Jeudi). `addresses` : une par colonne ;
-// s'il y en a moins, la cellule restante reste vide.
-// Lien Google Maps sous chaque adresse (1 lieu = 1 lien). `note` optionnelle.
+// Tableau d'horaires — un tableau = une categorie + ses saisons empilees.
+// `seasons` : [{ name, days, adresses }]. La categorie n'apparait que sur la 1re
+// saison (a droite du nom de saison).
+// `days` : 2 colonnes (Mardi | Jeudi). `adresses` : une par colonne (source :
+// config/adresses) ; s'il y en a moins, la cellule restante reste vide.
+// Lien Google Maps sous chaque lieu (1 lieu = 1 lien). `note` optionnelle.
 
-const Address = ({ address }) => (
+const Adresse = ({ adresse }) => (
   <div className="flex flex-col gap-1">
-    <p className="text-body font-medium text-ink-2">{address.name}</p>
-    {address.lines.map((line, i) => (
-      <p key={i} className="text-[0.9rem] text-ink-2">
-        {line}
-      </p>
-    ))}
+    <p className="text-body font-medium text-ink-2">{adresse.name}</p>
+    <p className="text-[0.9rem] text-ink-2">{adresse.street}</p>
+    <p className="text-[0.9rem] text-ink-2">{adresse.city}</p>
     <a
-      href={address.maps}
+      href={adresse.maps}
       target="_blank"
       rel="noreferrer noopener"
       className="mt-s inline-flex w-fit items-center gap-0.5 text-xs text-link"
@@ -69,8 +66,8 @@ const ScheduleTable = ({ config, className }) => {
           </div>
 
           <div>
-            {season.addresses.map((a, k) => (
-              <Address key={k} address={a} />
+            {season.adresses.map((adresse, k) => (
+              <Adresse key={k} adresse={adresse} />
             ))}
           </div>
         </div>

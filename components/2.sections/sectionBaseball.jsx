@@ -9,6 +9,8 @@ export const SectionBaseball = () => {
             src="/baseball-player.png"
             alt="Joueur des Minotaures de Martigny en plein élan, balle de baseball en main"
             fill
+            quality={75}
+            loading="eager"
             sizes="55vw"
             className="object-cover object-[0%_0%]"
           />
@@ -31,7 +33,9 @@ export const SectionBaseball = () => {
                   src="/baseball-player.png"
                   alt="Joueur des Minotaures de Martigny en plein élan, balle de baseball en main"
                   fill
-                  sizes="100vw"
+                  quality={75}
+                  loading="eager"
+                  sizes="55vw"
                   className="object-cover object-[-50%_0%]"
                 />
               </div>

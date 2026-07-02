@@ -71,3 +71,10 @@ Mais ici tu fonds #000 → transparent : même teinte (noir des deux côtés), p
 - Améliorer et sortir la config schedule
 - La règle à graver (c'est tout le sujet de ta Section 12) : Dès que la grille est sur le parent, chaque enfant direct doit déclarer combien de colonnes il prend (col-span-\*). Sans ça, il tombe à 1 colonne sur 12 → il s'écrase.
   -modifier CTA ex: section schedule
+
+  16 CTABar 5 ❌ non (trop de responsabilités + valeurs magiques dupliquées JS/CSS)
+  17 mediaScrim 4 ❌ non abstraction vide (n'encapsule aucune décision)
+  18 sectionCommunity 4 ❌ non ⭐ 'use client' sur toute la section = le contre-exemple
+  19 sectionBaseball 4 ❌ non grille factice + double image + hybride absolute
+  20 sectionClub 3 ❌ non zéro grille, <br><br> comme mise en page
+  21 inscriptionForm 3 ❌ non brouillon : submit mort, 'use client' gratuit, code mort

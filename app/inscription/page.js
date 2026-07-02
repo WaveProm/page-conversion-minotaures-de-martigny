@@ -1,5 +1,5 @@
-import { InscriptionForm } from "@/components/2.custom/inscriptionForm";
-
+import { InscriptionForm } from "@/components/1.custom/inscriptionForm";
+// :warn Page de test
 // Route d'apercu isolee (etape 1) : le formulaire seul, cadre a une largeur mobile,
 // dans une coque qui simule le futur dialog / drawer. Aucun branchement au CTA encore.
 export default function Page() {
