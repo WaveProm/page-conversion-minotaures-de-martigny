@@ -1,16 +1,15 @@
 import Image from "next/image";
 
-// Section autonome — L'histoire du club (clôture la page avant le footer).
 export const SectionClub = () => {
   return (
     <section className="bg-surface-1">
       <div className="mx-auto max-w-content px-page py-2xl">
-        <div className="grid grid-cols-12 gap-x-gutter">
-          <h2 className="col-span-12 text-h2 text-ink-2 lg:col-span-3">
+        <div className="grid grid-cols-3 gap-x-gutter-wide">
+          <h2 className="col-span-full text-h2 text-ink-2 lg:col-span-1">
             Le club
           </h2>
 
-          <p className="col-span-12 mt-s text-body text-ink-2 lg:col-span-7 lg:col-start-5 lg:mt-0">
+          <p className="col-span-full mt-s text-body text-ink-2 lg:col-span-2 lg:col-start-2 lg:mt-0">
             Tout commence le 13 septembre 2008 :
             <br />
             <br />

@@ -1,5 +1,54 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { CTA, CTAIcon } from "@/components/1.custom/CTA";
 import Image from "next/image";
+
+// Charge la source ~2 largeurs d'écran AVANT l'entrée en vue (rootMargin horizontal) : la
+// photo est prête avant qu'on scrolle dessus → plus d'écran noir au défilement du carousel.
+// Curseur à régler : "0px 300%" = plus sûr (plus tôt), "0px 100%" = plus léger (plus tard).
+function useNearViewport(ref, { rootMargin = "0px 200%" } = {}) {
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          io.disconnect(); // chargée une fois = plus besoin d'observer
+        }
+      },
+      { rootMargin },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, near, rootMargin]);
+  return near;
+}
+
+// Une carte : le cadre réserve la largeur (ratio 2:3 × hauteur) même image absente ; l'Image
+// n'est montée qu'à l'approche. Placeholder gris (pas noir) le temps résiduel d'un flick rapide.
+function PlayerCard({ src }) {
+  const ref = useRef(null);
+  const near = useNearViewport(ref);
+  return (
+    <div
+      ref={ref}
+      className="relative aspect-photo h-[70vh] shrink-0 overflow-hidden"
+    >
+      {near && (
+        <Image
+          src={src}
+          alt="Joueur des Minotaures de Martigny"
+          fill
+          sizes="30vw"
+          className="object-cover saturate-[1.2]"
+        />
+      )}
+    </div>
+  );
+}
 
 export const SectionPlayers = () => {
   const PHOTO_COUNT = 25;
@@ -51,20 +100,9 @@ export const SectionPlayers = () => {
         </div>
 
         <div className="flex flex-row mt-l overflow-x-auto overflow-y-hidden overscroll-x-none scrollbar-none [&::-webkit-scrollbar]:hidden">
-          {PLAYER_PHOTOS.map((src, i) => {
-            return (
-              <Image
-                key={src}
-                src={src}
-                alt="Joueur des Minotaures de Martigny"
-                width={3000}
-                height={4500}
-                sizes="(max-width: 768px) 100vw, 30vw"
-                loading="lazy"
-                className="relative aspect-photo h-[70vh] w-auto shrink-0"
-              />
-            );
-          })}
+          {PLAYER_PHOTOS.map((src) => (
+            <PlayerCard key={src} src={src} />
+          ))}
         </div>
       </section>
     </>

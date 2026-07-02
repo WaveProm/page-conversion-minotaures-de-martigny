@@ -49,10 +49,7 @@ export const SectionCommunity = () => {
 
           {/* Sous-section « au-delà du terrain » : sous-titre (h3) + actions.
               Titre à gauche, paragraphe à droite (desktop) ; empilé sur mobile. */}
-          <div
-            className="flex flex-col gap-xl py-2xl"
-            style={{ opacity: "var(--p)" }}
-          >
+          <div className="flex flex-col gap-xl py-2xl">
             <h3 className="text-h2 text-white">Au-delà du terrain</h3>
 
             <div className="grid grid-cols-12 gap-x-gutter">

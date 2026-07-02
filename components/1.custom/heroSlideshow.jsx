@@ -16,7 +16,7 @@ const SLIDES = [
   {
     src: "/hero/minotaures-player-4.jpg",
     alt: "",
-    position: { base: "right", md: "center" },
+    position: { base: "right", md: "top" },
   },
   {
     src: "/hero/minotaures-equipe-1.jpg",
