@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CTA, CTAIcon } from "@/components/1.custom/CTA";
+import { PLAYER_BLUR } from "@/lib/playerBlur";
 import Image from "next/image";
 
 // Charge la source ~2 largeurs d'écran AVANT l'entrée en vue (rootMargin horizontal) : la
@@ -29,7 +30,7 @@ function useNearViewport(ref, { rootMargin = "0px 200%" } = {}) {
 
 // Une carte : le cadre réserve la largeur (ratio 2:3 × hauteur) même image absente ; l'Image
 // n'est montée qu'à l'approche. Placeholder gris (pas noir) le temps résiduel d'un flick rapide.
-function PlayerCard({ src }) {
+function PlayerCard({ src, blur }) {
   const ref = useRef(null);
   const near = useNearViewport(ref);
   return (
@@ -43,6 +44,8 @@ function PlayerCard({ src }) {
           alt="Joueur des Minotaures de Martigny"
           fill
           sizes="30vw"
+          placeholder="blur"
+          blurDataURL={blur}
           className="object-cover saturate-[1.2]"
         />
       )}
@@ -100,8 +103,8 @@ export const SectionPlayers = () => {
         </div>
 
         <div className="flex flex-row mt-l overflow-x-auto overflow-y-hidden overscroll-x-none scrollbar-none [&::-webkit-scrollbar]:hidden">
-          {PLAYER_PHOTOS.map((src) => (
-            <PlayerCard key={src} src={src} />
+          {PLAYER_PHOTOS.map((src, i) => (
+            <PlayerCard key={src} src={src} blur={PLAYER_BLUR[i]} />
           ))}
         </div>
       </section>
