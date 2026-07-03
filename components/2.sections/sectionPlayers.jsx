@@ -5,10 +5,7 @@ import { CTA, CTAIcon } from "@/components/1.custom/CTA";
 import { PLAYER_BLUR } from "@/lib/playerBlur";
 import Image from "next/image";
 
-// Charge la source ~2 largeurs d'écran AVANT l'entrée en vue (rootMargin horizontal) : la
-// photo est prête avant qu'on scrolle dessus → plus d'écran noir au défilement du carousel.
-// Curseur à régler : "0px 300%" = plus sûr (plus tôt), "0px 100%" = plus léger (plus tard).
-function useNearViewport(ref, { rootMargin = "0px 200%" } = {}) {
+const useNearViewport = (ref, { rootMargin = "0px 200%" } = {}) => {
   const [near, setNear] = useState(false);
   useEffect(() => {
     const el = ref.current;
@@ -26,11 +23,11 @@ function useNearViewport(ref, { rootMargin = "0px 200%" } = {}) {
     return () => io.disconnect();
   }, [ref, near, rootMargin]);
   return near;
-}
+};
 
 // Une carte : le cadre réserve la largeur (ratio 2:3 × hauteur) même image absente ; l'Image
 // n'est montée qu'à l'approche. Placeholder gris (pas noir) le temps résiduel d'un flick rapide.
-function PlayerCard({ src, blur }) {
+const PlayerCard = ({ src, blur }) => {
   const ref = useRef(null);
   const near = useNearViewport(ref);
   return (
@@ -51,7 +48,7 @@ function PlayerCard({ src, blur }) {
       )}
     </div>
   );
-}
+};
 
 export const SectionPlayers = () => {
   const PHOTO_COUNT = 25;
@@ -107,6 +104,12 @@ export const SectionPlayers = () => {
             <PlayerCard key={src} src={src} blur={PLAYER_BLUR[i]} />
           ))}
         </div>
+
+        {/* Crédit photographe : superposé, angle bas-gauche. mix-blend-exclusion → reste
+            lisible par-dessus n'importe quel visuel (inverse la couleur du fond), sans masque. */}
+        <span className="pointer-events-none absolute bottom-4 left-4 z-10 text-cap font-medium text-white mix-blend-overlay">
+          @THOMASMASOTTI
+        </span>
       </section>
     </>
   );
