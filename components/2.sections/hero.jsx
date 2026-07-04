@@ -16,6 +16,7 @@ export const Hero = () => {
   return (
     <section className="bg-black relative min-h-screen w-full overflow-hidden dark">
       <HeroSlideshow />
+
       <MediaScrim className="bg-stone-950/40" />
       <img
         src="/hero/logo-minotaures.svg"
@@ -93,14 +94,14 @@ export const Hero = () => {
 
       <Marquee
         className="absolute bottom-0 left-0 w-full py-l shrink-0"
-        duration="40s"
+        duration={"40s"}
       >
         {MARQUEE_LOGOS.map((logo) => (
           <img
             key={logo.src}
             src={logo.src}
             alt={logo.alt}
-            className="h-14 w-auto px-6"
+            className="h-14 w-auto"
           />
         ))}
       </Marquee>

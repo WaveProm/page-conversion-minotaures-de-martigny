@@ -103,7 +103,7 @@ export const CtaBar = () => {
       ref={ref}
       data-bg="light"
       style={{ transform: "translateY(-100%)" }}
-      className="group fixed inset-x-0 top-0 z-50 h-13 border-b backdrop-blur-md transition-[transform,background-color,border-color] duration-200 ease-out-quint will-change-transform data-[bg=dark]:border-white/10 data-[bg=dark]:bg-black/50 data-[bg=light]:border-black/10 data-[bg=light]:bg-white/40"
+      className="group fixed inset-x-0 top-0 z-50 h-13 border-b backdrop-blur-md transition-[transform,background-color,border-color] duration-450 ease-out-quint will-change-transform data-[bg=dark]:border-white/10 data-[bg=dark]:bg-black/50 data-[bg=light]:border-black/10 data-[bg=light]:bg-white/40"
     >
       <div className="mx-auto flex max-w-content items-center justify-between px-page py-xs">
         <span className="text-sub font-medium transition-colors group-data-[bg=dark]:text-white group-data-[bg=light]:text-ink-1">

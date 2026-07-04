@@ -41,9 +41,11 @@ export const SectionClub = () => {
           sizes="(min-width: 64rem) 1200px, 100vw"
           className="mt-l h-auto w-full"
         />
-        <p className="mt-s text-cap text-ink-2">
-          Les Minotaures de Martigny sacrés champions romands en 2023.
-        </p>
+        <blockquote className="border-l-3 border-[#1b1b1b]/20 ">
+          <p className="my-s mx-xs text-cap text-ink-2">
+            Les Minotaures de Martigny sacrés champions romands en 2023.
+          </p>
+        </blockquote>
       </div>
     </section>
   );

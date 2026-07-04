@@ -1,23 +1,22 @@
 import { cn } from "@/lib/utils";
 import { MarqueeTrack } from "./marqueeTrack";
 
-const maskImage =
-  "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)";
+const config = {
+  gap: "var(--space-xl)",
+  duration: "40s",
+  direction: "left",
+  fade: true,
+};
 
-export const Marquee = ({
-  children,
-  duration,
-  gap = "var(--space-xl)",
-  direction = "left",
-  fade = true,
-  className,
-}) => {
+const fadeMask =
+  "[mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]";
+
+export const Marquee = ({ children, className, ...options }) => {
+  const { gap, duration, direction, fade } = { ...config, ...options };
+
   return (
-    <div
-      className={cn("overflow-x-hidden", className)}
-      style={fade ? { maskImage, WebkitMaskImage: maskImage } : undefined}
-    >
-      <MarqueeTrack duration={duration} gap={gap} direction={direction}>
+    <div className={cn("overflow-x-hidden", fade && fadeMask, className)}>
+      <MarqueeTrack gap={gap} duration={duration} direction={direction}>
         {children}
       </MarqueeTrack>
     </div>

@@ -55,9 +55,9 @@ export const MarqueeTrack = ({ children, duration, gap, direction }) => {
   return (
     <div
       ref={trackRef}
-      className={`${styles["marqueeTrack"]} flex w-max`}
+      className={`${styles.marqueeTrack} flex w-max`}
       data-direction={direction}
-      style={{ "--marquee-duration": duration }}
+      style={{ "--marquee-duration": duration, "--marquee-gap": gap }}
     >
       {Array.from({ length: copies }).map((_, index) => (
         <div
@@ -65,8 +65,7 @@ export const MarqueeTrack = ({ children, duration, gap, direction }) => {
           ref={index === 0 ? setRef : undefined}
           aria-hidden={true}
           inert={index > 0 ? true : undefined}
-          className="flex shrink-0 items-center"
-          style={{ gap, paddingInlineEnd: gap }}
+          className="flex shrink-0 items-center gap-(--marquee-gap) pe-(--marquee-gap)"
         >
           {children}
         </div>
