@@ -5,7 +5,12 @@
 @custom-variant dark (&:is(.dark *));
 
 html {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    var(--font-geist),
+    sans-serif;
 }
 
 @theme {
@@ -66,8 +71,10 @@ html {
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-heading: system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
+  --font-heading:
+    system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -312,23 +319,6 @@ select {
   cursor: pointer;
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-.marquee-track[data-direction="right"] {
-  animation-direction: reverse;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}
-
 /* Diaporama du hero : visuels empilés qui se fondent en boucle. Comportement stable ici ;
    le @keyframes (hero-slide-fade) est GÉNÉRÉ dans heroSlideshow.jsx car ses points-clés
    dépendent du nombre de slides. opacity seule = compositeur pur.
@@ -354,7 +344,10 @@ select {
 }
 @media (min-width: 64rem) {
   .hero-slide {
-    object-position: var(--op-lg, var(--op-md, var(--op-sm, var(--op, center))));
+    object-position: var(
+      --op-lg,
+      var(--op-md, var(--op-sm, var(--op, center)))
+    );
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,11 @@
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marqueeTrack {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marqueeTrack[data-direction="right"] {
+  animation-direction: reverse;
+}

@@ -39,6 +39,7 @@ export const CtaBar = () => {
     // prend le thème de la section (.dark → texte clair). Le navigateur calcule les
     // croisements hors du thread principal : aucun reflow par frame, aucun écouteur
     // de scroll permanent. Le callback ne se déclenche qu'au passage d'une frontière.
+
     let observer;
     const build = () => {
       if (observer) observer.disconnect();

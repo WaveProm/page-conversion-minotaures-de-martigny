@@ -6,14 +6,17 @@ import PatchCheck from "@/components/icon/patch-check";
 import HeartPulse from "@/components/icon/heart-pulse";
 import WidgetGoogleHero from "@/components/1.custom/widget-google/widget.googleHero";
 import { CTA, CTAIcon, CTAWrap } from "@/components/1.custom/CTA";
-import Marquee from "@/components/1.custom/marquee";
+import { Marquee } from "../1.custom/marquee/marquee";
+import { MARQUEE_LOGOS } from "@/config/marquee";
+
+// Logos du marquee (federations + partenaires). Contenu de page : il descend du
+// point d'usage ; le composant Marquee reste generique.
 
 export const Hero = () => {
   return (
     <section className="bg-black relative min-h-screen w-full overflow-hidden dark">
       <HeroSlideshow />
       <MediaScrim className="bg-stone-950/40" />
-
       <img
         src="/hero/logo-minotaures.svg"
         alt=""
@@ -29,15 +32,17 @@ export const Hero = () => {
 
       <div className="relative py-28 mt-12 md:mt- md:py-2xl flex flex-col justify-end md:justify-center mx-auto w-screen min-h-screen h-[110vh] md:h-screen md:max-w-400 px-page">
         <div className="grid grid-cols-12 gap-x-gutter *:col-start-1 *:col-span-12">
-          <h1 className="col-span-12 mb-xs text-ink-2 text-h2 tracking-tight">
-            La référence du baseball à Martigny, en Valais
-          </h1>
+          <header>
+            <h1 className="col-span-12 mb-xs text-ink-2 text-h2 tracking-tight">
+              La référence du baseball à Martigny, en Valais
+            </h1>
 
-          <h2 className="col-span-12 text-balance tracking-tight text-h1 text-white">
-            Et si votre prochain coup de cœur, c’était le baseball ?
-            <br />
-            Il n’y a qu’une façon de le découvrir.
-          </h2>
+            <h2 className="col-span-12 text-balance tracking-tight text-h1 text-white">
+              Et si votre prochain coup de cœur, c’était le baseball ?
+              <br />
+              Il n’y a qu’une façon de le découvrir.
+            </h2>
+          </header>
 
           <FrostedCard className={"mt-l"}>
             <ul className="flex flex-col gap-xs text-body text-ink-1 [&>li]:flex [&>li]:items-center [&>li]:gap-xs">
@@ -56,8 +61,6 @@ export const Hero = () => {
             </ul>
           </FrostedCard>
 
-          <WidgetGoogleHero note={5} avis={13} />
-
           <FrostedCard>
             <p className="text-white text-body">
               Vos 2 premiers entraînements
@@ -67,6 +70,8 @@ export const Hero = () => {
               </span>
             </p>
           </FrostedCard>
+
+          <WidgetGoogleHero note={5} avis={13} />
 
           <CTAWrap className="mt-l text-ink-1">
             <CTA className="bg-red-600/75 hover:bg-red-600">
@@ -79,17 +84,24 @@ export const Hero = () => {
               <CTAIcon src="/chevron-dots.svg" />
             </CTA>
           </CTAWrap>
+
           <p className="col-span-12 mt-xs text-cap text-white/60">
             Sans engagement · On répond à toutes vos questions
           </p>
         </div>
       </div>
 
-      <Marquee className="absolute bottom-0 left-0 w-full py-l" duration="40s">
-        {Array.from({ length: 2 }).map((_, i) => (
-          <p key={i} className="text-white/60 font-semibold text-h2">
-            Les Minotaures de Martigny
-          </p>
+      <Marquee
+        className="absolute bottom-0 left-0 w-full py-l shrink-0"
+        duration="40s"
+      >
+        {MARQUEE_LOGOS.map((logo) => (
+          <img
+            key={logo.src}
+            src={logo.src}
+            alt={logo.alt}
+            className="h-14 w-auto px-6"
+          />
         ))}
       </Marquee>
     </section>

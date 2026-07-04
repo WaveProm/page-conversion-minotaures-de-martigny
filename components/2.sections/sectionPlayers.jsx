@@ -40,7 +40,7 @@ const PlayerCard = ({ src, blur }) => {
           src={src}
           alt="Joueur des Minotaures de Martigny"
           fill
-          sizes="30vw"
+          sizes="30vw" // manque le range
           placeholder="blur"
           blurDataURL={blur}
           className="object-cover saturate-[1.2]"
