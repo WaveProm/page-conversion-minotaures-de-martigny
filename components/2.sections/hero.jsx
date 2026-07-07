@@ -40,7 +40,7 @@ export const Hero = () => {
 
         <div className="grid grid-cols-12 gap-x-gutter *:col-start-1 *:col-span-12">
           <header className="flex flex-col gap-y-8 mt-22">
-            <h1 className="col-span-12 text-[30px] font-semibold tracking-tighter text-white bg-transparent lg:text-[#111] lg:bg-white w-fit py-1 px-2">
+            <h1 className="col-span-12 text-2xl md:text-4xl leading-none font-semibold tracking-tighter text-white bg-transparent md:text-[#111] md:bg-white w-fit md:py-1 md:px-2">
               La référence du Baseball à Martigny, en Valais
             </h1>
             <h2 className="font-(family-name:--font-basement) uppercase col-span-12 tracking-tight font-medium leading-none text-white">
@@ -73,13 +73,10 @@ export const Hero = () => {
             <p className="col-span-12 tracking-tighter font-normal text-[30px] leading-none text-white">
               Il n’y a qu’une façon de le découvrir :
             </p>
-            <h3 className="col-span-12 tracking-tight font-normal text-[40px] leading-none text-white">
-              Profitez de{" "}
-              <span className="text-[#ff0000] font-semibold">
-                2 entraînements offerts !
-              </span>
+            <h3 className="col-span-12 text-2xl md:text-4xl leading-none font-semibold tracking-tighter text-white bg-transparent md:text-[#111] md:bg-white w-fit md:py-1 md:px-2">
+              Profitez de 2 entraînements offerts !
             </h3>
-            <WidgetGoogleHero note={5} avis={13} className={""} />
+            <WidgetGoogleHero note={5} avis={13} />
 
             <CTAWrap className="">
               <CTA className="bg-[#ff0000] hover:bg-red-600">
