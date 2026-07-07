@@ -1,3 +1,4 @@
+import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const CTAWrap = ({ children, className }) => {
@@ -27,19 +28,37 @@ export const CTAIcon = ({ src = "", className }) => {
   );
 };
 
+// Always tailwind-merge on this component (override)
+const ctaVariants = cva(
+  "group max-h-fit max-w-fit w-fit inline-flex gap-xs items-center text-sm px-m py-1.5 rounded-lg [transition:background-color_var(--duration-100)_ease,translate_var(--duration-100)_var(--ease-out-quad),scale_var(--duration-100)_var(--ease-out-quad)] active:translate-y-px active:scale-(--scale-press)",
+  {
+    variants: {
+      variant: {
+        primary: "bg-[#ff0000] text-white",
+        secondary: "text-white bg-[#111111]",
+        secondaryDark:
+          "text-white border border-white/20 bg-transparent backdrop-blur-xs",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+    },
+  },
+);
+
 export const CTA = ({
   children,
   className,
+  variant,
   type = "button",
   disabled = false,
   ...buttonProps
 }) => {
   return (
     <button
-      className={cn(
-        "group inline-flex gap-xs items-center text-sm px-m py-1.5 border border-white/20 rounded-lg  backdrop-blur-xs [transition:background-color_var(--duration-100)_ease,translate_var(--duration-100)_var(--ease-out-quad),scale_var(--duration-100)_var(--ease-out-quad)] active:translate-y-px active:scale-(--scale-press) w-fit",
-        className,
-      )}
+      type={type}
+      disabled={disabled}
+      className={cn(ctaVariants({ variant }), className)}
       {...buttonProps}
     >
       {children}

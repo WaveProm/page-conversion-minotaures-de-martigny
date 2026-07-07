@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CTA, CTAIcon } from "@/components/1.custom/CTA";
 import { InscriptionForm } from "@/components/1.custom/inscriptionForm";
+import { GrainVeil } from "../../lib/shaders/grainVeil";
 
 // Barre de CTA. Transparente + backdrop-blur. Cachée sur le
 // hero, elle glisse en place juste après (drawer) et s'ajuste au fond : texte clair
@@ -53,6 +54,9 @@ export const CtaBar = () => {
             bar.style.transform = onHero
               ? "translateY(-100%)"
               : "translateY(0)";
+            // Rentree : hidden en plus du translate, sinon l'overscroll Safari la
+            // devoile au-dessus du viewport. visibility se transitionne avec le slide.
+            bar.style.visibility = onHero ? "hidden" : "visible";
             if (!onHero) {
               bar.dataset.bg = entry.target.classList.contains("dark")
                 ? "dark"
@@ -102,10 +106,23 @@ export const CtaBar = () => {
     <div
       ref={ref}
       data-bg="light"
-      style={{ transform: "translateY(-100%)" }}
-      className="group fixed inset-x-0 top-0 z-50 h-13 border-b backdrop-blur-md transition-[transform,background-color,border-color] duration-450 ease-out-quint will-change-transform data-[bg=dark]:border-white/10 data-[bg=dark]:bg-black/50 data-[bg=light]:border-black/10 data-[bg=light]:bg-white/40"
+      style={{ transform: "translateY(-100%)", visibility: "hidden" }}
+      className="group fixed inset-x-0 top-0 z-50 h-13 border-b transition-[transform,background-color,border-color,visibility] duration-450 ease-out-quint will-change-transform data-[bg=dark]:border-white/10 data-[bg=dark]:bg-transparent data-[bg=light]:border-black/10 data-[bg=light]:bg-transparent"
     >
-      <div className="mx-auto flex max-w-content items-center justify-between px-page py-xs">
+      {/* Voile tramé façon basement.studio : remplace un vrai backdrop-blur
+          (coûteux) par une fine trame. Deux voiles superposés — noir et blanc —
+          dont on croise l'opacité selon le fond : fondu doux quand la barre
+          passe d'une section sombre à claire (calé sur la bascule de thème). */}
+      <GrainVeil
+        color="0, 0, 0"
+        className="opacity-0 transition-opacity duration-250 ease group-data-[bg=dark]:opacity-100"
+      />
+      <GrainVeil
+        color="255, 255, 255"
+        className="opacity-0 transition-opacity duration-250 ease group-data-[bg=light]:opacity-100"
+      />
+
+      <div className="relative mx-auto flex max-w-content items-center justify-between px-page py-xs">
         <span className="text-sub font-medium transition-colors group-data-[bg=dark]:text-white group-data-[bg=light]:text-ink-1">
           <div className="flex flex-row items-center gap-2">
             <img src="/martigny-baseball-icon.svg" alt="" className="h-7" />
@@ -121,8 +138,12 @@ export const CtaBar = () => {
           <CTAIcon src="/chevron-dots.svg" className={"h-3.5"} />
         </CTA>
       </div>
+    </div>
+  );
+};
 
-      {open &&
+/**
+       {open &&
         createPortal(
           <div
             data-state={closing ? "closed" : "open"}
@@ -143,6 +164,4 @@ export const CtaBar = () => {
           </div>,
           document.body,
         )}
-    </div>
-  );
-};
+ */

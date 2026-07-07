@@ -6,32 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 <!-- END:nextjs-agent-rules -->
 
-<!-- BEGIN:waveprom-conversion-page-rules -->
-
-# Page de conversion WaveProm — skills obligatoires
-
-Toute création ou relecture d'une page de conversion WaveProm charge et applique les skills suivants. Aucune exception.
-
-| Skill associé             | Rôle                                                              | Quand appliquer ?                                                                              |
-| ------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `interface`               | Composer la mise en page visuelle de l'interface                  | Toujours, création de pages de conversion interdite sans ce skill                              |
-| `hero`                    | Composer la mise en page visuelle de la section "hero"            | Toujours, création de pages de conversion interdite sans ce skill                              |
-| `motion2`                 | Implémenter les animations                                        | Toujours, création de pages de conversion interdite sans ce skill                              |
-| `motion-review`           | Pointer les erreurs des animations en place, écrites ou packagées | Après chaque application de /motion2, livraison interdite si cette condition n'est pas remplie |
-| `methode`                 | Appliquer les méthodes de travail et discipline de code           | Toujours, création de pages de conversion interdite sans ce skill                              |
-| `test-driven-development` | Écrire le test (rouge puis vert) qui pilote l'implémentation      | À l'étape « Teste » de la boucle `methode`, sur toute logique (`lib/`, fonction)               |
-| `systematic-debugging`    | Trouver la cause racine avant tout correctif                      | Test au rouge sans cause comprise, ou tout bug ou comportement inattendu                       |
-| `nextjs-anti-patterns`    | Appliquer les règles fondatrices Next.js                          | Toujours, création de pages de conversion interdite sans ce skill                              |
-
-<!-- END:waveprom-conversion-page-rules -->
-
 <!-- BEGIN:karpathy-guidelines -->
-
-# CLAUDE.md
-
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
-
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
 
 ## 1. Think Before Coding
 

@@ -1,0 +1,217 @@
+import ArrowUpRight from "@/components/icon/arrow-up-right";
+import Image from "next/image";
+import { PRESS } from "@/config/press";
+import { ImmersiveScroll } from "@/components/1.custom/immersiveScroll";
+import { GrainVeil } from "@/components/1.custom/grainVeil";
+import { CheckerVeil } from "@/components/1.custom/checkerVeil";
+import { SoftGrainVeil } from "@/components/1.custom/softGrainVeil";
+
+// Bloc immersif — « au-delà du terrain » sur un visuel plein cadre qui se fige.
+// Au scroll, un voile backdrop-blur + masque sombre entrent par-dessus le visuel
+// (montée rapide via min(1, --p/0.3) pour éviter le flou léger « sale »), puis le texte.
+// Section server : la progression --p est posée par l'îlot client ImmersiveScroll ;
+// le flou/scrim en sont dérivés ici, en CSS. backdrop-blur OK sur iOS.
+
+const BackdropScrim = () => {
+  const styles = {
+    backdropFilter: "blur(calc(min(1, var(--p) * 2) * 6px))",
+    scrim: "rgb(0 0 0 / calc(min(1, var(--p) * 2) * 0.7))",
+  };
+  return (
+    <div
+      style={{
+        backdropFilter: styles.backdropFilter,
+        WebkitBackdropFilter: styles.backdropFilter,
+        backgroundColor: styles.scrim,
+        position: "absolute",
+        inset: "0",
+      }}
+    />
+  );
+};
+
+// Variante SANS backdrop-blur : un voile tramé noir (GrainVeil) qui monte en
+// opacité avec --p, au même rythme que BackdropScrim (min(1, --p * 2)) et vers
+// le même noircissement (~0.7). Trame au lieu de flou → aucun coût GPU, et plus
+// de « flou léger sale ». Pour revenir au flou : remettre <BackdropScrim />.
+const GrainScrim = () => (
+  <GrainVeil
+    color="26, 17, 17"
+    strength={0.6}
+    grain={2}
+    style={{
+      opacity: "min(1, calc(var(--p) * 2))",
+      // Couche GPU dédiée : la trame est rasterisée une fois puis seulement
+      // fondue par le compositeur → plus de redessin par image = plus de flash.
+      transform: "translateZ(0)",
+      willChange: "opacity",
+    }}
+  />
+);
+
+// Variante DOUCE : même trame que GrainScrim, mais l'arête à 1px est fondue
+// (~0,6px) → moins de scintillement quand la trame défile. Réglages identiques
+// au GrainScrim pour comparer à isopérimètre (seule l'arête change).
+const SoftGrainScrim = () => (
+  <SoftGrainVeil
+    color="27, 17, 17"
+    strength={0.6}
+    grain={2}
+    feather={0.6}
+    style={{
+      opacity: "min(1, calc(var(--p) * 2))",
+      transform: "translateZ(0)",
+      willChange: "opacity",
+    }}
+  />
+);
+
+// Variante DAMIER : carrés pleins alternés au lieu de la grille (pas de fine
+// ligne → pas de scintillement au scroll). Même montée en opacité que les autres.
+const CheckerScrim = () => (
+  <CheckerVeil
+    color="0, 0, 0"
+    strength={1}
+    square={1.5}
+    style={{ opacity: "min(1, calc(var(--p) * 2))" }}
+  />
+);
+
+export const SectionCommunity = () => {
+  return (
+    <ImmersiveScroll className="dark relative bg-transparent">
+      <div className="sticky top-0 z-0 h-svh overflow-hidden">
+        <div className="absolute inset-0">
+          <Image
+            src="/hero/communaute-minotaures.jpg"
+            alt="Les Minotaures de Martigny lors d'une action dans la communauté"
+            fill
+            quality={100}
+            loading="lazy"
+            className="object-cover object-top"
+          />
+        </div>
+
+        {/* Voiles : <BackdropScrim/> flou · <GrainScrim/> grille · <SoftGrainScrim/> grille douce · <CheckerScrim/> damier */}
+        <SoftGrainScrim />
+      </div>
+
+      <div className="relative z-10 flex flex-col justify-center min-h-svh max-w-content mx-auto gap-xl px-page">
+        <h2 className="text-5xl text-white mb-xl">
+          Depuis 2008, nous faisons vivre le baseball en Valais
+        </h2>
+        <h3 className="text-h2 text-white">Au-delà du terrain</h3>
+
+        <div className="grid grid-cols-12 gap-x-gutter [&>h4]:text-[24px] [&>p]:text-[20px]">
+          <h4 className="col-span-12 text-[24px] text-white lg:col-span-3">
+            La Colonie de Ravoire
+          </h4>
+          <p className="col-span-12 mt-s text-body text-white lg:col-span-7 lg:col-start-6 lg:mt-0">
+            À la colonie de Ravoire, on fait découvrir le baseball aux enfants
+            pendant leurs vacances d’été. Pour beaucoup, c’est une première : un
+            sport d’équipe, de stratégie, dehors, loin des écrans.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-12 gap-x-gutter [&>h4]:text-[24px] [&>h4]:font-medium [&>p]:text-[20px]">
+          <h4 className="col-span-12 text-h3 text-white lg:col-span-3">
+            Des clubs liés
+          </h4>
+          <p className="col-span-12 mt-s text-body text-white lg:col-span-7 lg:col-start-6 lg:mt-0">
+            Nous développons des liens avec l’ensemble des clubs romands et
+            suisses allemands, pour permettre aux joueurs de tout âge et de tout
+            niveau de pratiquer le Baseball.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-12 gap-x-gutter [&>h4]:text-[24px] [&>h4]:font-medium [&>p]:text-[20px]">
+          <h4 className="col-span-12 text-h3 text-white lg:col-span-3">
+            Dans les écoles
+          </h4>
+          <p className="col-span-12 mt-s text-body text-white lg:col-span-7 lg:col-start-6 lg:mt-0">
+            On amène le baseball là où il n’arrive jamais seul : dans les
+            écoles. Le temps d’une initiation, les enfants lancent, frappent
+            courent et découvrent l'esprit d'équipe.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-12 gap-x-gutter [&>h4]:text-[24px] [&>h4]:font-medium [&>p]:text-[20px]">
+          <h4 className="col-span-12 text-h3 text-white lg:col-span-3">
+            Les Junior Days
+          </h4>
+          <p className="col-span-12 mt-s text-body text-white lg:col-span-7 lg:col-start-6 lg:mt-0">
+            Aux Junior Days de Martigny, on plante notre cage de frappe en plein
+            cœur du CERM. Des centaines d’enfants s’y sont arrêtés pour lancer
+            et batter pour la première fois. Certains repartent avec une seule
+            idée : revenir s’entraîner.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-12 gap-x-gutter [&>h4]:text-[24px] [&>h4]:font-medium [&>p]:text-[20px]">
+          <h4 className="col-span-12 text-white lg:col-span-4">
+            Martigny ville propre
+          </h4>
+          <p className="col-span-12 mt-s text-body text-white lg:col-span-7 lg:col-start-6 lg:mt-0">
+            La Ville de Martigny met ses terrains et ses infrastructures à notre
+            disposition toute l’année. On lui rend la pareille : quand elle
+            lance Martigny ville propre, on enfile les gants et on nettoie la
+            ville avec ses habitants.
+          </p>
+        </div>
+
+        <section>
+          <div className="mx-auto grid w-full grid-cols-1 gap-x-gutter-wide gap-y-xl py-2xl lg:grid-cols-3">
+            <header className="lg:col-span-3">
+              <h2 className="text-[32px] font-medium text-white">
+                Dans la presse
+              </h2>
+            </header>
+
+            {PRESS.map((media) => (
+              <div key={media.outlet}>
+                <img
+                  src={media.logo}
+                  alt={media.outlet}
+                  draggable={false}
+                  className="h-8 w-auto"
+                />
+                <ul className="mt-m flex flex-col gap-s">
+                  {media.articles.map((article) => (
+                    <li key={article.url}>
+                      <a
+                        href={article.url}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="group block"
+                      >
+                        <p className="text-[20px] text-ink-1 group-hover:text-blue-500">
+                          {article.title}
+
+                          <ArrowUpRight className="ml-1 inline size-3 align-center" />
+                        </p>
+                        {article.date && (
+                          <p className="mt-xs text-cap text-ink-2">
+                            {article.date}
+                          </p>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* PREUVE DE CONCEPT — panneau opaque qui remonte PAR-DESSUS le visuel
+          épinglé et le recouvre (façon basement). Comme il est dans le même
+          conteneur que le visuel `sticky`, celui-ci reste figé jusqu'à être
+          totalement masqué : le voile n'est jamais translaté tant qu'il est
+          visible → plus de repaint = plus de flash au passage à la suite. */}
+      <div className="relative z-10 flex h-svh items-center justify-center border-t border-white/10 bg-[#111]">
+        <p className="text-body text-white/50">La suite remonte par-dessus ↑</p>
+      </div>
+    </ImmersiveScroll>
+  );
+};

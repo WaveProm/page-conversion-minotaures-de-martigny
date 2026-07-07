@@ -1,4 +1,6 @@
 import { cn } from "@/lib/utils";
+import ArrowUpRight from "@/components/icon/arrow-up-right";
+import { WindowBorder } from "./windowBorder";
 
 // Tableau d'horaires — un tableau = une categorie + ses saisons empilees.
 // `seasons` : [{ name, days, adresses }]. La categorie n'apparait que sur la 1re
@@ -7,35 +9,30 @@ import { cn } from "@/lib/utils";
 // config/adresses) ; s'il y en a moins, la cellule restante reste vide.
 // Lien Google Maps sous chaque lieu (1 lieu = 1 lien). `note` optionnelle.
 
+// Le nom reste en titre ; seule l'adresse (rue + ville) est le lien Maps. Couleur --link.
 const Adresse = ({ adresse }) => (
   <div className="flex flex-col gap-1">
     <p className="text-body font-medium text-ink-2">{adresse.name}</p>
-    <p className="text-[0.9rem] text-ink-2">{adresse.street}</p>
-    <p className="text-[0.9rem] text-ink-2">{adresse.city}</p>
     <a
       href={adresse.maps}
       target="_blank"
       rel="noreferrer noopener"
-      className="mt-s inline-flex w-fit items-center gap-0.5 text-xs text-link"
+      className="block w-fit text-[0.9rem] text-link"
     >
-      <img
-        src="/googlemaps.svg"
-        alt=""
-        aria-hidden
-        className="size-3.5 saturate-[1.25]"
-      />
-      Ouvrir Google Maps
+      {adresse.street}
+      <br />
+      {adresse.city}
+      <ArrowUpRight className="ml-1 inline size-3 align-center" />
     </a>
   </div>
 );
 
 const ScheduleTable = ({ config, className }) => {
   const { category, seasons, note } = config;
-
   return (
     <div
       className={cn(
-        "mx-auto flex w-full max-w-140 flex-col gap-xl rounded-xl bg-surface-2 border border-black/5 px-l py-l lg:grid lg:row-span-full lg:grid-rows-subgrid",
+        "mx-auto flex w-full max-w-140 flex-col gap-xl rounded-xl px-l py-l lg:grid lg:row-span-full lg:grid-rows-subgrid border border-black/10",
         className,
       )}
     >

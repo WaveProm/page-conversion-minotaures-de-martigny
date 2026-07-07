@@ -13,7 +13,7 @@ const windowBorder = cva("", {
     variant: {
       light:
         "shadow-[inset_0_1px_0_#fff,0_0_0_0.5px_rgb(0_0_0_/_0.04),0_2px_4px_rgb(0_0_0_/_0.05),0_8px_24px_rgb(0_0_0_/_0.08)]",
-      dark: "shadow-[inset_0_1px_0_rgb(255_255_255_/_0.08),0_0_0_0.5px_rgb(255_255_255_/_0.06),0_2px_4px_rgb(0_0_0_/_0.3),0_12px_32px_rgb(0_0_0_/_0.45)]",
+      dark: "shadow-[inset_0_1px_0_rgb(255_255_255_/_0.2),0_0_0_0.5px_rgb(255_255_255_/_0.15),0_1px_12px_rgb(0_0_0_/_0.75),0_12px_32px_rgb(0_0_0_/_0.45)]",
     },
   },
   defaultVariants: { variant: "light" },

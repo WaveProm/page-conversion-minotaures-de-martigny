@@ -19,35 +19,12 @@ export const SectionSchedule = () => {
 
         <div className="col-span-12 lg:col-span-6">
           <h3 className="text-h3 text-ink-1">Juniors de 9 à 15 ans</h3>
-          <p className="mt-s text-body text-ink-2">
-            Votre enfant découvre un sport qui a tout : le mouvement, la
-            stratégie et l'esprit d'équipe. Il n'a jamais touché une batte ?
-            <br />
-            <br />
-            Justement : ses 2 premiers entraînements sont offerts, matériel
-            compris. Très vite, il progresse et se fait des copains. Et s'il le
-            veut, il défendra même les couleurs des Minotaures en compétition.
-          </p>
         </div>
 
         {/* Intro Adultes — moitié droite, calée sur la carte Adultes */}
         <div className="col-span-12 lg:col-span-6">
           <h3 className="text-h3 text-ink-1">Adultes</h3>
-          <p className="mt-s text-body text-ink-2">
-            Envie de jouer pour de vrai ?
-            <br />
-            <br />
-            Les Minotaures évoluent en 1ère ligue du Championnat Suisse. C'est
-            compétitif, et c'est tout l'intérêt. Mais les débutants sont les
-            bienvenus : commencez où vous en êtes, montez aussi haut que votre
-            jeu vous porte.
-          </p>
         </div>
-
-        <CTA className="bg-red-500 col-span-12 text-white text-[17px] py-2 rounded-xl border border-white/10 shadow-lg">
-          Je réserve mes essais offerts
-          <CTAIcon src="/chevron-dots.svg" />
-        </CTA>
 
         {/* Cartes — même découpe 50/50 et même gouttière que les blocs ci-dessus
             → mêmes arêtes. subgrid interne : chaque ligne des 2 cartes alignée. */}

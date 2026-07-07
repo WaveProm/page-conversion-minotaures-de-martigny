@@ -51,7 +51,7 @@ html {
   --text-cap: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
   --text-cap--line-height: 1.4;
 
-  --container-content: 75rem;
+  --container-content: 89.5rem; /* 1432 */
 
   --aspect-square: 1 / 1;
   --aspect-portrait: 4 / 5;
@@ -241,8 +241,8 @@ html {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: var(--ink-1);
+  --background: oklch(17.764% 0.00002 271.152);
+  --foreground: oklch(100% 0.00011 271.152);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -259,25 +259,12 @@ html {
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 
   --ink-1: oklch(0.985 0 0);
   --ink-2: oklch(89.143% 0.0001 271.152);
   --ink-3: oklch(84.832% 0.0001 271.152);
 
-  --surface-2: oklch(0.205 0 0);
+  --surface-2: oklch(17.764% 0.00002 271.152);
 
   --separator: oklch(1 0 0 / 0.15);
 }
@@ -288,7 +275,7 @@ html {
     --space-l: 2rem; /* 32 */
     --space-xl: 3rem; /* 48 */
     --space-2xl: 4rem; /* 64 */
-    --space-page: 3rem; /* 48 */
+    --space-page: 2.5rem; /* 40 */
     --space-gutter: 1.5rem; /* 24 */
   }
 }
@@ -299,6 +286,14 @@ html {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Une section `.dark` peint son fond (anthracite) + texte (blanc) à partir
+     des variables qu'elle redéfinit déjà — plus besoin de taper les valeurs.
+     En base layer : un `bg-[...]` explicite reste prioritaire, et une section
+     transparente (immersif) peut se désinscrire avec `bg-transparent`. */
+  .dark {
+    background-color: var(--background);
+    color: var(--foreground);
   }
   html {
     @apply font-sans;
@@ -319,10 +314,20 @@ select {
   cursor: pointer;
 }
 
-/* Diaporama du hero : visuels empilés qui se fondent en boucle. Comportement stable ici ;
-   le @keyframes (hero-slide-fade) est GÉNÉRÉ dans heroSlideshow.jsx car ses points-clés
-   dépendent du nombre de slides. opacity seule = compositeur pur.
-   Reduced-motion : on fige sur le 1er visuel (--lcp), les autres restent cachés. */
+/* Sélection de texte. Base = clair (fond noir / texte blanc).
+   `.dark ::selection` cible le texte À L'INTÉRIEUR des sections `.dark`
+   et inverse (fond blanc / texte noir) — impossible via `dark:` sur <html>,
+   qui n'est jamais descendant d'un `.dark`. */
+::selection {
+  background: black;
+  color: white;
+}
+.dark ::selection,
+.dark::selection {
+  background: white;
+  color: black;
+}
+
 .hero-slide {
   position: absolute;
   inset: 0;
@@ -330,8 +335,7 @@ select {
   object-position: var(--op, center);
   animation: hero-slide-fade var(--hero-cycle, 12s) linear infinite both;
 }
-/* Cadrage responsive du sujet : chaque slide expose --op / --op-sm / --op-md / --op-lg
-   (voir heroSlideshow.jsx). Cascade mobile-first : un palier omis hérite du précédent. */
+
 @media (min-width: 40rem) {
   .hero-slide {
     object-position: var(--op-sm, var(--op, center));

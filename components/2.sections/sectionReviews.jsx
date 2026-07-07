@@ -60,10 +60,12 @@ const withoutComment = REVIEWS.filter((r) => !r.texte);
 
 export const SectionReviews = () => {
   return (
-    <section className="bg-surface-2">
-      <div className="mx-auto max-w-3xl px-page py-2xl">
+    <section className="border-t border-black/15">
+      <div className="flex flex-col mx-auto max-w-[50vw] px-page">
         <header>
-          <h2 className="text-h2 text-ink-1">Ce que les joueurs en disent</h2>
+          <h2 className="text-[48px] font-semibold tracking-tighter">
+            Ce que les joueurs en disent
+          </h2>
           <p className="mt-xs text-sub text-ink-2">
             Martigny District Baseball – Minotaures
           </p>
