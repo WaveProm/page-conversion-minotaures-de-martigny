@@ -6,7 +6,7 @@ import { SectionElite } from "@/components/2.sections/sectionElite";
 import { SectionMission } from "@/components/2.sections/sectionMission";
 import { SectionOffre } from "@/components/2.sections/sectionOffre";
 import { SectionPlayers } from "@/components/2.sections/sectionPlayers";
-import { SectionReviews } from "@/components/2.sections/sectionReviews";
+//import { SectionReviews } from "@/components/2.sections/sectionReviews";
 import SectionSchedule2 from "@/components/2.sections/sectionSchedule2";
 import { SectionSponsoring } from "@/components/2.sections/sectionSponsoring";
 
@@ -22,7 +22,7 @@ const Page = () => {
       <SectionSchedule2 />
       <SectionCommunity />
       <SectionSponsoring />
-      <SectionReviews />
+      {/**<SectionReviews /> */}
       <Footer />
     </main>
   );

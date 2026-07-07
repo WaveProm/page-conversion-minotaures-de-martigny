@@ -40,61 +40,59 @@ export const Hero = () => {
 
         <div className="grid grid-cols-12 gap-x-gutter *:col-start-1 *:col-span-12">
           <header className="flex flex-col gap-y-8 mt-22">
-            <h1 className="col-span-12 text-[30px] text-h2 tracking-tight text-white">
+            <h1 className="col-span-12 text-[30px] font-semibold tracking-tighter text-white bg-transparent lg:text-[#111] lg:bg-white w-fit py-1 px-2">
               La référence du Baseball à Martigny, en Valais
             </h1>
-            <h2 className="font-(family-name:--font-basement) uppercase col-span-12 tracking-tight font-medium text-[100px] leading-none text-white">
-              Et si... <br />
-              votre
-              <br /> prochain <br />
-              coup de{" "}
-              <span className="font-medium tracking-tight text-[#ff0000]">
-                cœur
+            <h2 className="font-(family-name:--font-basement) uppercase col-span-12 tracking-tight font-medium leading-none text-white">
+              {/* 1 span par ligne, taille en vw → même ratio + même position sur
+                  desktop et mobile (technique du titre de la section offre).
+                  Monte le vw d'une ligne courte pour élargir cette ligne. */}
+              <span className="block text-[6.6vw]">Et si...</span>
+              <span className="block text-[6.6vw]">votre</span>
+              <span className="block text-[6.6vw]">prochain</span>
+              <span className="block text-[6.6vw]">
+                coup de <span className="text-[#ff0000]">cœur</span>,
               </span>
-              , <br />
-              c’était le{" "}
-              <span className="font-medium tracking-tight text-[#ff0000]">
-                Baseball
-              </span>{" "}
-              ?
+              <span className="block text-[6.6vw]">
+                c’était le <span className="text-[#ff0000]">Baseball</span> ?
+              </span>
             </h2>
+          </header>
 
-            <Marquee className="w-full py-l shrink-0" duration={"40s"}>
-              {MARQUEE_LOGOS.map((logo) => (
-                <img
-                  key={logo.src}
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="h-14 w-auto"
-                />
-              ))}
-            </Marquee>
-
-            <h2 className="col-span-12 tracking-tight font-normal text-[30px] leading-none text-white">
+          <Marquee className="w-full py-l shrink-0" duration={"40s"}>
+            {MARQUEE_LOGOS.map((logo) => (
+              <img
+                key={logo.src}
+                src={logo.src}
+                alt={logo.alt}
+                className="h-14 w-auto"
+              />
+            ))}
+          </Marquee>
+          <div className="flex flex-col gap-y-2">
+            <p className="col-span-12 tracking-tighter font-normal text-[30px] leading-none text-white">
               Il n’y a qu’une façon de le découvrir :
-            </h2>
-            <h2 className="col-span-12 tracking-tight font-normal text-[40px] leading-none text-white">
+            </p>
+            <h3 className="col-span-12 tracking-tight font-normal text-[40px] leading-none text-white">
               Profitez de{" "}
               <span className="text-[#ff0000] font-semibold">
                 2 entraînements offerts !
               </span>
-              <WidgetGoogleHero note={5} avis={13} className={"mt-8"} />
-            </h2>
-          </header>
+            </h3>
+            <WidgetGoogleHero note={5} avis={13} className={""} />
 
-          <CTAWrap className="mt-8 text-ink-1">
-            <CTA className="bg-[#ff0000] hover:bg-red-600">
-              Je réserve mes essais offerts
-              <CTAIcon src="/chevron-dots.svg" />
-            </CTA>
-            <CTA className="border border-white/20 bg-transparent backdrop-saturate-[1.5] hover:bg-transparent">
-              +41 78 657 61 60
-              <CTAIcon src="/chevron-dots.svg" />
-            </CTA>
-          </CTAWrap>
-          <p className="col-span-12 mt-xs text-cap text-white/60">
-            *Sans engagement · On répond à toutes vos questions
-          </p>
+            <CTAWrap className="">
+              <CTA className="bg-[#ff0000] hover:bg-red-600">
+                Je réserve mes essais offerts
+                <CTAIcon src="/chevron-dots.svg" />
+              </CTA>
+              <CTA className="border border-white/20 bg-transparent backdrop-saturate-[1.5] hover:bg-transparent">
+                +41 78 657 61 60
+                <CTAIcon src="/chevron-dots.svg" />
+              </CTA>
+            </CTAWrap>
+            {/** badge to add */}
+          </div>
         </div>
       </div>
     </section>

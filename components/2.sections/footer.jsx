@@ -8,7 +8,7 @@ export const Footer = () => {
     <footer className="dark w-full border-t border-white/5 bg-[#111111]">
       <div className="w-full max-w-content px-page mx-auto py-2xl">
         <div className="grid grid-cols-3 gap-x-gutter-wide gap-y-xl">
-          <ul className="col-span-full flex flex-col gap-y-xs text-body text-ink-2 lg:col-span-1">
+          <ul className="col-span-full flex flex-col gap-y-xs text-[20px] text-white lg:col-span-1">
             <li className="font-medium">Les Minotaures de Martigny</li>
             <li>
               <a
