@@ -66,7 +66,7 @@ const WidgetGoogleReview = ({
 
       <div className="flex items-center gap-s">
         <Stars note={note} size="1rem" />
-        <span className="text-cap text-ink-2">il y a {temps}</span>
+        {temps && <span className="text-cap text-ink-2">il y a {temps}</span>}
         {nouveau && (
           <span className="rounded border border-separator px-xs py-0.5 text-cap font-medium text-ink-2">
             Nouveau

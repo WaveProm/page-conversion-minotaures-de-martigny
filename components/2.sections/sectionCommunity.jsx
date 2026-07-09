@@ -24,7 +24,16 @@ const GrainScrim = () => (
 export const SectionCommunity = () => {
   return (
     <ImmersiveScroll className="relative bg-transparent">
-      <div className="sticky top-0 z-0 h-svh overflow-hidden">
+      {/* lvh + inset bas, jamais svh : une boite svh laisse une bande sous la
+          toolbar iOS 26 des qu'elle se retracte (meme correctif que le hero).
+          PinAtEnd garde son propre calcul en svh : c'est le declencheur du gel
+          (bord bas visible), pas la couverture de peinture — ne pas unifier. */}
+      <div
+        className="sticky top-0 z-0 overflow-hidden"
+        style={{
+          height: "calc(100lvh + env(safe-area-inset-bottom, 0px))",
+        }}
+      >
         <div className="absolute inset-0">
           <Image
             src="/hero/communaute-minotaures.jpg"
@@ -57,17 +66,6 @@ export const SectionCommunity = () => {
               À la colonie de Ravoire, on fait découvrir le baseball aux enfants
               pendant leurs vacances d’été. Pour beaucoup, c’est une première :
               un sport d’équipe, de stratégie, dehors, loin des écrans.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-medium tracking-tight text-[24px] text-white/80">
-              Des clubs liés
-            </h4>
-
-            <p className="mt-xs text-[22px] text-white">
-              Nous développons des liens avec l’ensemble des clubs Suisses, pour
-              permettre à tous de pratiquer le Baseball.
             </p>
           </div>
 
