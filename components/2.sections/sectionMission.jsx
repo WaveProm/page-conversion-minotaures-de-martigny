@@ -12,20 +12,19 @@ export const SectionMission = () => {
               Pourquoi le baseball ?
             </h2>
             <h3 className="text-[30px] font-medium tracking-tight">
-              Un sport pour tous, de 9 à 99 ans.
+              Un sport pour tous, de 9 à 99 ans
             </h3>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
               {" "}
-              Une équipe soudée en quelques entraînements.
+              #1 Rejoins une équipe soudée
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Un jeu aussi stratégique qu'athlétique, qui développe la confiance
-              en soi.
+              #2 Pratique un sport autant athlétique que stratégique
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Et surtout : chacun brille à son tour, sur le terrain.
+              #3 Développe ta confiance en toi grâce à un jeu où chacun brille
+              sur le terrain
             </p>
-            {/**ajouter partie pour les enfants */}
           </div>
 
           <div className="flex flex-col lg:order-1">
