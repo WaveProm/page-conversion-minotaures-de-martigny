@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
       lang="fr"
       className={`${geist.variable} ${basementGrotesque.variable} h-full antialiased`}
     >
-      <body>{children}</body>
+      <body className="bg-black">{children}</body>
     </html>
   );
 }

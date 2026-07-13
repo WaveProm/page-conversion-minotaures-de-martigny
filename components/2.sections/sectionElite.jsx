@@ -12,28 +12,20 @@ export const SectionElite = () => {
               Jouer pour gagner.
             </h2>
             <h3 className="text-[30px] font-medium tracking-tight">
-              Jusqu'où irez-vous ?
+              Jusqu'où iras-tu ?
             </h3>
+
+            <p>La balle claque sur ta batte et toute ton équipe se lève.</p>
             <p>
-              Le baseball est l'un des sports les plus exclusifs de Suisse : une
-              poignée de clubs dans tout le pays. Y jouer, c'est déjà entrer
-              dans un cercle que peu connaissent.
-            </p>
-            <p>
-              On y entre tous par la même porte : une batte, une balle, un
-              premier swing maladroit. Puis, un jour, la balle claque sur votre
-              batte, file au-dessus du terrain, et toute l'équipe se lève.
-            </p>
-            <p>
-              Ce jour-là, vous jouez pour gagner.
+              Tu joues pour gagner.
               <br />
             </p>
+            <p>Tu participes au championnat suisse. </p>
             <p>
-              Au bout, il y a le championnat suisse. <br />
               Le même jeu qui remplit les stades de New York à Tokyo, joué ici,
-              sous les couleurs des Minotaures. Peu de gens, en Suisse, peuvent
-              dire qu'ils jouent au baseball. À vous de tenter le coup.
+              sous les couleurs des Minotaures.
             </p>
+            <p>À toi de tenter le coup.</p>
           </div>
 
           <div className="flex flex-col lg:order-1">

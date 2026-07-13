@@ -4,6 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* --p (progression de scroll) ENREGISTREE : une custom property non enregistree
+   ne fait PAS repeindre clip-path/mask/transform quand elle change (opacity oui).
+   @property lui donne un type -> le mask de la frise se recalcule au scroll. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 html {
   font-family:
     system-ui,
@@ -381,6 +390,17 @@ select {
   }
   to {
     transform: translateY(0);
+  }
+}
+
+/* Marquee de l'offre (hero) : la piste porte plusieurs copies, translateX(-50%)
+   ramene la 2e moitie a la place de la 1re -> boucle sans raccord. Compositor pur. */
+@keyframes offer-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

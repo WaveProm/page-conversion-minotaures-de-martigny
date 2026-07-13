@@ -56,9 +56,9 @@ export const SectionCommunity = () => {
           Au-delà du terrain
         </h3>
 
-        <div className="grid grid-cols-1 gap-y-2xl lg:grid-cols-2 lg:items-start lg:[&>div:nth-child(odd)>:not(hr)]:pr-l lg:[&>div:nth-child(even)>:not(hr)]:pl-l">
+        <div className="grid grid-cols-1 gap-y-2xl lg:grid-cols-2 lg:items-start lg:gap-x-2xl">
           <div>
-            <h4 className="font-medium tracking-tight text-[24px] text-white/80">
+            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
               La Colonie de Ravoire
             </h4>
 
@@ -70,7 +70,7 @@ export const SectionCommunity = () => {
           </div>
 
           <div>
-            <h4 className="font-medium tracking-tight text-[24px] text-white/80">
+            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
               Dans les écoles
             </h4>
 
@@ -82,7 +82,7 @@ export const SectionCommunity = () => {
           </div>
 
           <div>
-            <h4 className="font-medium tracking-tight text-[24px] text-white/80">
+            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
               Les Junior Days
             </h4>
 
@@ -94,7 +94,7 @@ export const SectionCommunity = () => {
           </div>
 
           <div>
-            <h4 className="font-medium tracking-tight text-[24px] text-white/80">
+            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
               Martigny ville propre
             </h4>
 

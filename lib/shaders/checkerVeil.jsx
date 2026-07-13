@@ -1,22 +1,15 @@
 // CheckerVeil — 3ᵉ type de voile : un DAMIER de carrés pleins alternés
 // transparent / opaque (au lieu de la grille de lignes du GrainVeil).
-//
-// Pourquoi : la grille a de fines lignes séparées par des micro-espacements ;
-// au scroll, ces lignes « bavent »/scintillent (effet de repaint). Le damier
-// n'a que des carrés pleins qui se touchent en diagonale → aucune ligne fine,
-// rendu stable en mouvement.
-//
-// Même usage que GrainVeil : à poser DANS un conteneur positionné (overlay).
 
 export const CheckerVeil = ({
-  square = 2,        // côté d'un carré, en px
-  color = "0, 0, 0", // couleur des carrés opaques, en RGB
-  strength = 0.7,    // opacité des carrés opaques (0 → 1)
+  square = 2,
+  color = "0, 0, 0",
+  strength = 0.7,
   className = "",
   style,
 }) => {
   const c = `rgba(${color}, ${strength})`;
-  const tile = square * 2; // une tuile = 2×2 carrés
+  const tile = square * 2;
 
   return (
     <span

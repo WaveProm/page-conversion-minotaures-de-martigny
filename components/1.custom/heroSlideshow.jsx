@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 // l'AVIF/WebP + les tailles responsive à partir du JPG source. Tous preload (hero =
 // premier écran) ; la slide 1 est l'élément LCP et garde la priorité haute.
 
-const CYCLE = 12; // secondes — durée d'un tour complet (cinématique, hors plafond motion2)
+const CYCLE = 10; // secondes — durée d'un tour complet (cinématique, hors plafond motion2)
 const FADE = 0.5; // secondes — durée du fondu croisé entre deux visuels
 
 // Un visuel = une donnée. `position` = cadrage responsive du sujet (object-position)
@@ -17,11 +17,6 @@ const SLIDES = [
     src: "/hero/minotaures-player-4.jpg",
     alt: "",
     position: { base: "right", md: "top" },
-  },
-  {
-    src: "/hero/minotaures-equipe-1.jpg",
-    alt: "",
-    position: { base: "center" },
   },
   {
     src: "/hero/minotaures-equipe-2.jpg",

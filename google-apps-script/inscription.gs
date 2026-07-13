@@ -43,7 +43,8 @@ function doPost(e) {
     }
 
     const pourQui = CATEGORIES[data.category] || data.category || "-";
-    const nom = [data.firstName, data.lastName].filter(Boolean).join(" ") || "-";
+    const nom =
+      [data.firstName, data.lastName].filter(Boolean).join(" ") || "-";
     const tel = data.phone || "";
     const telAffiche = formatTel(tel);
 
@@ -55,18 +56,36 @@ function doPost(e) {
       // Corps texte (repli) ...
       body:
         "Nouvelle demande d'essais offerts :\n\n" +
-        "Équipe    : " + pourQui + "\n" +
-        "Prénom    : " + (data.firstName || "-") + "\n" +
-        "Nom       : " + (data.lastName || "-") + "\n" +
-        "Téléphone : " + telAffiche + "\n",
+        "Équipe    : " +
+        pourQui +
+        "\n" +
+        "Prénom    : " +
+        (data.firstName || "-") +
+        "\n" +
+        "Nom       : " +
+        (data.lastName || "-") +
+        "\n" +
+        "Téléphone : " +
+        telAffiche +
+        "\n",
       // ... et corps HTML : le telephone devient un lien cliquable (tel:).
       htmlBody:
         "<p>Nouvelle demande d'essais offerts :</p>" +
         "<p>" +
-        "<b>Équipe</b> : " + pourQui + "<br>" +
-        "<b>Prénom</b> : " + (data.firstName || "-") + "<br>" +
-        "<b>Nom</b> : " + (data.lastName || "-") + "<br>" +
-        "<b>Téléphone</b> : <a href=\"tel:" + tel + "\">" + telAffiche + "</a>" +
+        "<b>Équipe</b> : " +
+        pourQui +
+        "<br>" +
+        "<b>Prénom</b> : " +
+        (data.firstName || "-") +
+        "<br>" +
+        "<b>Nom</b> : " +
+        (data.lastName || "-") +
+        "<br>" +
+        '<b>Téléphone</b> : <a href="tel:' +
+        tel +
+        '">' +
+        telAffiche +
+        "</a>" +
         "</p>",
     });
 

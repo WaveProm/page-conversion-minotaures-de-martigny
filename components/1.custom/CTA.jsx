@@ -5,7 +5,7 @@ export const CTAWrap = ({ children, className }) => {
   return (
     <div
       className={cn(
-        "flex flex-col gap-xs sm:flex-row sm:items-center",
+        "flex flex-col gap-xs md:flex-row md:items-center",
         className,
       )}
     >

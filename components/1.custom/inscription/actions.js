@@ -1,6 +1,5 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { normalizeSwissPhone } from "./telephone";
 
 // Webhook Apps Script (Sheet + MailApp). URL + secret dans .env.local :
@@ -38,8 +37,7 @@ export async function submitRegistration(_previousState, formData) {
   const lead = { ...values, phone: phone.value };
 
   // 2) Envoyer — l'etape d'envoi a SON try/catch (echafaudage POC : on localise
-  //    la casse etape par etape ; degage en prod). redirect() reste DEHORS de
-  //    tout try : il fonctionne en levant une exception.
+  //    la casse etape par etape ; degage en prod).
   if (WEBHOOK_URL) {
     try {
       const response = await fetch(WEBHOOK_URL, {
@@ -64,5 +62,7 @@ export async function submitRegistration(_previousState, formData) {
     console.log("[inscription] lead recu (webhook non branche) :", lead);
   }
 
-  redirect("/confirmation");
+  // Succes : on rend la main au CLIENT (au lieu d'un redirect serveur) pour qu'il
+  // affiche le 100% de la barre, tienne un instant, PUIS navigue vers /confirmation.
+  return { ok: true };
 }

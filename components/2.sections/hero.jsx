@@ -1,14 +1,14 @@
 import { CTA, CTAIcon, CTAWrap } from "@/components/1.custom/CTA";
 import HeroSlideshow from "@/components/1.custom/heroSlideshow";
-import Stars from "@/components/1.custom/widget-google/widget.stars";
 import { MARQUEE_LOGOS } from "@/config/marquee";
 import { GrainGradientVeil } from "@/lib/shaders/grainGradientVeil";
 import FrostedCard from "../1.custom/frostedCard";
 import { InscriptionTrigger } from "../1.custom/inscription/inscriptionTrigger";
 import { Marquee } from "../1.custom/marquee/marquee";
-import WidgetGoogleHero from "../1.custom/widget-google/widget.googleHero";
 
 export const Hero = () => {
+  const fadeMask =
+    "[mask-image:linear-gradient(to_right,transparent,#000_15%,#000_85%,transparent)]";
   return (
     <section
       className="relative overflow-x-clip dark bg-black w-screen"
@@ -34,7 +34,7 @@ export const Hero = () => {
           fonds des fixed/sticky pres des bords pour teinter sa toolbar. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
+        className="pointer-events-none absolute inset-0 z-1"
       >
         <div
           className="sticky top-0"
@@ -71,16 +71,12 @@ export const Hero = () => {
 
         <div className="grid grid-cols-12 gap-x-gutter *:col-start-1 *:col-span-12">
           <header className="flex flex-col gap-y-8 mt-12 lg:mt-22">
-            <h1 className="font-(family-name:--font-basement) uppercase col-span-12 tracking-tight font-medium leading-none text-white">
-              <span className="block text-[11vw] md:text-[5.5vw]">
-                La référence <br />
-                du<span className="text-[#ff0000]"> Baseball </span>
-                <br />
-              </span>
-              <span className="block text-[11vw] md:text-[5.5vw]">
-                à <span className="text-[#ff0000]"> Martigny</span>,
-                <br /> en Valais
-              </span>
+            <h1 className="font-(family-name:--font-basement) uppercase col-span-12 tracking-tight font-medium leading-none text-white block text-[11vw] md:text-[6vw]">
+              <span className="text-[#ff0000]">La</span>
+              <br /> référence <br />
+              du<span className="text-[#ff0000]"> Baseball </span>
+              <br />
+              en Valais
             </h1>
           </header>
           <p className="text-green-400 text-2xl font-semibold tracking-tighter">
@@ -88,7 +84,7 @@ export const Hero = () => {
           </p>
 
           <Marquee
-            className="w-full py-l shrink-0 my-4 md:my-8"
+            className="w-full py-l shrink-0 my-4 md:my-4"
             duration={"40s"}
           >
             {MARQUEE_LOGOS.map((logo) => (
@@ -102,22 +98,30 @@ export const Hero = () => {
           </Marquee>
 
           <FrostedCard
-            className={"flex flex-col py-3 px-3 bg-transparent border-white/15"} //mobile : mettre sur la baseline du hero
+            className={
+              "flex flex-col w-full md:w-fit py-3 px-3 bg-green-800/20 border-white/10"
+            }
           >
-            <h3 className="uppercase text-xl md:text-2xl leading-[1.2] font-semibold tracking-tighter text-white w-fit px-2 mb-2">
-              <span className="mr-2.5">⚾️</span>Profitez de 2 entraînements{" "}
-              <span className="text-green-400 uppercase">
-                offerts ! <span className="ml-2">🎊</span>
-              </span>
-            </h3>
+            <div className={`${fadeMask} w-0 min-w-full overflow-hidden`}>
+              <div className="flex w-max animate-[offer-marquee_60s_linear_infinite]">
+                {[0, 1, 2, 3].map((i) => (
+                  <span
+                    key={i}
+                    aria-hidden={i !== 0}
+                    className="whitespace-nowrap pr-4 uppercase text-xl md:text-2xl font-semibold tracking-tighter text-green-400"
+                  >
+                    2 entraînements offerts ! <span className="ml-2">🎊</span>
+                  </span>
+                ))}
+              </div>
+            </div>
             <CTAWrap className={"py-0 my-0"}>
-              {" "}
-              {/** Mobile : les CTAs doivent prendre toute la largeur de la frosted card */}
-              <InscriptionTrigger className="bg-[#ff0000] border border-white/25 font-medium">
+              {/* Mobile : CTAs empiles, pleine largeur de la carte ; md: en ligne, largeur du contenu */}
+              <InscriptionTrigger className="w-full max-w-none justify-center md:w-fit md:max-w-fit bg-[#ff0000] border border-white/25 font-medium">
                 Je réserve mes essais offerts
                 <CTAIcon src="/chevron-dots.svg" />
               </InscriptionTrigger>
-              <CTA className="border border-white/20 bg-transparent font-medium">
+              <CTA className="w-full max-w-none justify-center md:w-fit md:max-w-fit border border-white/10 bg-transparent font-medium">
                 En savoir plus : 078 657 61 60
                 <CTAIcon src="/chevron-dots.svg" />
               </CTA>
