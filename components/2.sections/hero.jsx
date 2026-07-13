@@ -52,7 +52,7 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className="relative z-10 flex min-h-svh flex-col justify-end px-2.5 md:px-page py-28 md:justify-start md:py-2xl">
+      <div className="relative z-10 flex min-h-svh flex-col justify-end px-2.5 md:px-page pt-28 pb-[calc(env(safe-area-inset-bottom,0px)+var(--space-l))] md:justify-start md:py-2xl">
         <div>
           <img
             src="/hero/logo-minotaures.svg"
