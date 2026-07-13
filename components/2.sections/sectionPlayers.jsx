@@ -8,9 +8,9 @@ export const SectionPlayers = () => {
         muted
         loop
         playsInline
-        className="aspect-photo max-h-screen max-w-full object-cover"
+        className="aspect-vertical max-h-screen max-w-full object-cover"
       >
-        <source src="/minotaures-slideshow.mp4" type="video/mp4" />
+        <source src="/minotaures-slideshow-web.mp4" type="video/mp4" />
       </video>
 
       {/* Message + CTA conserves, poses en overlay haut-gauche — layout a definir. */}

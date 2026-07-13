@@ -237,7 +237,6 @@ Ouvrir Google Maps
 4. Tarif adulte (cotisation).
 5. Confirmation du club : le matériel est bien fourni pour les 2 entraînements d'essai.
 
-
 ## Page de confirmation
 
 - C'est un homerun ! votre formulaire nous est bien parvenu.

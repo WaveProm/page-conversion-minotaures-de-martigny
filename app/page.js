@@ -8,19 +8,93 @@ import { SectionPlayers } from "@/components/2.sections/sectionPlayers";
 import SectionSchedule2 from "@/components/2.sections/sectionSchedule2";
 import { SectionSponsoring } from "@/components/2.sections/sectionSponsoring";
 
+const description =
+  "Découvrez le baseball à Martigny, en Valais. Les Minotaures accueillent juniors dès 9 ans et adultes de tous niveaux depuis 2008. Matériel fourni, 2 entraînements d'essai offerts.";
+
+export const metadata = {
+  title: "La référence du Baseball en Valais · Les Minotaures de Martigny",
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Les Minotaures de Martigny",
+    locale: "fr_CH",
+    title: "La référence du Baseball en Valais · Les Minotaures de Martigny",
+    description,
+    images: [
+      {
+        url: "/minotaures-opengraph.jpg",
+        width: 1200,
+        height: 628,
+        alt: "Les Minotaures de Martigny — club de baseball en Valais",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "La référence du Baseball en Valais · Les Minotaures de Martigny",
+    description,
+    images: ["/minotaures-opengraph.jpg"],
+  },
+};
+
+// Données structurées (schema.org) — SportsClub, sous-type de LocalBusiness.
+// NAP repris tel quel du site (footer + config/adresses.js). Coordonnées géo :
+// Stade d'Octodure, Rue du Levant 97, géocodage réel recoupé (Google + OSM).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SportsClub",
+  "@id": "https://minotaures.ch/#club",
+  name: "Les Minotaures de Martigny",
+  url: "https://minotaures.ch",
+  logo: "https://minotaures.ch/hero/logo-minotaures.svg",
+  image: "https://minotaures.ch/minotaures-opengraph.jpg",
+  description:
+    "Club de baseball à Martigny, en Valais, fondé en 2008. Juniors dès 9 ans et adultes de tous niveaux, de la découverte à la 1ère ligue du Championnat suisse.",
+  sport: "Baseball",
+  foundingDate: "2008",
+  telephone: "+41786576160",
+  email: "president@minotaures.ch",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Rue du Levant 97",
+    postalCode: "1920",
+    addressLocality: "Martigny",
+    addressRegion: "VS",
+    addressCountry: "CH",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 46.0997,
+    longitude: 7.0809,
+  },
+  areaServed: { "@type": "AdministrativeArea", name: "Valais" },
+  sameAs: ["https://www.instagram.com/martigny_baseball"],
+};
+
 const Page = () => {
   return (
-    <main className="w-full h-full">
-      <Hero />
-      <SectionMission />
-      <SectionElite />
-      <SectionOffre />
-      <SectionPlayers />
-      <SectionSchedule2 />
-      <SectionCommunity />
-      <SectionSponsoring />
-      <Footer />
-    </main>
+    <>
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD échappé (<)
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <main className="w-full h-full">
+        <Hero />
+        <SectionMission />
+        <SectionElite />
+        <SectionOffre />
+        <SectionPlayers />
+        <SectionSchedule2 />
+        <SectionCommunity />
+        <SectionSponsoring />
+        <Footer />
+      </main>
+    </>
   );
 };
 

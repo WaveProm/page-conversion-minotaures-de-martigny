@@ -6,7 +6,7 @@ TODO
 - design formulaire
 - accentuer éléments forts titres
 
-Copy de fou pour le sport en général :
+Copy pour le sport en général :
 
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
               Le sport transforme. <br />
