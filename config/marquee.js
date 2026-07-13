@@ -10,7 +10,7 @@ export const MARQUEE_LOGOS = [
     type: "soutien",
   },
   {
-    src: "/marquee/swissolympicmember.svg",
+    src: "/marquee/swiss-olympic-member-colour.svg",
     alt: "Swiss Olympic",
     type: "institution",
   },

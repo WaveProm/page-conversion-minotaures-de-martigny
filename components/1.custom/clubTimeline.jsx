@@ -8,8 +8,8 @@ const TIMELINE = [
     year: "2008",
     text: (
       <>
-        Tout commence :<br />
-        des passionnés, le soutien de la ville, et la passion du baseball.
+        Tout commence avec des passionnés, le soutien de la ville, et la passion
+        du baseball.
       </>
     ),
   },
@@ -60,7 +60,7 @@ export const ClubTimeline = () => {
         aria-hidden="true"
         className="pointer-events-none absolute left-0 top-0 bottom-0 w-px"
         style={{
-          background: `linear-gradient(to bottom, #ffffff, #4a0d12 ${TIP_FADE_PX}px, #ff0000)`,
+          background: `linear-gradient(to bottom, #8f222b ${TIP_FADE_PX}px, #ff0000)`,
           maskImage: `linear-gradient(to bottom, black calc(var(--p) * 100% - ${TIP_FADE_PX}px), transparent calc(var(--p) * 100%))`,
         }}
       />
@@ -69,16 +69,16 @@ export const ClubTimeline = () => {
         {TIMELINE.map((item, i) => (
           <li
             key={item.year}
-            className={`leading-none relative pl-8 ${i < TIMELINE.length - 1 ? "pb-xl" : ""}`}
+            className={`relative pl-8 ${i < TIMELINE.length - 1 ? "pb-xl" : ""}`}
           >
             <p
               data-fill-item
-              className="text-[26px] font-semibold tracking-tight text-[#111111]/10 data-reached:text-[#ff0000]"
+              className="text-[26px] tracking-tighter leading-none font-semibold text-[#111111]/10 data-reached:text-[#ff0000]"
               style={{ transition: "color 150ms ease" }}
             >
               {item.year}
             </p>
-            <p className="mt-xs max-w-[52ch] text-[22px] leading-normal tracking-tight text-ink-2">
+            <p className="mt-xs text-[22px] leading-normal tracking-tight text-[#111111]">
               {item.text}
             </p>
           </li>

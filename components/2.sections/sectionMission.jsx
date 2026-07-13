@@ -15,15 +15,13 @@ export const SectionMission = () => {
               Un sport pour tous, de 9 à 99 ans
             </h3>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              {" "}
-              #1 Rejoins une équipe soudée
+              Gagne en assurance grâce à un jeu où chacun brille sur le terrain.
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              #2 Pratique un sport autant athlétique que stratégique
+              Pratique un sport aussi athlétique que stratégique.
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              #3 Développe ta confiance en toi grâce à un jeu où chacun brille
-              sur le terrain
+              Rejoins une équipe qui compte sur toi.
             </p>
           </div>
 
