@@ -21,9 +21,9 @@ const basementGrotesque = localFont({
 });
 
 export const metadata = {
-  // Domaine PROVISOIRE (dérivé de l'e-mail president@minotaures.ch) : à confirmer
-  // au feu vert client. Tout le reste des URLs reste relatif à cette base.
-  metadataBase: new URL("https://minotaures.ch"),
+  // Domaine Vercel actuel — à basculer au domaine définitif à sa connexion.
+  // Tout le reste des URLs reste relatif à cette base.
+  metadataBase: new URL("https://minotaures-de-martigny.vercel.app"),
   title: {
     default: "La référence du Baseball en Valais · Les Minotaures de Martigny",
     template: "%s · Les Minotaures de Martigny",

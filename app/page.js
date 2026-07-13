@@ -45,11 +45,11 @@ export const metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SportsClub",
-  "@id": "https://minotaures.ch/#club",
+  "@id": "https://minotaures-de-martigny.vercel.app/#club",
   name: "Les Minotaures de Martigny",
-  url: "https://minotaures.ch",
-  logo: "https://minotaures.ch/hero/logo-minotaures.svg",
-  image: "https://minotaures.ch/minotaures-opengraph.jpg",
+  url: "https://minotaures-de-martigny.vercel.app",
+  logo: "https://minotaures-de-martigny.vercel.app/hero/logo-minotaures.svg",
+  image: "https://minotaures-de-martigny.vercel.app/minotaures-opengraph.jpg",
   description:
     "Club de baseball à Martigny, en Valais, fondé en 2008. Juniors dès 9 ans et adultes de tous niveaux, de la découverte à la 1ère ligue du Championnat suisse.",
   sport: "Baseball",

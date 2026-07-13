@@ -1,8 +1,8 @@
 // Tout ouvert : visibilité maximale (moteurs + citations IA). Aucun robot bloqué.
-// Domaine PROVISOIRE (minotaures.ch) — à confirmer au feu vert client.
+// Domaine Vercel actuel — à basculer au domaine définitif à sa connexion.
 export default function robots() {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: "https://minotaures.ch/sitemap.xml",
+    sitemap: "https://minotaures-de-martigny.vercel.app/sitemap.xml",
   };
 }

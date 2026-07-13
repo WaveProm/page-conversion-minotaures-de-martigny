@@ -1,13 +1,15 @@
 // Page unique indexable. /confirmation est en noindex → hors sitemap.
-// Domaine PROVISOIRE (minotaures.ch) — à confirmer au feu vert client.
+// Domaine Vercel actuel — à basculer au domaine définitif à sa connexion.
 export default function sitemap() {
   return [
     {
-      url: "https://minotaures.ch",
+      url: "https://minotaures-de-martigny.vercel.app",
       lastModified: new Date("2026-07-13"),
       changeFrequency: "monthly",
       priority: 1,
-      images: ["https://minotaures.ch/minotaures-opengraph.jpg"],
+      images: [
+        "https://minotaures-de-martigny.vercel.app/minotaures-opengraph.jpg",
+      ],
     },
   ];
 }
