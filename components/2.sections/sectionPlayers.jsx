@@ -6,7 +6,7 @@ export const SectionPlayers = () => {
         muted
         loop
         playsInline
-        className="aspect-vertical max-h-screen max-w-full object-cover"
+        className="aspect-portrait max-h-screen max-w-full object-cover"
       >
         <source src="/minotaures-slideshow.mp4" type="video/mp4" />
       </video>

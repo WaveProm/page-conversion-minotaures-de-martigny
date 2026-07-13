@@ -29,7 +29,7 @@ export const metadata = {
     template: "%s · Les Minotaures de Martigny",
   },
   description:
-    "Club de baseball à Martigny depuis 2008, de 9 à 99 ans et sans niveau requis. Juniors et adultes, matériel fourni : réservez vos 2 entraînements d'essai offerts.",
+    "Club de baseball à Martigny (Valais) depuis 2008, dès 9 ans et sans niveau requis. Matériel fourni, 2 entraînements d'essai offerts.",
 };
 
 export const viewport = {
