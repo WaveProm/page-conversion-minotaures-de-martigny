@@ -19,12 +19,12 @@ Ce skill est la source unique des valeurs de durée, de courbe et de seuil des a
 
 Tokens (valeur exacte, rôle) :
 
-| Token | Valeur | Rôle |
-| --- | --- | --- |
-| `--ease-out-quad` | `cubic-bezier(0.25, 0.46, 0.45, 0.94)` | press et retour d'action directe (court) |
-| `--ease-out-quint` | `cubic-bezier(0.23, 1, 0.32, 1)` | apparition d'overlay, entrée ou sortie de viewport (la courbe UI franche) |
-| `--ease-in-out-quart` | `cubic-bezier(0.77, 0, 0.175, 1)` | déplacement ou morph d'un élément déjà visible |
-| `--ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | drawer, sheet |
+| Token                 | Valeur                                 | Rôle                                                                      |
+| --------------------- | -------------------------------------- | ------------------------------------------------------------------------- |
+| `--ease-out-quad`     | `cubic-bezier(0.25, 0.46, 0.45, 0.94)` | press et retour d'action directe (court)                                  |
+| `--ease-out-quint`    | `cubic-bezier(0.23, 1, 0.32, 1)`       | apparition d'overlay, entrée ou sortie de viewport (la courbe UI franche) |
+| `--ease-in-out-quart` | `cubic-bezier(0.77, 0, 0.175, 1)`      | déplacement ou morph d'un élément déjà visible                            |
+| `--ease-drawer`       | `cubic-bezier(0.32, 0.72, 0, 1)`       | drawer, sheet                                                             |
 
 **Noms distincts :** nommer les tokens distinctement de `ease-out` et `ease-in-out` de Tailwind. Explication : ne pas écraser les défauts de Tailwind.
 
@@ -34,15 +34,15 @@ Arbre de décision, à lire dans l'ordre :
 
 **Étage 1, choix de courbe :**
 
-| Cas | Courbe |
-| --- | --- |
-| apparition ou disparition d'un overlay déclenché (dropdown, select, popover, menu, modal, dialog, toast), entrée ou sortie de viewport | `--ease-out-quint` |
-| press ou retour d'action directe | `--ease-out-quad` |
-| glissement depuis un bord (drawer, sheet) | `--ease-drawer` |
-| déplacement ou morph d'un élément déjà visible (réagencement, FLIP, redimensionnement visible) | `--ease-in-out-quart` |
-| hover sur un élément unique actionnable, sous `@media (hover: hover) and (pointer: fine)` | `ease` |
-| fondu d'opacité pur sans déplacement, et flou de masquage qui l'accompagne | `ease` |
-| mouvement à vitesse constante (loader, marquee, progression réelle) | `linear` |
+| Cas                                                                                                                                    | Courbe                |
+| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| apparition ou disparition d'un overlay déclenché (dropdown, select, popover, menu, modal, dialog, toast), entrée ou sortie de viewport | `--ease-out-quint`    |
+| press ou retour d'action directe                                                                                                       | `--ease-out-quad`     |
+| glissement depuis un bord (drawer, sheet)                                                                                              | `--ease-drawer`       |
+| déplacement ou morph d'un élément déjà visible (réagencement, FLIP, redimensionnement visible)                                         | `--ease-in-out-quart` |
+| hover sur un élément unique actionnable, sous `@media (hover: hover) and (pointer: fine)`                                              | `ease`                |
+| fondu d'opacité pur sans déplacement, et flou de masquage qui l'accompagne                                                             | `ease`                |
+| mouvement à vitesse constante (loader, marquee, progression réelle)                                                                    | `linear`              |
 
 **Critère morph contre apparition :** l'élément était-il visible et positionné juste avant le mouvement ? Oui : déplacement ou morph, `--ease-in-out-quart`. Non (`opacity: 0`, hors-champ, `display: none`) : apparition, ease-out.
 
@@ -58,13 +58,13 @@ Arbre de décision, à lire dans l'ordre :
 
 **Table de rôle :**
 
-| Rôle | i |
-| --- | --- |
-| bouton, press, copie | i0 |
-| popover | i1 |
-| dropdown, select, menu contextuel, menubar | i2 |
-| modal, dialog | i3 |
-| drawer, sheet, changement de vue | i4 |
+| Rôle                                       | i   |
+| ------------------------------------------ | --- |
+| bouton, press, copie                       | i0  |
+| popover                                    | i1  |
+| dropdown, select, menu contextuel, menubar | i2  |
+| modal, dialog                              | i3  |
+| drawer, sheet, changement de vue           | i4  |
 
 **Bandes de lecture :** micro = i0 à i1 (`100ms` à `150ms`) ; standard = i1 à i3 (`150ms` à `250ms`) ; modal et drawer = i2 à i4 (`200ms` à `300ms`).
 
