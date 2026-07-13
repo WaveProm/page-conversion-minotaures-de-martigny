@@ -9,7 +9,7 @@ const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
   display: "swap",
-  preload: false,
+  preload: false, // On Hero
 });
 
 const basementGrotesque = localFont({
@@ -17,7 +17,7 @@ const basementGrotesque = localFont({
   variable: "--font-basement",
   weight: "900",
   display: "swap",
-  preload: false,
+  preload: true, // On Hero
 });
 
 export const metadata = {

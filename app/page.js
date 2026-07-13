@@ -14,7 +14,7 @@ const ogDescription =
   "Baseball à Martigny (Valais), dès 9 ans et tous niveaux. Matériel fourni, 2 entraînements d'essai offerts.";
 
 export const metadata = {
-  title: { absolute: "2 entraînements offerts · Baseball en Valais" },
+  title: { absolute: "Baseball en Valais | 2 Entraînements Offerts" },
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -22,14 +22,14 @@ export const metadata = {
     url: "/",
     siteName: "Les Minotaures de Martigny",
     locale: "fr_CH",
-    title: "2 entraînements offerts · Baseball en Valais",
+    title: "Baseball en Valais | 2 Entraînements Offerts",
     description: ogDescription,
     images: [
       {
         url: "/minotaures-opengraph.jpg",
         width: 1200,
         height: 628,
-        alt: "Les Minotaures de Martigny — club de baseball en Valais",
+        alt: "Les Minotaures de Martigny | Club de Baseball en Valais",
       },
     ],
   },
