@@ -15,7 +15,7 @@ export const SectionSponsoring = () => {
             La Ville de Martigny, qui met ses terrains à disposition. Les
             entreprises et les commerces locaux, qui financent l'équipement et
             accompagnent le club. Grâce à eux, le baseball est accessible à tous
-            à Martigny.
+            en Valais.
             <br />
             <br />
             Chacune de nos victoires est aussi la leur.
