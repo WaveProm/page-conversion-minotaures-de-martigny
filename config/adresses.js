@@ -1,6 +1,3 @@
-// Lieux d'entrainement du club — donnee stable, source unique partagee (horaires,
-// footer, futures pages). Cle par lieu ; adresse structuree pour que chaque
-// consommateur la formate a sa main (footer : complete ; horaires : rue + ville).
 export const ADRESSES = {
   octodure: {
     name: "Stade d’Octodure",
