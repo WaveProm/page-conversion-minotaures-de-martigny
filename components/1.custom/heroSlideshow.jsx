@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 // l'AVIF/WebP + les tailles responsive à partir du JPG source. Tous preload (hero =
 // premier écran) ; la slide 1 est l'élément LCP et garde la priorité haute.
 
-const CYCLE = 10; // secondes — durée d'un tour complet (cinématique, hors plafond motion2)
-const FADE = 0.5; // secondes — durée du fondu croisé entre deux visuels
+const CYCLE = 10;
+const FADE = 0.5;
 
 // Un visuel = une donnée. `position` = cadrage responsive du sujet (object-position)
 // par palier : { base, sm, md, lg }. base = mobile ; un palier omis hérite du précédent.

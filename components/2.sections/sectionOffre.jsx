@@ -1,3 +1,5 @@
+import { CTAGroup } from "@/components/1.custom/CTA";
+
 export const SectionOffre = () => {
   return (
     <section className="bg-[#111] py-12 h-fit md:h-[50svh] border-y border-white/10 dark overflow-x-clip">
@@ -11,6 +13,8 @@ export const SectionOffre = () => {
             2 entraînements.
           </span>
         </h2>
+
+        <CTAGroup variant="dark" className="mt-xl" />
       </div>
     </section>
   );

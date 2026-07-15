@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-// Visuel 4:5 => split 1/2
+import { CTAGroup } from "@/components/1.custom/CTA";
 
 export const SectionMission = () => {
   return (
@@ -23,6 +22,8 @@ export const SectionMission = () => {
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
               Rejoins une équipe qui compte sur toi.
             </p>
+
+            <CTAGroup variant="light" className="mt-l" />
           </div>
 
           <div className="flex flex-col lg:order-1">

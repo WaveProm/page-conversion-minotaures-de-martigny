@@ -1,4 +1,5 @@
 import { cva } from "class-variance-authority";
+import { InscriptionTrigger } from "@/components/1.custom/inscription/inscriptionTrigger";
 import { cn } from "@/lib/utils";
 
 export const CTAWrap = ({ children, className }) => {
@@ -63,5 +64,51 @@ export const CTA = ({
     >
       {children}
     </button>
+  );
+};
+
+// Teinte des bordures et du texte secondaire selon le fond de la section.
+// Seule variable entre les deux variantes : le reste est identique.
+const ctaGroupStyles = {
+  light: { border: "border-white/20", secondaryText: "text-white" },
+  dark: { border: "border-white/20", secondaryText: "text-white" },
+};
+
+// Groupe CTA complet, pret a poser sous un bloc de copy : carte transparente qui
+// empile un CTA primaire (ouvre le pop-up d'inscription) et un secondaire (numero).
+// `variant` "light" (fond clair) ou "dark" (fond sombre) ; `className` porte le
+// placement (marge). Empiles pleine largeur sur mobile, cote a cote a partir de md.
+export const CTAGroup = ({ variant = "light", className }) => {
+  const styles = ctaGroupStyles[variant];
+  const buttonBase =
+    "w-full max-w-none justify-center border font-medium md:w-fit md:max-w-fit";
+  return (
+    <div
+      className={cn(
+        "flex w-full flex-col rounded-xl border px-2 py-2 bg-black md:w-fit",
+        styles.border,
+        className,
+      )}
+    >
+      <CTAWrap className="my-0 py-0">
+        <InscriptionTrigger
+          className={cn(buttonBase, styles.border, "bg-[#ff0000] text-white")}
+        >
+          Je réserve mes essais offerts
+          <CTAIcon src="/chevron-dots.svg" />
+        </InscriptionTrigger>
+        <CTA
+          className={cn(
+            buttonBase,
+            styles.border,
+            "bg-transparent",
+            styles.secondaryText,
+          )}
+        >
+          En savoir plus : 078 657 61 60
+          <CTAIcon src="/chevron-dots.svg" />
+        </CTA>
+      </CTAWrap>
+    </div>
   );
 };

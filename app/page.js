@@ -7,6 +7,7 @@ import { SectionOffre } from "@/components/2.sections/sectionOffre";
 import { SectionPlayers } from "@/components/2.sections/sectionPlayers";
 import SectionSchedule from "@/components/2.sections/sectionSchedule";
 import { SectionSponsoring } from "@/components/2.sections/sectionSponsoring";
+import Script from "next/script";
 
 const description =
   "Baseball à Martigny, en Valais. Juniors dès 9 ans et adultes de tous niveaux, depuis 2008. Matériel fourni, 2 entraînements d'essai offerts.";
@@ -80,7 +81,7 @@ const jsonLd = {
 const Page = () => {
   return (
     <>
-      <script
+      <Script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD échappé (<)
         dangerouslySetInnerHTML={{

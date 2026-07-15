@@ -3,7 +3,6 @@ import { SectionClub } from "@/components/2.sections/sectionClub";
 import ArrowUpRight from "@/components/icon/arrow-up-right";
 import { PinAtEnd } from "@/components/1.custom/pinAtEnd";
 import { GrainVeil } from "@/lib/shaders/grainVeil";
-
 import { PRESS } from "@/config/press";
 import Image from "next/image";
 

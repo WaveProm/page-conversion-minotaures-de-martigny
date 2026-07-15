@@ -1,6 +1,5 @@
 import Image from "next/image";
-
-// Visuel 4:5 => split 1/2
+import { CTAGroup } from "@/components/1.custom/CTA";
 
 export const SectionElite = () => {
   return (
@@ -26,6 +25,8 @@ export const SectionElite = () => {
               sous les couleurs des Minotaures.
             </p>
             <p>À toi de tenter le coup.</p>
+
+            <CTAGroup variant="dark" className="mt-l" />
           </div>
 
           <div className="flex flex-col lg:order-1">

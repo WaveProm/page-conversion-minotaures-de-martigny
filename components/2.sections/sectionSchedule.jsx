@@ -1,3 +1,4 @@
+import { CTAGroup } from "@/components/1.custom/CTA";
 import ArrowUpRight from "../icon/arrow-up-right";
 
 export default function SectionSchedule2() {
@@ -49,6 +50,8 @@ export default function SectionSchedule2() {
         <small className="text-[14px] my-4 text-red-500">
           *Juniors : pas d'entraînements durant les congés scolaires
         </small>
+
+        <CTAGroup variant="light" className="mt-l" />
       </div>
 
       <div className="flex-1"></div>
