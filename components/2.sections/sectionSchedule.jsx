@@ -51,7 +51,7 @@ export default function SectionSchedule2() {
           *Juniors : pas d'entraînements durant les congés scolaires
         </small>
 
-        <CTAGroup variant="light" className="mt-l" />
+        <CTAGroup variant="light" />
       </div>
 
       <div className="flex-1"></div>

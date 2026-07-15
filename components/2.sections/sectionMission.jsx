@@ -10,9 +10,7 @@ export const SectionMission = () => {
             <h2 className="text-[48px] tracking-tight leading-none font-semibold text-[#111111]">
               Pourquoi le baseball ?
             </h2>
-            <h3 className="text-[30px] font-medium tracking-tight">
-              Si tu as de 9 à 99 ans :
-            </h3>
+
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
               Gagne en assurance grâce à un jeu où chacun brille sur le terrain.
             </p>

@@ -8,11 +8,8 @@ export const SectionElite = () => {
         <div className="grid grid-cols-1 gap-x-24 gap-y-l lg:grid-cols-2">
           <div className="flex flex-col gap-m lg:order-2 [&>p]:text-[24px] [&>p]:leading-normal [&>p]:tracking-tight">
             <h2 className="text-[48px] tracking-tighter leading-none font-semibold">
-              Jouer pour gagner.
-            </h2>
-            <h3 className="text-[30px] font-medium tracking-tight">
               Jusqu'où iras-tu ?
-            </h3>
+            </h2>
 
             <p>La balle claque sur ta batte et toute ton équipe se lève.</p>
             <p>
