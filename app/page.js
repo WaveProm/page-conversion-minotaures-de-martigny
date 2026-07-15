@@ -5,7 +5,7 @@ import { SectionElite } from "@/components/2.sections/sectionElite";
 import { SectionMission } from "@/components/2.sections/sectionMission";
 import { SectionOffre } from "@/components/2.sections/sectionOffre";
 import { SectionPlayers } from "@/components/2.sections/sectionPlayers";
-import SectionSchedule2 from "@/components/2.sections/sectionSchedule2";
+import SectionSchedule from "@/components/2.sections/sectionSchedule";
 import { SectionSponsoring } from "@/components/2.sections/sectionSponsoring";
 
 const description =
@@ -41,12 +41,13 @@ export const metadata = {
   },
 };
 
-// Données structurées (schema.org) — SportsClub, sous-type de LocalBusiness.
+// Données structurées (schema.org) — multi-type [SportsClub, SportsOrganization] :
+// SportsClub (LocalBusiness) porte adresse/géo/priceRange ; "sport" n'existe QUE sur SportsOrganization.
 // NAP repris tel quel du site (footer + config/adresses.js). Coordonnées géo :
 // Stade d'Octodure, Rue du Levant 97, géocodage réel recoupé (Google + OSM).
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SportsClub",
+  "@type": ["SportsClub", "SportsOrganization"],
   "@id": "https://minotaures-de-martigny.vercel.app/#club",
   name: "Les Minotaures de Martigny",
   url: "https://minotaures-de-martigny.vercel.app",
@@ -56,6 +57,7 @@ const jsonLd = {
     "Club de baseball à Martigny, en Valais, fondé en 2008. Juniors dès 9 ans et adultes de tous niveaux, de la découverte à la 1ère ligue du Championnat suisse.",
   sport: "Baseball",
   foundingDate: "2008",
+  priceRange: "200",
   telephone: "+41786576160",
   email: "president@minotaures.ch",
   address: {
@@ -91,7 +93,7 @@ const Page = () => {
         <SectionElite />
         <SectionOffre />
         <SectionPlayers />
-        <SectionSchedule2 />
+        <SectionSchedule />
         <SectionCommunity />
         <SectionSponsoring />
         <Footer />

@@ -13,25 +13,13 @@ export const Hero = () => {
     <section
       className="relative overflow-x-clip dark bg-black w-screen"
       style={{
-        // Premier ecran PHYSIQUE complet : sur iOS 26, aucune unite viewport
-        // (svh/lvh/dvh) n'atteint les bords de l'ecran — les safe areas sont
-        // HORS du viewport. lvh (toolbar retractee) + les deux insets = ecran.
         minHeight:
           "calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px))",
       }}
     >
-      {/* Fond en FLUX NORMAL (doctrine apple.com : jamais fixed/sticky pour un
-          fond — boite svh trop courte par construction + bugs sticky iOS 26 =
-          les bandes noires). L'image couvre TOUTE la section, la section couvre
-          tout le premier ecran : plus aucun pixel laisse au body. */}
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
         <HeroSlideshow />
       </div>
-
-      {/* Voile halftone : SEUL element epingle a l'ecran. sticky scope par un
-          parent absolute → zero impact de flux, pas de marge negative couplee.
-          Le sticky lui-meme ne porte AUCUN fond : Safari 26 echantillonne les
-          fonds des fixed/sticky pres des bords pour teinter sa toolbar. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-1"
@@ -52,7 +40,7 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className="relative z-10 flex min-h-svh flex-col justify-end px-2.5 md:px-page pt-28 pb-[calc(env(safe-area-inset-bottom,0px)+var(--space-l))] md:justify-start md:py-2xl">
+      <div className="relative z-10 flex min-h-svh flex-col justify-end px-2.5 md:px-page pt-28 pb-[calc(env(safe-area-inset-bottom,0)+var(--space-l))] md:justify-start md:py-2xl">
         <div>
           <img
             src="/hero/logo-minotaures.svg"
