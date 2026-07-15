@@ -26,7 +26,7 @@ export const SectionElite = () => {
             </p>
             <p>À toi de tenter le coup.</p>
 
-            <CTAGroup variant="dark" className="mt-l" />
+            <CTAGroup variant="light" />
           </div>
 
           <div className="flex flex-col lg:order-1">

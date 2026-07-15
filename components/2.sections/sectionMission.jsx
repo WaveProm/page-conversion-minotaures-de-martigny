@@ -23,7 +23,7 @@ export const SectionMission = () => {
               Rejoins une équipe qui compte sur toi.
             </p>
 
-            <CTAGroup variant="light" className="mt-l" />
+            <CTAGroup variant="light" />
           </div>
 
           <div className="flex flex-col lg:order-1">

@@ -13,8 +13,9 @@ export const SectionOffre = () => {
             2 entraînements.
           </span>
         </h2>
-
-        <CTAGroup variant="dark" className="mt-xl" />
+        <div className="w-full flex justify-center max-h-fit">
+          <CTAGroup variant="dark" className="mt-xl" />
+        </div>
       </div>
     </section>
   );

@@ -17,31 +17,26 @@ import { useScrollFill } from "@/lib/animations/useScrollProgress";
 const TIMELINE = [
   {
     year: "2008",
-    text: (
-      <>
-        Tout commence avec des passionnés, le soutien de la ville, et la passion
-        du baseball.
-      </>
-    ),
+    text: "Tout commence avec un groupe de passionnés du baseball et le soutien de la ville",
   },
   {
     year: "2009",
-    text: "Le club trouve sa maison au Stade d'Octodure et dispute son premier championnat officiel.",
+    text: "Le club trouve sa maison au Stade d'Octodure et dispute son premier championnat officiel",
   },
-  { year: "2023", text: "🏆 Les Minotaures sont sacrés champions romands." },
+  { year: "2023", text: "🏆 Les Minotaures sont sacrés champions romands" },
   {
     year: "2024",
     text: (
       <>
         🏆 Les Minotaures sont 3
         <span className="align-super text-[0.6em]">èmes</span> du championnat
-        suisse de 1<span className="align-super text-[0.6em]">ère</span> ligue.
+        suisse de 1<span className="align-super text-[0.6em]">ère</span> ligue
       </>
     ),
   },
   {
     year: "Aujourd'hui",
-    text: "L'histoire continue, écrite par une trentaine de joueurs unis par un sport exceptionnel.",
+    text: "L'histoire continue, écrite par une trentaine de joueurs unis par un sport exceptionnel",
   },
 ];
 
