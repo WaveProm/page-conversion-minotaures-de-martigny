@@ -13,7 +13,7 @@ export const SectionClub = () => {
         </div>
 
         <Image
-          src="/hero/champions-romands.jpg"
+          src="/hero/minotaures-equipe-2.jpg"
           alt="L'équipe des Minotaures de Martigny, sacrée championne romande en 2023"
           width={1080}
           height={675}
@@ -21,10 +21,6 @@ export const SectionClub = () => {
           sizes="(min-width: 64rem) 1200px, 100vw"
           className="mt-2xl h-auto w-full"
         />
-
-        <p className="my-s mx-xs text-cap text-ink-2">
-          Les Minotaures de Martigny sacrés champions romands en 2023.
-        </p>
       </div>
     </section>
   );

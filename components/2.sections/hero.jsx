@@ -69,7 +69,7 @@ export const Hero = () => {
             </h1>
           </header>
           <p className="text-green-400 text-2xl font-semibold tracking-tighter">
-            De 9 à 99 ans · Aucun niveau requis
+            De 9 à 99 ans
           </p>
 
           <Marquee

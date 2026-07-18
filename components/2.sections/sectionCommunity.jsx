@@ -14,11 +14,19 @@ const GrainScrim = () => (
     style={{
       opacity: "min(1, calc(var(--p) * 2))",
 
-      transform: "translateZ(0)", // Couche GPU dédiée
+      transform: "translateZ(0)", // Couche GPU dédiée, ne pas supprimer
       willChange: "opacity",
     }}
   />
 );
+
+const Label = ({ children }) => {
+  return (
+    <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
+      {children}
+    </h4>
+  );
+};
 
 export const SectionCommunity = () => {
   return (
@@ -47,67 +55,16 @@ export const SectionCommunity = () => {
         <GrainScrim />
       </div>
 
-      <PinAtEnd className="dark bg-transparent z-10 flex flex-col justify-center min-h-svh max-w-content mx-auto gap-xl px-page">
+      {/* Rythme vertical : la gouttiere pose 3rem entre chaque bloc. Les deux
+          ecarts qui s'en ecartent ajoutent leur delta en padding — 1rem sous la
+          presse (soit 4rem entre les deux parties), 7rem sous les cartes pour
+          fermer la section. */}
+      <PinAtEnd className="dark bg-transparent z-10 flex flex-col justify-center min-h-svh max-w-content mx-auto gap-[3rem] px-page">
         <h2 className="font-semibold leading-none tracking-tighter text-5xl text-white mb6 ">
           Depuis 2008, nous faisons vivre le baseball en Valais
         </h2>
-        <h3 className="font-semibold text-[36px] tracking-tighter">
-          Au-delà du terrain
-        </h3>
-
-        <div className="grid grid-cols-1 gap-y-2xl lg:grid-cols-2 lg:items-start lg:gap-x-2xl">
-          <div>
-            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
-              La Colonie de Ravoire
-            </h4>
-
-            <p className="mt-xs text-[22px] text-white">
-              À la colonie de Ravoire, on fait découvrir le baseball aux enfants
-              pendant leurs vacances d’été. Pour beaucoup, c’est une première :
-              un sport d’équipe, de stratégie, dehors, loin des écrans.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
-              Dans les écoles
-            </h4>
-
-            <p className="mt-xs text-[22px] text-white">
-              On amène le baseball là où il n’arrive jamais seul : dans les
-              écoles. Le temps d’une initiation, les enfants jouent et
-              découvrent l'esprit d'équipe.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
-              Les Junior Days
-            </h4>
-
-            <p className="mt-xs text-[22px] text-white">
-              Aux Junior Days de Martigny, on plante notre cage de frappe en
-              plein cœur du CERM. Des centaines d’enfants s’y sont arrêtés pour
-              lancer et batter pour la première fois.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-semibold tracking-tight text-[24px] text-[#ff0000] bg-white w-fit px-1 py-1 leading-none">
-              Martigny ville propre
-            </h4>
-
-            <p className="mt-xs text-[22px] text-white">
-              La Ville de Martigny met ses infrastructures à notre disposition
-              toute l’année. On lui rend la pareille : quand elle lance Martigny
-              ville propre, on enfile les gants et on nettoie la ville avec ses
-              habitants.
-            </p>
-          </div>
-        </div>
-
         <section>
-          <div className="mx-auto grid w-full grid-cols-1 gap-x-gutter-wide gap-y-xl py-2xl lg:grid-cols-3">
+          <div className="mx-auto grid w-full grid-cols-1 gap-x-gutter-wide gap-y-xl pb-[1rem] lg:grid-cols-3">
             <header className="lg:col-span-3">
               <h3 className="font-semibold text-[36px] tracking-tighter text-white">
                 Dans la presse
@@ -149,6 +106,53 @@ export const SectionCommunity = () => {
             ))}
           </div>
         </section>
+
+        <h3 className="font-semibold text-[36px] tracking-tighter">
+          Au-delà du terrain
+        </h3>
+
+        <div className="grid grid-cols-1 gap-y-2xl pb-[7rem] lg:grid-cols-2 lg:items-start lg:gap-x-2xl">
+          <div>
+            <Label>La Colonie de Ravoire</Label>
+
+            <p className="mt-xs text-[22px] text-white">
+              À la colonie de Ravoire, on fait découvrir le baseball aux enfants
+              pendant leurs vacances d’été. Pour beaucoup, c’est une première :
+              un sport d’équipe, de stratégie, dehors, loin des écrans.
+            </p>
+          </div>
+
+          <div>
+            <Label>Dans les écoles</Label>
+
+            <p className="mt-xs text-[22px] text-white">
+              On amène le baseball là où il n’arrive jamais seul : dans les
+              écoles. Le temps d’une initiation, les enfants jouent et
+              découvrent l'esprit d'équipe.
+            </p>
+          </div>
+
+          <div>
+            <Label>Les Junior Days</Label>
+
+            <p className="mt-xs text-[22px] text-white">
+              Aux Junior Days de Martigny, on plante notre cage de frappe en
+              plein cœur du CERM. Des centaines d’enfants s’y sont arrêtés pour
+              lancer et batter pour la première fois.
+            </p>
+          </div>
+
+          <div>
+            <Label>Martigny ville propre</Label>
+
+            <p className="mt-xs text-[22px] text-white">
+              La Ville de Martigny met ses infrastructures à notre disposition
+              toute l’année. On lui rend la pareille : quand elle lance Martigny
+              ville propre, on enfile les gants et on nettoie la ville avec ses
+              habitants.
+            </p>
+          </div>
+        </div>
       </PinAtEnd>
 
       {/* La VRAIE section suivante joue le couvercle : opaque (z-20), elle remonte
