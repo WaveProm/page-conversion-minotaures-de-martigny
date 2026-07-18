@@ -1,4 +1,5 @@
 import { CTA, CTAIcon, CTAWrap } from "@/components/1.custom/CTA";
+import { VenitianReveal } from "@/components/1.custom/venitianReveal/venitianReveal";
 import HeroSlideshow from "@/components/1.custom/heroSlideshow";
 import { MARQUEE_LOGOS } from "@/config/marquee";
 import { GrainGradientVeil } from "@/lib/shaders/grainGradientVeil";
@@ -117,6 +118,8 @@ export const Hero = () => {
           </FrostedCard>
         </div>
       </div>
+
+      <VenitianReveal />
     </section>
   );
 };

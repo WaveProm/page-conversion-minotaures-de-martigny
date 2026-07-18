@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "4840"],
       "port": 4840
+    },
+    {
+      "name": "reveal",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-graydafflon-Desktop-minotaures-de-martigny/17ceb045-bdb6-42a9-afea-6e3d7bfbe50d/scratchpad/serve-reveal.js"],
+      "port": 4841
     }
   ]
 }
