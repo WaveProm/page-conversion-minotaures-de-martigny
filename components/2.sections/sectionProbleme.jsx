@@ -1,24 +1,24 @@
 import Image from "next/image";
 import { CTAGroup } from "@/components/1.custom/CTA";
 
-export const SectionMission = () => {
+export const SectionProbleme = () => {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-content px-page py-2xl">
         <div className="grid grid-cols-1 gap-x-24 gap-y-l lg:grid-cols-2">
           <div className="flex flex-col gap-m lg:order-2">
             <h2 className="text-[48px] tracking-tight leading-none font-semibold text-[#111111]">
-              Pourquoi le baseball ?
+              Est-ce que ça te parle ?
             </h2>
 
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Gagne en assurance grâce à un jeu où chacun brille sur le terrain.
+              Tu veux être sélectionné à chaque match
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Pratique un sport aussi athlétique que stratégique.
+              Tu veux faire partie d'une équipe soudée
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Rejoins une équipe qui compte sur toi.
+              Tu veux prendre du plaisir, sans pression
             </p>
 
             <CTAGroup variant="light" />

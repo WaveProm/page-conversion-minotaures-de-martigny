@@ -12,6 +12,18 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["/private/tmp/claude-501/-Users-graydafflon-Desktop-minotaures-de-martigny/17ceb045-bdb6-42a9-afea-6e3d7bfbe50d/scratchpad/serve-reveal.js"],
       "port": 4841
+    },
+    {
+      "name": "bench-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/graydafflon/perf-pro-max", "run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "bench-media",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/graydafflon/perf-pro-max/labo/scripts/media-server.mjs"],
+      "port": 8788
     }
   ]
 }

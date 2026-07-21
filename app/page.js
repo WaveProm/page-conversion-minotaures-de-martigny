@@ -2,8 +2,8 @@ import { Footer } from "@/components/2.sections/footer";
 import { Hero } from "@/components/2.sections/hero";
 import { SectionAutorite } from "@/components/2.sections/sectionAutorite";
 import { SectionCommunity } from "@/components/2.sections/sectionCommunity";
-import { SectionElite } from "@/components/2.sections/sectionElite";
-import { SectionMission } from "@/components/2.sections/sectionMission";
+import { SectionBenefice } from "@/components/2.sections/sectionBenefice";
+import { SectionProbleme } from "@/components/2.sections/sectionProbleme";
 import { SectionOffre } from "@/components/2.sections/sectionOffre";
 import { SectionPlayers } from "@/components/2.sections/sectionPlayers";
 import SectionSchedule from "@/components/2.sections/sectionSchedule";
@@ -91,9 +91,9 @@ const Page = () => {
       />
       <main className="w-full h-full">
         <Hero />
-        <SectionMission />
-        {/**<SectionAutorite /> */}
-        <SectionElite />
+        <SectionProbleme />
+        <SectionAutorite />
+        <SectionBenefice />
         <SectionOffre />
         <SectionPlayers />
         <SectionSchedule />

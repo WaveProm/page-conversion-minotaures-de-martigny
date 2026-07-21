@@ -1,27 +1,21 @@
 import Image from "next/image";
 import { CTAGroup } from "@/components/1.custom/CTA";
 
-export const SectionElite = () => {
+export const SectionBenefice = () => {
   return (
     <section className="dark">
       <div className="mx-auto max-w-content px-page py-2xl">
         <div className="grid grid-cols-1 gap-x-24 gap-y-l lg:grid-cols-2">
           <div className="flex flex-col gap-m lg:order-2 [&>p]:text-[24px] [&>p]:leading-normal [&>p]:tracking-tight">
             <h2 className="text-[48px] tracking-tighter leading-none font-semibold">
-              Jusqu'où iras-tu ?
+              Commence un sport exceptionnel.
             </h2>
 
-            <p>La balle claque sur ta batte et toute ton équipe se lève.</p>
             <p>
-              Tu joues pour gagner.
-              <br />
+              Gagne en assurance grâce à un jeu où chacun brille sur le terrain
             </p>
-            <p>Tu participes au championnat suisse. </p>
-            <p>
-              Le même jeu qui remplit les stades de New York à Tokyo, joué ici,
-              sous les couleurs des Minotaures.
-            </p>
-            <p>À toi de tenter le coup.</p>
+            <p>Rejoins une équipe qui compte sur toi</p>
+            <p>Deviens un stratège et un athlète</p>
 
             <CTAGroup variant="light" />
           </div>
