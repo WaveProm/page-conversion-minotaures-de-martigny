@@ -18,14 +18,14 @@ export const SectionAutorite = () => {
     <section className="relative overflow-clip bg-[#111] lg:flex lg:min-h-svh lg:flex-col lg:justify-end">
       <div className="relative z-10 mx-auto w-full max-w-content px-page py-2xl lg:max-w-none">
         <div className="flex flex-col">
-          <h2 className="font-semibold text-[48px] tracking-tighter leading-none text-white mb-2">
+          <h2 className="font-semibold text-[48px] tracking-tighter leading-none text-white mb-8">
             Champions <span className="text-[#ff0000]">romands</span>.
             {/* Coupe apres la 1re phrase, mobile seulement : display:none sur un
                 <br> supprime le saut de ligne a partir de lg. */}
             <br className="lg:hidden" /> Et une vraie{" "}
             <span className="text-[#ff0000]">famille</span>.
           </h2>
-          <p className="text-2xl text-white leading-none tracking-tight font-semibold mb-4">
+          <p className="text-2xl text-white leading-none tracking-tight font-medium mb-4">
             Un club où le banc de touche n'existe pas.
           </p>
 
