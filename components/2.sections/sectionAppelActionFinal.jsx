@@ -22,10 +22,10 @@ export const SectionAppelFinal = () => {
   return (
     <section className="flex min-h-svh items-center bg-black">
       <InView className="mx-auto w-full max-w-content px-page py-2xl">
-        <div className="mx-auto max-w-[46rem] text-center">
+        <div className="mx-auto max-w-184 text-center">
           <p
             style={delay(0)}
-            className="credits-reveal text-2xl tracking-tight text-white"
+            className="credits-reveal mt-xl font-semibold text-[48px] tracking-tighter leading-none text-white"
           >
             Imagine...
           </p>
@@ -58,7 +58,7 @@ export const SectionAppelFinal = () => {
 
           <hr
             style={delay(BODY.length + 3)}
-            className="credits-reveal mx-auto my-xl h-px w-[4rem] border-0 bg-white/25"
+            className="credits-reveal mx-auto my-xl h-px w-16 border-0 bg-white/25"
           />
 
           <div

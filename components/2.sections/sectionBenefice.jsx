@@ -18,7 +18,7 @@ export const SectionBenefice = () => {
             <CTAGroup variant="light" />
           </div>
 
-          <div className="flex flex-col lg:order-1">
+          <figure className="flex flex-col lg:order-1">
             <div className="relative">
               <Image
                 src="/minotaures-boudet.jpg"
@@ -32,11 +32,13 @@ export const SectionBenefice = () => {
               />
             </div>
 
-            <small className="text-[#333333] mt-4 text-[18px]">
+            {/* Legende en polaroide : rectangle rouge colle sous la photo. Le
+                <br /> final de l'ancienne legende est retire : dans un bloc a
+                fond plein, il creerait une ligne vide visible. */}
+            <figcaption className="bg-[#ff0000] px-m py-s text-[18px] font-medium text-white">
               Un Minotaure frappe fort.
-              <br />
-            </small>
-          </div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

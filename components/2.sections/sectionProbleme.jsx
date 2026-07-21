@@ -24,7 +24,7 @@ export const SectionProbleme = () => {
             <CTAGroup variant="light" />
           </div>
 
-          <div className="flex flex-col lg:order-1">
+          <figure className="flex flex-col lg:order-1">
             <div className="relative">
               <Image
                 src="/minotaures-coach.jpg"
@@ -40,12 +40,13 @@ export const SectionProbleme = () => {
               </span>
             </div>
 
-            <small className="text-[#333333] mt-4 text-[18px]">
+            {/* Legende en polaroide : rectangle rouge colle sous la photo. */}
+            <figcaption className="bg-[#ff0000] px-m py-s text-[18px] font-medium text-white">
               Un bon entraîneur change un match.
               <br />
               Un grand entraîneur change une vie.
-            </small>
-          </div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
