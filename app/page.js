@@ -1,5 +1,6 @@
 import { Footer } from "@/components/2.sections/footer";
 import { Hero } from "@/components/2.sections/hero";
+import { SectionAppelFinal } from "@/components/2.sections/sectionAppelActionFinal";
 import { SectionAutorite } from "@/components/2.sections/sectionAutorite";
 import { SectionCommunity } from "@/components/2.sections/sectionCommunity";
 import { SectionBenefice } from "@/components/2.sections/sectionBenefice";
@@ -98,6 +99,7 @@ const Page = () => {
         <SectionPlayers />
         <SectionSchedule />
         <SectionCommunity />
+        <SectionAppelFinal />
         <SectionSponsoring />
         <Footer />
       </main>

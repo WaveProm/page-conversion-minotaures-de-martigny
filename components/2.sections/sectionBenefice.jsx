@@ -8,14 +8,12 @@ export const SectionBenefice = () => {
         <div className="grid grid-cols-1 gap-x-24 gap-y-l lg:grid-cols-2">
           <div className="flex flex-col gap-m lg:order-2 [&>p]:text-[24px] [&>p]:leading-normal [&>p]:tracking-tight">
             <h2 className="text-[48px] tracking-tighter leading-none font-semibold">
-              Commence un sport exceptionnel.
+              Commence un sport exceptionnel et...
             </h2>
 
-            <p>
-              Gagne en assurance grâce à un jeu où chacun brille sur le terrain
-            </p>
-            <p>Rejoins une équipe qui compte sur toi</p>
-            <p>Deviens un stratège et un athlète</p>
+            <p>→ Gagne en assurance grâce à un jeu où chacun brille</p>
+            <p>→ Rejoins une équipe qui compte sur toi</p>
+            <p>→ Deviens un stratège et un athlète</p>
 
             <CTAGroup variant="light" />
           </div>

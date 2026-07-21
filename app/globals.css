@@ -437,6 +437,31 @@ select {
   }
 }
 
+/* Reveal du bloc de clôture ("générique") : chaque ligne monte et se révèle,
+   l'une après l'autre, à l'entrée à l'écran. Même mécanique que player-reveal
+   (keyframe one-shot, délai posé inline, déclenché par [data-shown] d'InView),
+   mais 800ms au lieu de 300 : registre cinématique, HORS périmètre motion2 —
+   le plafond de 300ms de motion2 ne couvre que l'UI, pas le décoratif.
+   translate + opacity seuls = compositor pur, aucun layout. */
+@keyframes credits-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .credits-reveal {
+    opacity: 0;
+  }
+  [data-shown] .credits-reveal {
+    animation: credits-reveal var(--duration-800) var(--ease-out-quint) both;
+  }
+}
+
 input:focus,
 textarea:focus {
   outline: none;

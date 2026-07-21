@@ -12,13 +12,13 @@ export const SectionProbleme = () => {
             </h2>
 
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Tu veux être sélectionné à chaque match
+              → Tu veux être sélectionné à chaque match ?
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Tu veux faire partie d'une équipe soudée
+              → Tu veux faire partie d'une équipe soudée ?
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              Tu veux prendre du plaisir, sans pression
+              → Tu veux prendre du plaisir, sans pression ?
             </p>
 
             <CTAGroup variant="light" />

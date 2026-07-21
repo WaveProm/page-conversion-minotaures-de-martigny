@@ -15,25 +15,49 @@ import { GrainGradientVeil } from "@/lib/shaders/grainGradientVeil";
 // (Safari echantillonne les fonds des elements epingles pour teinter sa toolbar).
 export const SectionAutorite = () => {
   return (
-    <section className="relative overflow-clip bg-white lg:flex lg:min-h-svh lg:flex-col lg:justify-end">
+    <section className="relative overflow-clip bg-[#111] lg:flex lg:min-h-svh lg:flex-col lg:justify-end">
       <div className="relative z-10 mx-auto w-full max-w-content px-page py-2xl lg:max-w-none">
-        <div className="flex flex-col gap-m">
-          <h2 className="font-semibold text-[48px] tracking-tighter leading-none text-[#111111] lg:text-white">
-            Champions romands. Et une vraie famille.
+        <div className="flex flex-col">
+          <h2 className="font-semibold text-[48px] tracking-tighter leading-none text-white mb-2">
+            Champions <span className="text-[#ff0000]">romands</span>.
+            {/* Coupe apres la 1re phrase, mobile seulement : display:none sur un
+                <br> supprime le saut de ligne a partir de lg. */}
+            <br className="lg:hidden" /> Et une vraie{" "}
+            <span className="text-[#ff0000]">famille</span>.
           </h2>
+          <p className="text-2xl text-white leading-none tracking-tight font-semibold mb-4">
+            Un club où le banc de touche n'existe pas.
+          </p>
 
-          <p className="text-2xl text-[#222222] leading-normal tracking-tight lg:text-white">
-            Champions romands 2023
-          </p>
-          <p className="text-2xl text-[#222222] leading-normal tracking-tight lg:text-white">
-            3e du championnat suisse en 2024
-          </p>
-          <p className="text-2xl text-[#222222] leading-normal tracking-tight lg:text-white">
-            Un club inclusif, ouvert à tous, où le banc de touche n'existe pas.
-          </p>
-          <p className="text-2xl text-[#222222] leading-normal tracking-tight lg:text-white">
-            Plus de 15 ans à faire vivre le baseball à Martigny, en Valais.
-          </p>
+          {/* Palmares — les lettrages sont des images de texte : l'alt porte le
+              sens. Lettrages tres allonges (~12:1), donc brides en largeur pour
+              ne pas deborder sur mobile ; le 15 se dimensionne en hauteur pour
+              s'aligner avec le "+" et le "ans" qui l'encadrent. */}
+          <div className="flex flex-col gap-4 my-6">
+            <img
+              src="/champions2023.svg"
+              alt="Sacrés champions romands 2023"
+              draggable={false}
+              className="h-auto w-full max-w-104 lg:max-w-136"
+            />
+            <img
+              src="/3e2024.svg"
+              alt="3e du championnat suisse en 2024"
+              draggable={false}
+              className="h-auto w-full max-w-104 lg:max-w-136"
+            />
+
+            <p className="flex items-center gap-x-3 mt-4 text-3xl text-white tracking-tight font-semibold">
+              <span>+</span>
+              <img
+                src="/15.svg"
+                alt="15"
+                draggable={false}
+                className="h-12 w-auto lg:h-14"
+              />
+              <span>ans d'existence</span>
+            </p>
+          </div>
 
           <CTAGroup variant="light" />
         </div>
@@ -46,7 +70,7 @@ export const SectionAutorite = () => {
         <div className="sticky top-0 h-svh">
           <GrainGradientVeil
             from="bottom"
-            start={30}
+            start={40}
             end={100}
             grain={2}
             strength={0.8}
