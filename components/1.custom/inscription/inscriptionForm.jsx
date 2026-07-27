@@ -11,7 +11,6 @@ import { formatSwissPhone, normalizeSwissPhone } from "./telephone";
 const CATEGORIES = [
   { value: "junior", label: "Junior (9-15 ans)" },
   { value: "adult", label: "Adulte" },
-  { value: "leisure", label: "Sport détente" },
 ];
 
 const radioClass =

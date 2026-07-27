@@ -14,6 +14,12 @@
       "port": 4841
     },
     {
+      "name": "arlettaz",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-graydafflon-Desktop-minotaures-de-martigny/30e21c3d-9772-4ec1-ac04-bcc90c104335/scratchpad/serve-arlettaz.js"],
+      "port": 4842
+    },
+    {
       "name": "bench-web",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "/Users/graydafflon/perf-pro-max", "run", "dev"],
@@ -24,6 +30,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["/Users/graydafflon/perf-pro-max/labo/scripts/media-server.mjs"],
       "port": 8788
+    },
+    {
+      "name": "pattern-labinno",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/Users/graydafflon/réalisations-waveprom/patterns/animation-pattern-labinno/serve.mjs"],
+      "port": 8741
     }
   ]
 }

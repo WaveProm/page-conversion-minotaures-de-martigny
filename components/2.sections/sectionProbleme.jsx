@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CTAGroup } from "@/components/1.custom/CTA";
+import ArrowRightCircleFill from "@/components/icon/arrow-right-circle-fill";
 
 export const SectionProbleme = () => {
   return (
@@ -12,13 +13,16 @@ export const SectionProbleme = () => {
             </h2>
 
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              → Tu veux faire partie d'une équipe soudée ?
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              Tu veux faire partie d'une équipe soudée ?
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              → Tu veux prendre du plaisir, sans pression ?
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              Tu veux prendre du plaisir, sans pression ?
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              → Tu cherches à te challenger et à te dépasser ?
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              Tu cherches à te challenger et à te dépasser ?
             </p>
 
             <CTAGroup variant="light" />

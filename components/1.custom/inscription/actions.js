@@ -30,7 +30,7 @@ export async function submitRegistration(_previousState, formData) {
   const phone = normalizeSwissPhone(values.phone);
   if (!phone.ok)
     return {
-      error: "Ce numéro suisse n'est pas valide (ex. 079 657 61 60).",
+      error: "Ce numéro suisse n'est pas valide (ex. 079 123 45 67).",
       values,
     };
 
@@ -54,7 +54,8 @@ export async function submitRegistration(_previousState, formData) {
     } catch (error) {
       console.error("[inscription] envoi webhook KO :", error);
       return {
-        error: "L'envoi a échoué. Réessayez, ou appelez le 078 657 61 60.",
+        error:
+          "L'envoi a échoué. Réessayez, ou écrivez à president@minotaures.ch.",
         values,
       };
     }

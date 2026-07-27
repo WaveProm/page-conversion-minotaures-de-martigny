@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CTAGroup } from "@/components/1.custom/CTA";
+import ArrowRightCircleFill from "@/components/icon/arrow-right-circle-fill";
 
 export const SectionBenefice = () => {
   return (
@@ -11,9 +12,18 @@ export const SectionBenefice = () => {
               Commence un sport exceptionnel et...
             </h2>
 
-            <p>→ Gagne en assurance grâce à un jeu où chacun brille</p>
-            <p>→ Rejoins une équipe qui compte sur toi</p>
-            <p>→ Deviens un stratège et un athlète</p>
+            <p>
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              Gagne en assurance grâce à un jeu où chacun brille
+            </p>
+            <p>
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              Rejoins une équipe qui compte sur toi
+            </p>
+            <p>
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              Deviens un stratège et un athlète
+            </p>
 
             <CTAGroup variant="light" />
           </div>

@@ -1,8 +1,9 @@
-import { CTA, CTAIcon, CTAWrap } from "@/components/1.custom/CTA";
+import { CTAIcon, CTAWrap, ctaVariants } from "@/components/1.custom/CTA";
 import { VenitianReveal } from "@/components/1.custom/venitianReveal/venitianReveal";
 import HeroSlideshow from "@/components/1.custom/heroSlideshow";
 import { MARQUEE_LOGOS } from "@/config/marquee";
 import { GrainGradientVeil } from "@/lib/shaders/grainGradientVeil";
+import { cn } from "@/lib/utils";
 import FrostedCard from "../1.custom/frostedCard";
 import { InscriptionTrigger } from "../1.custom/inscription/inscriptionTrigger";
 import { Marquee } from "../1.custom/marquee/marquee";
@@ -110,10 +111,16 @@ export const Hero = () => {
                 Je réserve mes essais offerts
                 <CTAIcon src="/chevron-dots.svg" />
               </InscriptionTrigger>
-              <CTA className="w-full max-w-none justify-center md:w-fit md:max-w-fit border border-white/10 bg-transparent font-medium">
-                En savoir plus : 078 657 61 60
+              <a
+                href="mailto:president@minotaures.ch"
+                className={cn(
+                  ctaVariants(),
+                  "w-full max-w-none justify-center md:w-fit md:max-w-fit border border-white/10 bg-transparent font-medium",
+                )}
+              >
+                En savoir plus : president@minotaures.ch
                 <CTAIcon src="/chevron-dots.svg" />
-              </CTA>
+              </a>
             </CTAWrap>
           </FrostedCard>
         </div>

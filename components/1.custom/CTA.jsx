@@ -30,7 +30,7 @@ export const CTAIcon = ({ src = "", className }) => {
 };
 
 // Always tailwind-merge on this component (override)
-const ctaVariants = cva(
+export const ctaVariants = cva(
   "group max-h-fit max-w-fit w-fit inline-flex gap-xs items-center text-sm px-m py-1.5 rounded-lg [transition:background-color_var(--duration-100)_ease,translate_var(--duration-100)_var(--ease-out-quad),scale_var(--duration-100)_var(--ease-out-quad)] active:translate-y-px active:scale-(--scale-press)",
   {
     variants: {
@@ -97,17 +97,19 @@ export const CTAGroup = ({ variant = "light", className }) => {
           Je réserve mes essais offerts
           <CTAIcon src="/chevron-dots.svg" />
         </InscriptionTrigger>
-        <CTA
+        <a
+          href="mailto:president@minotaures.ch"
           className={cn(
+            ctaVariants(),
             buttonBase,
             styles.border,
             "bg-transparent",
             styles.secondaryText,
           )}
         >
-          En savoir plus : 078 657 61 60
+          En savoir plus : president@minotaures.ch
           <CTAIcon src="/chevron-dots.svg" />
-        </CTA>
+        </a>
       </CTAWrap>
     </div>
   );

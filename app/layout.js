@@ -21,9 +21,10 @@ const basementGrotesque = localFont({
 });
 
 export const metadata = {
-  // Domaine Vercel actuel — à basculer au domaine définitif à sa connexion.
+  // Domaine definitif. minotaures.ch redirige (308) vers www : la base porte le
+  // www, sinon chaque URL canonique declencherait une redirection.
   // Tout le reste des URLs reste relatif à cette base.
-  metadataBase: new URL("https://minotaures-de-martigny.vercel.app"),
+  metadataBase: new URL("https://www.minotaures.ch"),
   title: {
     default: "La référence du Baseball en Valais · Les Minotaures de Martigny",
     template: "%s · Les Minotaures de Martigny",

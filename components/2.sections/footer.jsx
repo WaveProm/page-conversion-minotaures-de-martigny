@@ -6,28 +6,40 @@ export const Footer = () => {
           <li className="font-medium">Les Minotaures de Martigny</li>
           <li>
             <a
-              href="tel:+41786576160"
-              className="transition-colors hover:text-white/40"
-            >
-              +41 78 657 61 60
-            </a>
-          </li>
-          <li>
-            <a
               href="mailto:president@minotaures.ch"
               className="transition-colors hover:text-white/40"
             >
               president@minotaures.ch
             </a>
           </li>
-          <li>
+          <li className="flex items-center gap-3">
             <a
               href="https://www.instagram.com/martigny_baseball"
               target="_blank"
               rel="noreferrer noopener"
-              className="transition-colors hover:text-white/40"
+              aria-label="Instagram des Minotaures de Martigny"
+              className="transition-opacity hover:opacity-60"
             >
-              @martigny_baseball
+              <img
+                src="/instagram.svg"
+                alt=""
+                draggable={false}
+                className="size-6"
+              />
+            </a>
+            <a
+              href="https://www.facebook.com/martignyminotaures/"
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="Facebook des Minotaures de Martigny"
+              className="transition-opacity hover:opacity-60"
+            >
+              <img
+                src="/facebook.svg"
+                alt=""
+                draggable={false}
+                className="size-6"
+              />
             </a>
           </li>
         </ul>

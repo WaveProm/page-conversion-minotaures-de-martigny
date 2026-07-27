@@ -51,17 +51,16 @@ export const metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["SportsClub", "SportsOrganization"],
-  "@id": "https://minotaures-de-martigny.vercel.app/#club",
+  "@id": "https://www.minotaures.ch/#club",
   name: "Les Minotaures de Martigny",
-  url: "https://minotaures-de-martigny.vercel.app",
-  logo: "https://minotaures-de-martigny.vercel.app/hero/logo-minotaures.svg",
-  image: "https://minotaures-de-martigny.vercel.app/minotaures-opengraph.jpg",
+  url: "https://www.minotaures.ch",
+  logo: "https://www.minotaures.ch/hero/logo-minotaures.svg",
+  image: "https://www.minotaures.ch/minotaures-opengraph.jpg",
   description:
     "Club de baseball à Martigny, en Valais, fondé en 2008. Juniors dès 9 ans et adultes de tous niveaux, de la découverte à la 1ère ligue du Championnat suisse.",
   sport: "Baseball",
   foundingDate: "2008",
   priceRange: "200",
-  telephone: "+41786576160",
   email: "president@minotaures.ch",
   address: {
     "@type": "PostalAddress",
@@ -77,7 +76,10 @@ const jsonLd = {
     longitude: 7.0809,
   },
   areaServed: { "@type": "AdministrativeArea", name: "Valais" },
-  sameAs: ["https://www.instagram.com/martigny_baseball"],
+  sameAs: [
+    "https://www.instagram.com/martigny_baseball",
+    "https://www.facebook.com/martignyminotaures",
+  ],
 };
 
 const Page = () => {
