@@ -51,12 +51,23 @@ export const Hero = () => {
             role="presentation"
             className="absolute top-0 right-0 h-16 md:h-24 w-auto m-3 md:mr-12 md:mt-6"
           />
-          <img
-            src="/martigny.svg"
-            alt="Armoiries de Martigny"
-            draggable={false}
-            className="absolute top-0 left-0 ml-2.5 md:ml-10 h-20 md:h-(--icon-2xl) w-auto"
-          />
+          {/* Martigny donne la hauteur de reference. Le Valais est un bloc large
+              (ratio 1.9 contre 1 pour Martigny) : a hauteur egale il doublerait
+              en largeur, d'ou une hauteur reduite pour un poids visuel egal. */}
+          <div className="absolute top-0 left-0 ml-2.5 md:ml-10 flex items-center gap-3 md:gap-4">
+            <img
+              src="/martigny.svg"
+              alt="Armoiries de Martigny"
+              draggable={false}
+              className="h-20 md:h-(--icon-2xl) w-auto"
+            />
+            <img
+              src="/logo-valais.svg"
+              alt="Armoiries du Valais"
+              draggable={false}
+              className="h-10 md:h-14 w-auto"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-12 gap-x-gutter *:col-start-1 *:col-span-12">
