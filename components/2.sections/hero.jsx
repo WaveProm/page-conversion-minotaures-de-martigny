@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { CTAIcon, CTAWrap, ctaVariants } from "@/components/1.custom/CTA";
-import { VenitianReveal } from "@/components/1.custom/venitianReveal/venitianReveal";
 import HeroSlideshow from "@/components/1.custom/heroSlideshow";
+import { VenitianReveal } from "@/components/1.custom/venitianReveal/venitianReveal";
 import { MARQUEE_LOGOS } from "@/config/marquee";
 import { GrainGradientVeil } from "@/lib/shaders/grainGradientVeil";
 import { cn } from "@/lib/utils";
@@ -42,26 +43,32 @@ export const Hero = () => {
         </div>
       </div>
 
-      <div className="relative z-10 flex min-h-svh flex-col justify-end px-2.5 md:px-page pt-28 pb-[calc(env(safe-area-inset-bottom,0)+var(--space-l))] md:justify-start md:py-2xl">
+      {/* Contenu ancre en bas jusqu'a lg (comme sur mobile) : sur tablette, un
+          ancrage en haut faisait passer le titre sous les armoiries. Bascule en
+          haut seulement a partir de lg, ou la hauteur disponible le permet. */}
+      <div className="relative z-10 flex min-h-svh flex-col justify-end px-2.5 md:px-page pt-28 pb-[calc(env(safe-area-inset-bottom,0)+var(--space-l))] lg:justify-start lg:py-2xl">
         <div>
-          <img
-            src="/hero/logo-minotaures.svg"
+          {/* Seule image bitmap du hero : passee par next/image, qui la sert en
+              AVIF/WebP a la taille affichee. Servie brute, la source ferait
+              1.6 Mo au-dessus de la ligne de flottaison. `sizes` decrit la
+              largeur reelle a l'ecran (hauteur x ratio 0.843) : a recalculer si
+              les classes h-* changent, sinon l'image est servie trop petite. */}
+          <Image
+            src="/logo-minotaures-taureau.png"
             alt=""
+            width={1152}
+            height={1366}
+            loading="eager"
+            sizes="(min-width: 48rem) 162px, 81px"
             draggable={false}
-            role="presentation"
-            className="absolute top-0 right-0 h-16 md:h-24 w-auto m-3 md:mr-12 md:mt-6"
+            className="absolute top-0 right-0 h-24 md:h-48 w-auto m-3 md:mr-12 md:mt-6"
           />
-          {/* Martigny donne la hauteur de reference. Le Valais est un bloc large
-              (ratio 1.9 contre 1 pour Martigny) : a hauteur egale il doublerait
-              en largeur, d'ou une hauteur reduite pour un poids visuel egal. */}
-          <div className="absolute top-0 left-0 ml-2.5 md:ml-10 flex items-center gap-3 md:gap-4">
-            <img
-              src="/martigny.svg"
-              alt="Armoiries de Martigny"
-              draggable={false}
-              className="h-20 md:h-(--icon-2xl) w-auto"
-            />
-          </div>
+          <img
+            src="/kanton-valais.svg"
+            alt="Armoiries du Valais"
+            draggable={false}
+            className="absolute top-0 left-0 mt-2 ml-2.5 md:ml-10 h-20 md:h-32 w-auto"
+          />
         </div>
 
         <div className="grid grid-cols-12 gap-x-gutter *:col-start-1 *:col-span-12">

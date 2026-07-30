@@ -23,6 +23,11 @@ const TIMELINE = [
     year: "2009",
     text: "Le club trouve sa maison au Stade d'Octodure et dispute son premier championnat officiel",
   },
+  { year: "2015", text: "Le club est promu en première ligue B" },
+  {
+    year: "2016",
+    text: "Création du mouvement junior suite au passage en ligue B",
+  },
   { year: "2023", text: "🏆 Les Minotaures sont sacrés champions romands" },
   {
     year: "2024",

@@ -54,7 +54,7 @@ const jsonLd = {
   "@id": "https://www.minotaures.ch/#club",
   name: "Les Minotaures de Martigny",
   url: "https://www.minotaures.ch",
-  logo: "https://www.minotaures.ch/hero/logo-minotaures.svg",
+  logo: "https://www.minotaures.ch/logo-minotaures-taureau.png",
   image: "https://www.minotaures.ch/minotaures-opengraph.jpg",
   description:
     "Club de baseball à Martigny, en Valais, fondé en 2008. Juniors dès 9 ans et adultes de tous niveaux, de la découverte à la 1ère ligue du Championnat suisse.",

@@ -1,5 +1,12 @@
 import { CTAGroup } from "@/components/1.custom/CTA";
+import { googleMapsUrl } from "@/lib/maps";
 import ArrowUpRight from "../icon/arrow-up-right";
+
+// Adresse complete envoyee a Google Maps : le code postal et la ville levent
+// toute ambiguite, meme si l'affichage reste court.
+const MAPS_OCTODURE = "Stade d'Octodure, Rue du Levant 97, 1920 Martigny";
+const MAPS_ECCG =
+  "École de Culture Générale, Rue des Bonnes-Luites 8, 1920 Martigny";
 
 export default function SectionSchedule2() {
   return (
@@ -28,22 +35,34 @@ export default function SectionSchedule2() {
         <div className="w-full border-t border-black/15 flex flex-col lg:flex-row lg:justify-between">
           <p className="font-medium">Mars à Octobre</p>
           <p className="text-lg md:text-[20px]">
-            <span className="font-medium">Stade d'Octodure</span>, Rue du Levant
-            97
-            <ArrowUpRight className="ml-1 mb-0.5 inline size-4 align-center" />
+            <a
+              href={googleMapsUrl(MAPS_OCTODURE)}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hover:text-blue-500"
+            >
+              <span className="font-medium">Stade d'Octodure</span>, Rue du
+              Levant 97
+              <ArrowUpRight className="ml-1 mb-0.5 inline size-4 align-center" />
+            </a>
           </p>
         </div>
         <div className="w-full border-t border-b border-black/15 flex flex-col lg:flex-row lg:justify-between">
           <p className="font-medium">Novembre à Février</p>
           <p className="text-lg md:text-[20px] md:text-right">
-            Mardi : <span className="font-medium">Fitness CBM</span>, Rue du
-            Châble-Bet 22
-            <ArrowUpRight className="ml-1 mb-0.5 inline size-4 align-center" />
+            Mardi : <span className="font-medium text-[#ff0000]">à venir…</span>
             <br />
             Jeudi :{" "}
-            <span className="font-medium">École de Culture Générale</span>, Rue
-            des Bonnes-Luites 8{" "}
-            <ArrowUpRight className="ml-1 mb-0.5 inline size-4 align-center" />
+            <a
+              href={googleMapsUrl(MAPS_ECCG)}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="hover:text-blue-500"
+            >
+              <span className="font-medium">École de Culture Générale</span>,
+              Rue des Bonnes-Luites 8{" "}
+              <ArrowUpRight className="ml-1 mb-0.5 inline size-4 align-center" />
+            </a>
           </p>
         </div>
 
