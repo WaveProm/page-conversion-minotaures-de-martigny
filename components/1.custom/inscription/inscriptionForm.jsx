@@ -206,7 +206,7 @@ export const InscriptionForm = ({ onClose }) => {
         ) : (
           <>
             Je profite de mes essais offerts
-            <CTAIcon src="/chevron-dots.svg" />
+            <CTAIcon />
           </>
         )}
       </button>

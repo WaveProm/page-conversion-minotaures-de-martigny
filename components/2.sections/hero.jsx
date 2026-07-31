@@ -121,17 +121,17 @@ export const Hero = () => {
               {/* Mobile : CTAs empiles, pleine largeur de la carte ; md: en ligne, largeur du contenu */}
               <InscriptionTrigger className="w-full max-w-none justify-center md:w-fit md:max-w-fit bg-[#ff0000] border border-white/25 font-medium">
                 Je réserve mes essais offerts
-                <CTAIcon src="/chevron-dots.svg" />
+                <CTAIcon />
               </InscriptionTrigger>
               <a
                 href="mailto:president@minotaures.ch"
                 className={cn(
                   ctaVariants(),
-                  "w-full max-w-none justify-center md:w-fit md:max-w-fit border border-white/10 bg-transparent font-medium",
+                  "w-full max-w-none justify-center md:w-fit md:max-w-fit border border-white/10 bg-white text-[#111] font-medium",
                 )}
               >
                 En savoir plus : president@minotaures.ch
-                <CTAIcon src="/chevron-dots.svg" />
+                <CTAIcon />
               </a>
             </CTAWrap>
           </FrostedCard>

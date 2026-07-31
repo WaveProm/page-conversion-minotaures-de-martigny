@@ -15,17 +15,27 @@ export const CTAWrap = ({ children, className }) => {
   );
 };
 
-export const CTAIcon = ({ src = "", className }) => {
+// Chevron des CTA. Trace inline plutot que charge en <img> : il herite ainsi de
+// la couleur du texte, donc blanc sur le bouton rouge et #111 sur le bouton
+// blanc, sans second fichier ni filtre d'inversion. Les trois opacites font
+// partie du dessin d'origine.
+export const CTAIcon = ({ className }) => {
   return (
-    <img
-      src={src} // SVG only
-      alt=""
-      draggable={false}
+    <svg
+      viewBox="0 0 66.32 120.29"
+      fill="currentColor"
+      aria-hidden
       className={cn(
-        "h-4 inline transition-transform duration-100 ease-[ease] group-hover:translate-x-0.5 group-hover:scale-[1.03]",
+        "h-4 w-auto inline transition-transform duration-100 ease-[ease] group-hover:translate-x-0.5 group-hover:scale-[1.03]",
         className,
       )}
-    />
+    >
+      <rect x="53.97" y="53.97" width="12.36" height="12.36" />
+      <rect x="0" y="0" width="9.53" height="9.53" opacity=".8" />
+      <rect x="26.98" y="26.98" width="10.94" height="10.94" opacity=".9" />
+      <rect x="0" y="110.77" width="9.53" height="9.53" opacity=".8" />
+      <rect x="26.98" y="82.37" width="10.94" height="10.94" opacity=".9" />
+    </svg>
   );
 };
 
@@ -70,8 +80,8 @@ export const CTA = ({
 // Teinte des bordures et du texte secondaire selon le fond de la section.
 // Seule variable entre les deux variantes : le reste est identique.
 const ctaGroupStyles = {
-  light: { border: "border-white/20", secondaryText: "text-white" },
-  dark: { border: "border-white/20", secondaryText: "text-white" },
+  light: { border: "border-white/20" },
+  dark: { border: "border-white/20" },
 };
 
 // Groupe CTA complet, pret a poser sous un bloc de copy : carte transparente qui
@@ -95,7 +105,7 @@ export const CTAGroup = ({ variant = "light", className }) => {
           className={cn(buttonBase, styles.border, "bg-[#ff0000] text-white")}
         >
           Je réserve mes essais offerts
-          <CTAIcon src="/chevron-dots.svg" />
+          <CTAIcon />
         </InscriptionTrigger>
         <a
           href="mailto:president@minotaures.ch"
@@ -103,12 +113,11 @@ export const CTAGroup = ({ variant = "light", className }) => {
             ctaVariants(),
             buttonBase,
             styles.border,
-            "bg-transparent",
-            styles.secondaryText,
+            "bg-white text-[#111]",
           )}
         >
           En savoir plus : president@minotaures.ch
-          <CTAIcon src="/chevron-dots.svg" />
+          <CTAIcon />
         </a>
       </CTAWrap>
     </div>

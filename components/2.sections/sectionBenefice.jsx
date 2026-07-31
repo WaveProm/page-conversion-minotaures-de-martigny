@@ -12,16 +12,19 @@ export const SectionBenefice = () => {
               Commence un sport exceptionnel et...
             </h2>
 
+            {/* Puces : meme calage que la section Probleme — la pastille est
+                centree sur les capitales et non sur les minuscules. 10px = la
+                moitie de size-5, a recalculer si la taille de l'icone change. */}
             <p>
-              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-[calc(0.5cap-10px)] text-[#ff0000]" />
               Gagne en assurance grâce à un jeu où chacun brille
             </p>
             <p>
-              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-[calc(0.5cap-10px)] text-[#ff0000]" />
               Rejoins une équipe qui compte sur toi
             </p>
             <p>
-              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-[calc(0.5cap-10px)] text-[#ff0000]" />
               Deviens un stratège et un athlète
             </p>
 

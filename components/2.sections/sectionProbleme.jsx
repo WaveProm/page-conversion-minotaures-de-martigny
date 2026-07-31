@@ -12,16 +12,20 @@ export const SectionProbleme = () => {
               Est-ce que ça te parle ?
             </h2>
 
+            {/* Puces : `align-middle` centrait la pastille sur la hauteur des
+                minuscules, donc trop bas. `calc(0.5cap - 10px)` la centre sur
+                les capitales — 10px = la moitie de size-5, a recalculer si la
+                taille de l'icone change. */}
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-[calc(0.5cap-10px)] text-[#ff0000]" />
               Tu veux faire partie d'une équipe soudée ?
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-[calc(0.5cap-10px)] text-[#ff0000]" />
               Tu veux prendre du plaisir, sans pression ?
             </p>
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
-              <ArrowRightCircleFill className="mr-2 inline size-5 align-middle text-[#ff0000]" />
+              <ArrowRightCircleFill className="mr-2 inline size-5 align-[calc(0.5cap-10px)] text-[#ff0000]" />
               Tu cherches à te challenger et à te dépasser ?
             </p>
 

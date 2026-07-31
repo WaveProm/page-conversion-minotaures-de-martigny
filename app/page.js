@@ -79,6 +79,7 @@ const jsonLd = {
   sameAs: [
     "https://www.instagram.com/martigny_baseball",
     "https://www.facebook.com/martignyminotaures",
+    "https://www.linkedin.com/company/baseball-valais",
   ],
 };
 

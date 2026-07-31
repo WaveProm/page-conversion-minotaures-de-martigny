@@ -48,11 +48,24 @@ export const SectionSponsoring = () => {
               key={logo.src}
               className="flex h-28 items-center justify-start lg:h-36"
             >
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                className="max-h-14 w-auto max-w-[75%] object-contain lg:max-h-20"
-              />
+              {/* `w-full max-w-[75%]` donne au lien une largeur DEFINIE, egale
+                  a la bride que portait l'image. Indispensable : boucherie et
+                  biar sont des SVG sans dimensions propres, ils se dimensionnent
+                  sur la largeur disponible. Un lien qui s'ajuste a son contenu
+                  les faisait retomber a zero. Le bandeau defilant, lui, n'est
+                  pas cliquable : viser un logo qui bouge est penible. */}
+              <a
+                href={logo.url}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="block w-full max-w-[75%] transition-opacity hover:opacity-60"
+              >
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="max-h-14 w-auto max-w-full object-contain lg:max-h-20"
+                />
+              </a>
             </div>
           ))}
         </div>

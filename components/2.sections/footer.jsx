@@ -48,6 +48,20 @@ export const Footer = () => {
                 className="size-6"
               />
             </a>
+            <a
+              href="https://www.linkedin.com/company/baseball-valais"
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label="LinkedIn des Minotaures de Martigny"
+              className="transition-opacity hover:opacity-60"
+            >
+              <img
+                src="/LinkedIn_icon.svg"
+                alt=""
+                draggable={false}
+                className="size-6"
+              />
+            </a>
           </li>
         </ul>
 
