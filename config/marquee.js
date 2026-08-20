@@ -52,6 +52,12 @@ export const MARQUEE_LOGOS = [
     type: "soutien",
     url: "https://www.sunsetbar.info",
   },
+  {
+    src: "/marquee/lawrencedesign.png",
+    alt: "Lawrence Design",
+    type: "soutien",
+    url: "https://www.lawrencedesign.ch",
+  },
 ];
 
 // Sous-ensemble derive de la source unique : aucune donnee dupliquee.

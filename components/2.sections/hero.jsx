@@ -54,7 +54,7 @@ export const Hero = () => {
               largeur reelle a l'ecran (hauteur x ratio 0.843) : a recalculer si
               les classes h-* changent, sinon l'image est servie trop petite. */}
           <Image
-            src="/logo-minotaures-taureau.png"
+            src="/hero/logotype-minotaures.png"
             alt=""
             width={1152}
             height={1366}

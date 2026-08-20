@@ -3,6 +3,7 @@ import { MARQUEE_SOUTIENS } from "@/config/marquee";
 // Ordre d'affichage voulu, rangee par rangee en desktop (3 colonnes) :
 //   martigny | nzone  | boucherie
 //   biar     | sunset | maret
+//   lawrence |        |
 // Decision de presentation locale : la config reste la source des donnees.
 // Un nouveau sponsor dans la config doit aussi etre ajoute ici pour apparaitre.
 const GRID_ORDER = [
@@ -12,6 +13,7 @@ const GRID_ORDER = [
   "/marquee/biar.svg",
   "/marquee/sunsetbar.png",
   "/marquee/maretfilssa.webp",
+  "/marquee/lawrencedesign.png",
 ];
 const SPONSORS = GRID_ORDER.flatMap((src) =>
   MARQUEE_SOUTIENS.filter((logo) => logo.src === src),
