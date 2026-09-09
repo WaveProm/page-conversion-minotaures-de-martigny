@@ -42,17 +42,8 @@ export const Hero = () => {
           />
         </div>
       </div>
-
-      {/* Contenu ancre en bas jusqu'a lg (comme sur mobile) : sur tablette, un
-          ancrage en haut faisait passer le titre sous les armoiries. Bascule en
-          haut seulement a partir de lg, ou la hauteur disponible le permet. */}
       <div className="relative z-10 flex min-h-svh flex-col justify-end px-2.5 md:px-page pt-28 pb-[calc(env(safe-area-inset-bottom,0)+var(--space-l))] lg:justify-start lg:py-2xl">
         <div>
-          {/* Seule image bitmap du hero : passee par next/image, qui la sert en
-              AVIF/WebP a la taille affichee. Servie brute, la source ferait
-              1.6 Mo au-dessus de la ligne de flottaison. `sizes` decrit la
-              largeur reelle a l'ecran (hauteur x ratio 0.843) : a recalculer si
-              les classes h-* changent, sinon l'image est servie trop petite. */}
           <Image
             src="/hero/logotype-minotaures.png"
             alt=""
@@ -118,7 +109,6 @@ export const Hero = () => {
               </div>
             </div>
             <CTAWrap className={"py-0 my-0"}>
-              {/* Mobile : CTAs empiles, pleine largeur de la carte ; md: en ligne, largeur du contenu */}
               <InscriptionTrigger className="w-full max-w-none justify-center md:w-fit md:max-w-fit bg-[#ff0000] border border-white/25 font-medium">
                 Je réserve mes essais offerts
                 <CTAIcon />

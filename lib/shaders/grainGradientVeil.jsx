@@ -1,20 +1,3 @@
-// GrainGradientVeil — la grille du GrainVeil dont l'opacité suit un dégradé spatial.
-//
-// Voile 100 % grain : AUCUN dégradé plein peint par-dessus. Les points de la
-// trame gardent leur alpha plein jusqu'à `start` %, puis leur opacité descend
-// linéairement jusqu'à 0 à `end` %. Ex : start=50, end=100 → trame pleine sur
-// la moitié `from`, qui s'estompe sur l'autre moitié.
-//
-// Implémentation : une grille tuilée (background-size 2px) est uniforme par
-// nature — le variateur natif « opacité selon la position » d'un élément est
-// mask-image. Un mask ne PEINT rien : c'est un multiplicateur d'alpha appliqué
-// aux points. (L'alternative — empiler des bandes à opacité décroissante —
-// coupe la tuile de 2px aux jonctions : coutures + escalier + DOM inutile.)
-// Pixels finaux = uniquement les grains, qui s'estompent. Statique, coût nul.
-//
-// Paramétrage calqué sur un dégradé CSS : from (bord dense) + start/end (%).
-// start=100 → voile uniforme (= GrainVeil classique). start=0 → fondu plein cadre.
-
 export const GrainGradientVeil = ({
   strength = 0.5, // opacité de fond entre les points (comme GrainVeil)
   grain = 2, // finesse de la trame, en px
