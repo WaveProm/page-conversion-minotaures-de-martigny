@@ -2,14 +2,13 @@ import { Footer } from "@/components/2.sections/footer";
 import { Hero } from "@/components/2.sections/hero";
 import { SectionAppelFinal } from "@/components/2.sections/sectionAppelActionFinal";
 import { SectionAutorite } from "@/components/2.sections/sectionAutorite";
-import { SectionCommunity } from "@/components/2.sections/sectionCommunity";
 import { SectionBenefice } from "@/components/2.sections/sectionBenefice";
-import { SectionProbleme } from "@/components/2.sections/sectionProbleme";
+import { SectionCommunity } from "@/components/2.sections/sectionCommunity";
 import { SectionOffre } from "@/components/2.sections/sectionOffre";
 import { SectionPlayers } from "@/components/2.sections/sectionPlayers";
+import { SectionProbleme } from "@/components/2.sections/sectionProbleme";
 import SectionSchedule from "@/components/2.sections/sectionSchedule";
 import { SectionSponsoring } from "@/components/2.sections/sectionSponsoring";
-import Script from "next/script";
 
 const description =
   "Baseball à Martigny, en Valais. Juniors dès 9 ans et adultes de tous niveaux, depuis 2008. Matériel fourni, 2 entraînements d'essai offerts.";
@@ -53,8 +52,14 @@ const jsonLd = {
   "@type": ["SportsClub", "SportsOrganization"],
   "@id": "https://www.minotaures.ch/#club",
   name: "Les Minotaures de Martigny",
+  alternateName: [
+    "Minotaures de Martigny",
+    "Martigny District Baseball",
+    "Les Minotaures",
+  ],
+  slogan: "La référence du Baseball en Valais",
   url: "https://www.minotaures.ch",
-  logo: "https://www.minotaures.ch/logo-minotaures-taureau.png",
+  logo: "https://www.minotaures.ch/hero/logotype-minotaures.png",
   image: "https://www.minotaures.ch/minotaures-opengraph.jpg",
   description:
     "Club de baseball à Martigny, en Valais, fondé en 2008. Juniors dès 9 ans et adultes de tous niveaux, de la découverte à la 1ère ligue du Championnat suisse.",
@@ -76,6 +81,23 @@ const jsonLd = {
     longitude: 7.0809,
   },
   areaServed: { "@type": "AdministrativeArea", name: "Valais" },
+  award: [
+    "Champions romands 2023",
+    "3e du championnat suisse de 1ère ligue 2024",
+    "Mérite sportif de la Ville de Martigny",
+  ],
+  memberOf: [
+    {
+      "@type": "SportsOrganization",
+      name: "Fédération suisse de baseball et softball",
+      alternateName: "SBSF",
+    },
+    {
+      "@type": "SportsOrganization",
+      name: "Ligue suisse romande de baseball",
+      alternateName: "LSRB",
+    },
+  ],
   sameAs: [
     "https://www.instagram.com/martigny_baseball",
     "https://www.facebook.com/martignyminotaures",
@@ -86,7 +108,7 @@ const jsonLd = {
 const Page = () => {
   return (
     <>
-      <Script
+      <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD échappé (<)
         dangerouslySetInnerHTML={{

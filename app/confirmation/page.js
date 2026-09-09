@@ -39,7 +39,7 @@ export default function ConfirmationPage() {
       {/* Logo : memes classes qu'en tete du hero, au pixel et au point de
           bascule pres. Il se cale sur <main>, seul ancetre positionne. */}
       <Image
-        src="/logo-minotaures-taureau.png"
+        src="/hero/logotype-minotaures.png"
         alt=""
         width={1152}
         height={1366}

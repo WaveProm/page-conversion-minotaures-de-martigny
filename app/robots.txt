@@ -1,0 +1,69 @@
+# Moteurs de recherche
+User-Agent: Googlebot
+User-Agent: Googlebot-Image
+User-Agent: Bingbot
+User-Agent: Applebot
+User-Agent: DuckDuckBot
+User-Agent: Qwantbot
+User-Agent: Qwantify
+User-Agent: Slurp
+User-Agent: YandexBot
+Allow: /
+
+# Crawlers d'entrainement des modeles
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: anthropic-ai
+User-Agent: Google-Extended
+User-Agent: Applebot-Extended
+User-Agent: Meta-ExternalAgent
+User-Agent: FacebookBot
+User-Agent: CCBot
+User-Agent: Amazonbot
+User-Agent: Bytespider
+User-Agent: cohere-ai
+User-Agent: cohere-training-data-crawler
+User-Agent: Diffbot
+User-Agent: Ai2Bot
+User-Agent: Timpibot
+User-Agent: Omgilibot
+Allow: /
+
+# Moteurs de reponse, indexation pour citation
+User-Agent: OAI-SearchBot
+User-Agent: Claude-SearchBot
+User-Agent: PerplexityBot
+User-Agent: DuckAssistBot
+User-Agent: Meta-ExternalFetcher
+User-Agent: YouBot
+User-Agent: PetalBot
+Allow: /
+
+# Recuperation declenchee par un humain dans un assistant
+User-Agent: ChatGPT-User
+User-Agent: Claude-User
+User-Agent: Perplexity-User
+User-Agent: MistralAI-User
+Allow: /
+
+# Apercus de lien sur les reseaux et messageries
+User-Agent: facebookexternalhit
+User-Agent: Twitterbot
+User-Agent: LinkedInBot
+User-Agent: WhatsApp
+User-Agent: TelegramBot
+User-Agent: Discordbot
+User-Agent: Slackbot-LinkExpanding
+Allow: /
+
+# Outils d'audit SEO
+User-Agent: AhrefsBot
+User-Agent: SemrushBot
+Allow: /
+
+# Tout le reste
+User-Agent: *
+Allow: /
+
+Host: https://www.minotaures.ch
+Sitemap: https://www.minotaures.ch/sitemap.xml

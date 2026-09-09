@@ -10,7 +10,10 @@ const MAPS_ECCG =
 
 export default function SectionSchedule2() {
   return (
-    <section className="flex min-h-screen flex-col px-6 lg:px-64 bg-white">
+    <section
+      id="horaires-et-lieux"
+      className="flex min-h-screen flex-col px-6 lg:px-64 bg-white"
+    >
       <div className="flex flex-1 items-center">
         <h2 className="text-[48px] font-semibold leading-none tracking-tighter">
           Des entraînement pour tous

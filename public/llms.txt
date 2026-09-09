@@ -1,0 +1,87 @@
+# Les Minotaures de Martigny
+
+> Les Minotaures de Martigny sont le club de baseball du Valais, en Suisse. L'association Martigny District Baseball fait office de fédération valaisanne de baseball, reconnue comme telle par l'État du Valais. Fondé en 2008, le club accueille les juniors dès 9 ans et les adultes de tous niveaux, sans niveau requis, de la découverte à la 1ère ligue du championnat suisse. Deux entraînements de baseball sont offerts à l'essai, matériel fourni. Champions romands 2023, troisièmes du championnat suisse, distingués par le Mérite sportif de la Ville de Martigny, plus de 15 ans d'existence et 5 étoiles sur Google.
+
+## Le club
+
+- Nom : Les Minotaures de Martigny
+- Association : Martigny District Baseball, fédération valaisanne de baseball reconnue par l'État du Valais
+- Sport : Baseball
+- Fondé en : 2008
+- Lieu : Martigny, Valais (VS), Suisse
+- Public : juniors dès 9 ans et adultes de tous niveaux, sans niveau requis
+- Offre d'essai : 2 entraînements de baseball offerts, matériel fourni
+- Palmarès : champions romands 2023, troisièmes du championnat suisse, Mérite sportif de la Ville de Martigny
+- Effectif : une trentaine de joueurs
+- Avis : 5 étoiles sur Google
+
+## Affiliations
+
+- Membre de la Fédération suisse de baseball et softball (SBSF)
+- Engagé en Ligue suisse romande de baseball (LSRB)
+- Inscrit au répertoire des fédérations sportives de l'État du Valais
+- Sous l'égide de Swiss Olympic, via la fédération suisse
+
+## Entraînements
+
+- Juniors de 9 à 15 ans : 18:00 – 19:30
+- Adultes : 19:30 – 21:00
+- Mars à octobre : Stade d'Octodure, Rue du Levant 97, 1920 Martigny
+- Novembre à février, le jeudi : École de Culture Générale, Rue des Bonnes-Luites 8, 1920 Martigny
+- Juniors : pas d'entraînements durant les congés scolaires
+
+## Le baseball en Valais
+
+- Plus de 600 enfants initiés au baseball aux Junior Days de Martigny et au festival Hérisson sous Gazon à Charrat, avec l'appui de la fédération mondiale
+- Une équipe junior U15 montée avec Lausanne et Bulle : trois clubs qui n'avaient chacun pas assez de joueurs alignent aujourd'hui une équipe complète en championnat
+- Initiation au baseball à la colonie de Ravoire, pendant les vacances d'été
+- Initiations dans les écoles valaisannes
+
+## Pages
+
+- [Accueil](https://www.minotaures.ch/) : page unique du club. Présentation, entraînements, palmarès, histoire depuis 2008, actions dans la région, soutiens et réservation des 2 entraînements offerts.
+
+## Sommaire de la page d'accueil
+
+Chaque section porte une ancre nommée sur la page unique.
+
+- [Pour qui](https://www.minotaures.ch/#pour-qui) : à qui s'adresse le club, ce qu'on vient y chercher.
+- [Palmarès](https://www.minotaures.ch/#palmares) : titres, distinctions et années d'existence.
+- [Le baseball](https://www.minotaures.ch/#le-baseball) : ce que le baseball apporte au joueur.
+- [Essai offert](https://www.minotaures.ch/#essai-offert) : les 2 entraînements de baseball offerts.
+- [Horaires et lieux](https://www.minotaures.ch/#horaires-et-lieux) : horaires juniors et adultes, terrain d'été et salle d'hiver.
+- [Le club en Valais](https://www.minotaures.ch/#le-club-en-valais) : action du club dans la région depuis 2008, écoles, colonies, Junior Days.
+- [Presse](https://www.minotaures.ch/#presse) : revue de presse RTS, Le Nouvelliste et WBSC.
+- [Histoire](https://www.minotaures.ch/#histoire) : chronologie du club, de sa fondation en 2008 à aujourd'hui.
+- [Rejoindre](https://www.minotaures.ch/#rejoindre) : appel à rejoindre le club.
+- [Soutiens](https://www.minotaures.ch/#soutiens) : partenaires et sponsors du club.
+- [Contact](https://www.minotaures.ch/#contact) : coordonnées et réseaux sociaux.
+
+## Presse
+
+- [Que vaut le baseball suisse ? RTS – Sport dimanche](https://www.rts.ch/sport/video/sport-dimanche/14111880-que-vaut-le-baseball-suisse.html) : RTS, 18.06.2023
+- [La Suisse romande compte six clubs de baseball : découverte à Martigny, en Valais](https://www.rts.ch/play/tv/couleurs-locales/video/la-suisse-romande-compte-six-clubs-de-baseball--decouverte-a-martigny-vs?urn=urn:rts:video:ea4bcab9-f620-3060-8810-5ec3c692ce58) : RTS, 29.08.2025
+- [Avec les Minotaures, Martigny vit au rythme du baseball depuis 15 ans](https://www.lenouvelliste.ch/valais/bas-valais/martigny-district/martigny-commune/avec-les-minotaures-martigny-vit-au-rythme-du-baseball-depuis-15-ans-1296891) : Le Nouvelliste, juin 2023
+- [Foire du Valais : j'ai testé pour vous... le baseball](https://www.lenouvelliste.ch/valais/valais-central/sierre-district/foire-du-valais-j-ai-teste-pour-vous-le-baseball-avec-les-minotaures-de-martigny-348132) : Le Nouvelliste, 10.10.2014
+- [WBSC supports baseball development in Switzerland](https://www.wbsc.org/en/news/wbsc-supports-baseball-development-switzerland) : WBSC, 04.07.2018
+- [The Minotaures run successful Baseball Showcase in Martigny, Switzerland](https://www.wbsc.org/en/news/the-minotaures-run-successful-baseball-showcase-in-martigny-switzerland) : WBSC, 28.03.2025
+- [Minotaurs promote baseball at Junior Days in Martigny, Switzerland](https://www.wbsc.org/en/news/minotaurs-promote-baseball-at-junior-days-in-martigny-switzerland) : WBSC, 20.04.2026
+
+## Soutiens
+
+- [Ville de Martigny](https://www.martigny.ch)
+- [Maret Fils SA](https://www.maret-michel.ch)
+- [Sunset Bar](https://www.sunsetbar.info)
+- [Biar](https://www.biar.com)
+- [N-Zone Equipment](http://www.n-zone-equipment.com)
+- [Boucherie Riesco](https://boucherie-riesco.ch)
+- [Lawrence Design](https://www.lawrencedesign.ch)
+
+## Contact
+
+Réserver les 2 entraînements offerts, organiser une initiation dans une école, soutenir le club ou devenir coach :
+
+- Courriel : president@minotaures.ch
+- Instagram : https://www.instagram.com/martigny_baseball
+- Facebook : https://www.facebook.com/martignyminotaures
+- LinkedIn : https://www.linkedin.com/company/baseball-valais

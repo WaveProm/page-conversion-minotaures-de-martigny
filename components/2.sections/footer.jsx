@@ -2,7 +2,10 @@ import { AgencyCredit } from "@/components/1.custom/agencyCredit";
 
 export const Footer = () => {
   return (
-    <footer className="dark w-full border-t border-white/15 bg-black">
+    <footer
+      id="contact"
+      className="dark w-full border-t border-white/15 bg-black"
+    >
       <div className="w-full max-w-content px-page mx-auto py-4">
         {/* Meme maille que la section du dessus (grid-cols-3 + gutter-wide) :
             l'adresse tombe ainsi exactement sur la colonne centrale, sous le

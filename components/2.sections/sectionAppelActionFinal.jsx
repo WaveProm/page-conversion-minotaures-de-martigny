@@ -20,7 +20,7 @@ const delay = (index) => ({ animationDelay: `${index * STEP_MS}ms` });
 // arrive en avant-dernier, avant l'appel a l'action.
 export const SectionAppelFinal = () => {
   return (
-    <section className="flex min-h-svh items-center bg-black">
+    <section id="rejoindre" className="flex min-h-svh items-center bg-black">
       <InView className="mx-auto w-full max-w-content px-page py-2xl">
         <div className="mx-auto max-w-184 text-center">
           <p

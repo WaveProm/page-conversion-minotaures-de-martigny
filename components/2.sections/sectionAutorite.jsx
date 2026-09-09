@@ -15,7 +15,10 @@ import { GrainGradientVeil } from "@/lib/shaders/grainGradientVeil";
 // (Safari echantillonne les fonds des elements epingles pour teinter sa toolbar).
 export const SectionAutorite = () => {
   return (
-    <section className="relative overflow-clip bg-[#111] lg:flex lg:min-h-svh lg:flex-col lg:justify-end">
+    <section
+      id="palmares"
+      className="relative overflow-clip bg-[#111] lg:flex lg:min-h-svh lg:flex-col lg:justify-end"
+    >
       <div className="relative z-10 mx-auto w-full max-w-content px-page py-2xl lg:max-w-none">
         <div className="flex flex-col">
           <h2 className="font-semibold text-[48px] tracking-tighter leading-none text-white mb-8">

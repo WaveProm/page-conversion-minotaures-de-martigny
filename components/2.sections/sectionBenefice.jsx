@@ -4,7 +4,7 @@ import ArrowRightCircleFill from "@/components/icon/arrow-right-circle-fill";
 
 export const SectionBenefice = () => {
   return (
-    <section className="dark">
+    <section id="le-baseball" className="dark">
       <div className="mx-auto max-w-content px-page py-2xl">
         <div className="grid grid-cols-1 gap-x-24 gap-y-l lg:grid-cols-2">
           <div className="flex flex-col gap-m lg:order-2 [&>p]:text-[24px] [&>p]:leading-normal [&>p]:tracking-tight">

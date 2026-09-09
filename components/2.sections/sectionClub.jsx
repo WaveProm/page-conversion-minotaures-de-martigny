@@ -3,7 +3,7 @@ import { ClubTimeline } from "@/components/1.custom/clubTimeline";
 
 export const SectionClub = () => {
   return (
-    <section className="bg-white border-t">
+    <section id="histoire" className="bg-white border-t">
       <div className="mx-auto max-w-content px-page py-2xl">
         <div className="grid grid-cols-3 gap-x-gutter-wide">
           <h2 className="font-semibold text-[48px] tracking-tighter leading-none col-span-full text-[#111111] lg:col-span-1">

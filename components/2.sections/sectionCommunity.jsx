@@ -1,10 +1,10 @@
+import Image from "next/image";
 import { ImmersiveScroll } from "@/components/1.custom/immersiveScroll";
+import { PinAtEnd } from "@/components/1.custom/pinAtEnd";
 import { SectionClub } from "@/components/2.sections/sectionClub";
 import ArrowUpRight from "@/components/icon/arrow-up-right";
-import { PinAtEnd } from "@/components/1.custom/pinAtEnd";
-import { GrainVeil } from "@/lib/shaders/grainVeil";
 import { PRESS } from "@/config/press";
-import Image from "next/image";
+import { GrainVeil } from "@/lib/shaders/grainVeil";
 
 const GrainScrim = () => (
   <GrainVeil
@@ -60,13 +60,19 @@ export const SectionCommunity = () => {
           presse (soit 4rem entre les deux parties), 7rem sous les cartes pour
           fermer la section. */}
       <PinAtEnd className="dark bg-transparent z-10 flex flex-col justify-center min-h-svh max-w-content mx-auto gap-[3rem] px-page">
-        <h2 className="font-semibold leading-none tracking-tighter text-5xl text-white mb6 ">
+        <h2
+          id="le-club-en-valais"
+          className="font-semibold leading-none tracking-tighter text-5xl text-white mb6 "
+        >
           Depuis 2008, nous faisons vivre le baseball en Valais
         </h2>
         <section>
           <div className="mx-auto grid w-full grid-cols-1 gap-x-gutter-wide gap-y-xl pb-[1rem] lg:grid-cols-3">
             <header className="lg:col-span-3">
-              <h3 className="font-semibold text-[36px] tracking-tighter text-white">
+              <h3
+                id="presse"
+                className="font-semibold text-[36px] tracking-tighter text-white"
+              >
                 Dans la presse
               </h3>
             </header>

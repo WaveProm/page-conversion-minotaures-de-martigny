@@ -21,7 +21,7 @@ const SPONSORS = GRID_ORDER.flatMap((src) =>
 
 export const SectionSponsoring = () => {
   return (
-    <section className="flex dark min-h-screen items-center">
+    <section id="soutiens" className="flex dark min-h-screen items-center">
       <div className="mx-auto w-full max-w-content px-page py-2xl">
         <div className="grid grid-cols-3 gap-x-gutter-wide">
           <h2 className="font-semibold text-[48px] tracking-tighter leading-none col-span-full lg:col-span-1">
