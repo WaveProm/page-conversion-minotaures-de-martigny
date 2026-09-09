@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -43,7 +44,10 @@ export default function RootLayout({ children }) {
       lang="fr-CH"
       className={`${geist.variable} ${basementGrotesque.variable} h-full antialiased`}
     >
-      <body className="bg-black">{children}</body>
+      <body className="bg-black">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
