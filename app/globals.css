@@ -4,9 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* --p (progression de scroll) ENREGISTREE : une custom property non enregistree
-   ne fait PAS repeindre clip-path/mask/transform quand elle change (opacity oui).
-   @property lui donne un type -> le mask de la frise se recalcule au scroll. */
 @property --p {
   syntax: "<number>";
   inherits: true;
@@ -15,11 +12,7 @@
 
 html {
   font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    var(--font-geist),
-    sans-serif;
+    system-ui, -apple-system, BlinkMacSystemFont, var(--font-geist), sans-serif;
 }
 
 @theme {
@@ -60,11 +53,11 @@ html {
   --text-cap: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
   --text-cap--line-height: 1.4;
 
-  --container-content: 89.5rem; /* 1432 */
+  --container-content: 89.5rem;
 
   --aspect-square: 1 / 1;
   --aspect-portrait: 4 / 5;
-  --aspect-photo: 2 / 3; /* portrait photo 2:3 — cadre 35mm vertical (ex : photos joueurs) */
+  --aspect-photo: 2 / 3;
   --aspect-vertical: 9 / 16;
   --aspect-wide: 16 / 9;
 
@@ -180,33 +173,33 @@ html {
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 
-  --space-xs: 0.5rem; /* 8 */
-  --space-s: 1rem; /* 16 */
-  --space-m: 1rem; /* 16 -> 24 */
-  --space-l: 1.5rem; /* 24 -> 32 */
-  --space-xl: 2rem; /* 32 -> 48 */
-  --space-2xl: 2.5rem; /* 40 -> 64 */
-  --space-page: 1.5rem; /* 24 -> 48 (marge laterale de page) */
-  --space-gutter: 1rem; /* 16 -> 24 (gouttiere de grille) */
-  --space-gutter-wide: 3.5rem; /* 56 (7x8) gouttiere 3 colonnes egales, fixe */
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 2.5rem;
+  --space-page: 1.5rem;
+  --space-gutter: 1rem;
+  --space-gutter-wide: 3.5rem;
 
-  --ink-1: oklch(0.145 0 0); /* titres + emphase */
-  --ink-2: oklch(0.37 0 0); /* corps */
-  --ink-3: oklch(0.556 0 0); /* légende, label, small */
+  --ink-1: oklch(0.145 0 0);
+  --ink-2: oklch(0.37 0 0);
+  --ink-3: oklch(0.556 0 0);
 
-  --surface-1: var(--background); /* alias : fini le doublon du blanc */
-  --surface-2: oklch(0.984 0.004 247); /* micro-teinte bleutée assumée */
+  --surface-1: var(--background);
+  --surface-2: oklch(0.984 0.004 247);
 
   --separator: oklch(0 0 0 / 0.15);
 
   --letterbox-bar: 12.2%;
 
-  --icon-xs: 0.75rem; /* 12 */
-  --icon-s: 1rem; /* 16 — défaut */
-  --icon-m: 1.25rem; /* 20 */
-  --icon-l: 1.5rem; /* 24 */
-  --icon-xl: 2rem; /* 32 */
-  --icon-2xl: 6rem; /* 96 */
+  --icon-xs: 0.75rem;
+  --icon-s: 1rem;
+  --icon-m: 1.25rem;
+  --icon-l: 1.5rem;
+  --icon-xl: 2rem;
+  --icon-2xl: 6rem;
 
   --low-backdrop-saturation: 1.25;
   --medium-backdrop-saturation: 1.35;
@@ -236,15 +229,15 @@ html {
   --duration-1500: 1500ms;
   --duration-2000: 2000ms;
 
-  --scale-press: 0.97; /* press bouton + icône en transition */
-  --scale-enter-sm: 0.97; /* scale d'entrée, éléments i <= 1 */
-  --scale-enter-lg: 0.95; /* scale d'entrée, éléments i >= 2 */
+  --scale-press: 0.97;
+  --scale-enter-sm: 0.97;
+  --scale-enter-lg: 0.95;
 
-  --motion-step-0: var(--duration-100); /* 100ms, i0, A < 96px */
-  --motion-step-1: var(--duration-150); /* 150ms, i1, 96-191px */
-  --motion-step-2: var(--duration-200); /* 200ms, i2, 192-287px */
-  --motion-step-3: var(--duration-250); /* 250ms, i3, 288-383px */
-  --motion-step-4: var(--duration-300); /* 300ms, i4, A >= 384px */
+  --motion-step-0: var(--duration-100);
+  --motion-step-1: var(--duration-150);
+  --motion-step-2: var(--duration-200);
+  --motion-step-3: var(--duration-250);
+  --motion-step-4: var(--duration-300);
   --motion-threshold: 96px;
   --motion-exit-factor: 0.8;
 }
@@ -280,12 +273,12 @@ html {
 
 @media (min-width: 64rem) {
   :root {
-    --space-m: 1.5rem; /* 24 */
-    --space-l: 2rem; /* 32 */
-    --space-xl: 3rem; /* 48 */
-    --space-2xl: 4rem; /* 64 */
-    --space-page: 2.5rem; /* 40 */
-    --space-gutter: 1.5rem; /* 24 */
+    --space-m: 1.5rem;
+    --space-l: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 4rem;
+    --space-page: 2.5rem;
+    --space-gutter: 1.5rem;
   }
 }
 
@@ -296,10 +289,6 @@ html {
   body {
     @apply bg-background text-foreground;
   }
-  /* Une section `.dark` peint son fond (anthracite) + texte (blanc) à partir
-     des variables qu'elle redéfinit déjà — plus besoin de taper les valeurs.
-     En base layer : un `bg-[...]` explicite reste prioritaire, et une section
-     transparente (immersif) peut se désinscrire avec `bg-transparent`. */
   .dark {
     background-color: var(--background);
     color: var(--foreground);
@@ -323,10 +312,6 @@ select {
   cursor: pointer;
 }
 
-/* Sélection de texte. Base = clair (fond noir / texte blanc).
-   `.dark ::selection` cible le texte À L'INTÉRIEUR des sections `.dark`
-   et inverse (fond blanc / texte noir) — impossible via `dark:` sur <html>,
-   qui n'est jamais descendant d'un `.dark`. */
 ::selection {
   background: black;
   color: white;
@@ -357,10 +342,7 @@ select {
 }
 @media (min-width: 64rem) {
   .hero-slide {
-    object-position: var(
-      --op-lg,
-      var(--op-md, var(--op-sm, var(--op, center)))
-    );
+    object-position: var(--op-lg, var(--op-md, var(--op-sm, var(--op, center))));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -372,10 +354,6 @@ select {
   }
 }
 
-/* Letterbox cinématique : au montage, les bandes naissent des bords et se referment.
-   Keyframe (one-shot, non interruptible) → joue au montage sans JS ni @starting-style,
-   donc aucune règle plate générée par Lightning CSS qui épinglerait la bande.
-   translate seul = compositor pur. 800ms assumé — moment cinématique, hors plafond UI motion2. */
 @keyframes letterbox-in-top {
   from {
     transform: translateY(-100%);
@@ -393,8 +371,6 @@ select {
   }
 }
 
-/* Marquee de l'offre (hero) : la piste porte plusieurs copies, translateX(-50%)
-   ramene la 2e moitie a la place de la 1re -> boucle sans raccord. Compositor pur. */
 @keyframes offer-marquee {
   from {
     transform: translateX(0);
@@ -414,10 +390,6 @@ select {
   }
 }
 
-/* Reveal en stagger des premières photos joueurs : entrée à l'écran, one-shot.
-   Keyframe (pas transition) : déclenchée une fois, non interruptible (choix Gray).
-   Courbe + durée = tokens motion2 (--ease-out-quint = entrée de viewport, 300ms).
-   Le délai par photo est posé inline. translate + opacity seuls = compositor pur. */
 @keyframes player-reveal {
   from {
     opacity: 0;
@@ -437,12 +409,6 @@ select {
   }
 }
 
-/* Reveal du bloc de clôture ("générique") : chaque ligne monte et se révèle,
-   l'une après l'autre, à l'entrée à l'écran. Même mécanique que player-reveal
-   (keyframe one-shot, délai posé inline, déclenché par [data-shown] d'InView),
-   mais 800ms au lieu de 300 : registre cinématique, HORS périmètre motion2 —
-   le plafond de 300ms de motion2 ne couvre que l'UI, pas le décoratif.
-   translate + opacity seuls = compositor pur, aucun layout. */
 @keyframes credits-reveal {
   from {
     opacity: 0;

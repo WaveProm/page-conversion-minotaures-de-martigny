@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { submitRegistration } from "./actions";
 import { formatSwissPhone, normalizeSwissPhone } from "./telephone";
 
-// Config de presentation en tete (methode #3) — styles radio repris du POC.
 const CATEGORIES = [
   { value: "junior", label: "Junior (9-15 ans)" },
   { value: "adult", label: "Adulte" },
@@ -18,30 +17,18 @@ const radioClass =
 const radioLabelClass =
   "text-base text-[#5b5b5b] transition-colors duration-100 ease-[ease] peer-checked:text-blue-500";
 
-// Champs non controles (lus en FormData) + useActionState : zero state par champ,
-// le formulaire ne re-rend qu'au retour de l'action — jamais pendant la frappe.
 export const InscriptionForm = ({ onClose }) => {
   const [state, formAction, pending] = useActionState(submitRegistration, null);
   const router = useRouter();
 
-  // Barre visible pendant l'envoi ET le court palier a 100% avant la navigation.
   const loading = pending || Boolean(state?.ok);
 
-  // Succes : l'action renvoie { ok } au lieu de rediriger. On laisse la barre
-  // claquer a 100% (~200ms) + un court palier, PUIS on navigue. C'est le prix
-  // pour VOIR le 100% : la redirection passe cote client (socle 2, autorise
-  // car declenchee par un evenement client).
   useEffect(() => {
     if (!state?.ok) return;
     const id = window.setTimeout(() => router.push("/confirmation"), 400);
     return () => window.clearTimeout(id);
   }, [state?.ok, router]);
 
-  // Masque pendant la frappe, seulement caret en fin de champ (cas courant) :
-  // reecrire la valeur en pleine edition ferait sauter le caret. Le blur rattrape.
-  // Remplissage auto (inputType "insertReplacementText" sur WebKit) : on ne
-  // reecrit JAMAIS la valeur pendant l'insertion — c'est ce qui amputait le +41
-  // des contacts iOS. Le blur formatera la valeur inseree, intacte.
   const maskPhone = (event) => {
     if (event.nativeEvent.inputType === "insertReplacementText") return;
     const field = event.target;
@@ -49,9 +36,6 @@ export const InscriptionForm = ({ onClose }) => {
       field.value = formatSwissPhone(field.value);
   };
 
-  // Controle au blur uniquement : un champ vide reste neutre (pas d'etat d'erreur
-  // sur formulaire non rempli), seul un numero saisi et faux marque aria-invalid.
-  // Attribut DOM direct → la ligne d'erreur s'affiche en CSS (peer), sans re-render.
   const checkPhone = (event) => {
     const field = event.target;
     field.value = formatSwissPhone(field.value);
@@ -64,7 +48,7 @@ export const InscriptionForm = ({ onClose }) => {
       action={formAction}
       className="relative max-w-86 w-86 md:max-w-96 md:w-96 pt-12 pb-8 px-4 md:px-6 rounded-2xl flex flex-col gap-3 bg-[#F6F6F6] [&_input]:bg-transparent [&_input]:text-base [&_input]:caret-[#1b1b1b] [&_label]:text-base [&_input:not([type=radio])]:py-1.5 [&_input:not([type=radio])]:px-2.5 [&_input:not([type=radio])]:w-full"
     >
-      {/* Fermeture compacte : un carre avec une croix, pas de bouton pleine largeur */}
+      {}
       <button
         type="button"
         onClick={onClose}
@@ -109,8 +93,7 @@ export const InscriptionForm = ({ onClose }) => {
 
       <div className="bg-surface-1 rounded-xl py-2 px-2.5">
         <fieldset>
-          {/* Labels presents pour l'accessibilite, invisibles a l'ecran :
-                le placeholder sert de repere visuel (gain d'espace) */}
+          {}
           <label htmlFor="firstName" className="sr-only">
             Prénom
           </label>
@@ -163,7 +146,7 @@ export const InscriptionForm = ({ onClose }) => {
             onBlur={checkPhone}
             className="peer"
           />
-          {/* Hauteur reservee : l'erreur apparait sans deformer le layout */}
+          {}
           <p
             id="phone-error"
             className="min-h-5 pt-0.5 px-2.5 text-sm leading-tight text-red-600 invisible peer-aria-invalid:visible"
@@ -173,7 +156,7 @@ export const InscriptionForm = ({ onClose }) => {
         </fieldset>
       </div>
 
-      {/* Retour serveur (garde) — hauteur reservee aussi */}
+      {}
       <p
         aria-live="polite"
         className="min-h-5 px-2.5 text-sm leading-tight text-red-600"
@@ -187,9 +170,6 @@ export const InscriptionForm = ({ onClose }) => {
         className="group inline-flex w-full items-center justify-center gap-xs rounded-xl bg-green-400 px-3 py-2 lg:text-[14px] text-base text-white"
       >
         {loading ? (
-          // Barre : pendant l'envoi elle monte vite (ease-out) et plafonne a 90%
-          // (fin inconnue). Au succes (state.ok) elle CLAQUE a 100% avant que
-          // l'effet ne navigue. Fond discret, remplissage 100% opaque.
           <span className="flex h-lh w-full items-center justify-center">
             <span className="h-1 w-37.5 overflow-hidden rounded-full bg-white/20">
               <span

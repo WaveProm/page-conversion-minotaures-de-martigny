@@ -31,7 +31,6 @@ export const MARQUEE_LOGOS = [
     src: "/marquee/nzoneequipment.png",
     alt: "N-Zone Equipment",
     type: "soutien",
-    // Seul site sans version securisee : il bascule de lui-meme en http.
     url: "http://www.n-zone-equipment.com",
   },
   {
@@ -60,7 +59,6 @@ export const MARQUEE_LOGOS = [
   },
 ];
 
-// Sous-ensemble derive de la source unique : aucune donnee dupliquee.
 export const MARQUEE_SOUTIENS = MARQUEE_LOGOS.filter(
   (logo) => logo.type === "soutien",
 );

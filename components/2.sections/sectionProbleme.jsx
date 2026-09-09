@@ -12,10 +12,7 @@ export const SectionProbleme = () => {
               Est-ce que ça te parle ?
             </h2>
 
-            {/* Puces : `align-middle` centrait la pastille sur la hauteur des
-                minuscules, donc trop bas. `calc(0.5cap - 10px)` la centre sur
-                les capitales — 10px = la moitie de size-5, a recalculer si la
-                taille de l'icone change. */}
+            {}
             <p className="text-2xl text-[#222222] leading-normal tracking-tight">
               <ArrowRightCircleFill className="mr-2 inline size-5 align-[calc(0.5cap-10px)] text-[#ff0000]" />
               Tu veux faire partie d'une équipe soudée ?
@@ -48,7 +45,7 @@ export const SectionProbleme = () => {
               </span>
             </div>
 
-            {/* Legende en polaroide : rectangle rouge colle sous la photo. */}
+            {}
             <figcaption className="bg-[#ff0000] px-m py-s text-[18px] font-medium text-white">
               Un bon entraîneur change un match.
               <br />

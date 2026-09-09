@@ -2,8 +2,6 @@ import { CTAGroup } from "@/components/1.custom/CTA";
 import { googleMapsUrl } from "@/lib/maps";
 import ArrowUpRight from "../icon/arrow-up-right";
 
-// Adresse complete envoyee a Google Maps : le code postal et la ville levent
-// toute ambiguite, meme si l'affichage reste court.
 const MAPS_OCTODURE = "Stade d'Octodure, Rue du Levant 97, 1920 Martigny";
 const MAPS_ECCG =
   "École de Culture Générale, Rue des Bonnes-Luites 8, 1920 Martigny";

@@ -1,7 +1,6 @@
 import { CTAGroup } from "@/components/1.custom/CTA";
 import { InView } from "@/components/1.custom/inView";
 
-// Lignes du corps : revelees l'une apres l'autre, rythme de generique de fin.
 const BODY = [
   "La balle claque sur ta batte et toute ton équipe se lève.",
   "Tu joues pour gagner.",
@@ -9,15 +8,9 @@ const BODY = [
   "Le même jeu qui remplit les stades de New York à Tokyo, joué ici, sous les couleurs des Minotaures.",
 ];
 
-// Ecart entre deux revelations. L'index du bloc le multiplie : le rythme se
-// recale tout seul si une ligne est ajoutee ou retiree.
 const STEP_MS = 200;
 const delay = (index) => ({ animationDelay: `${index * STEP_MS}ms` });
 
-// Bloc de cloture cinematique : plein ecran, fond #000, contenu centre.
-// InView (IntersectionObserver, one-shot) pose data-shown a l'entree dans le
-// viewport et declenche le reveal en stagger. Le climax "Jusqu'où iras-tu ?"
-// arrive en avant-dernier, avant l'appel a l'action.
 export const SectionAppelFinal = () => {
   return (
     <section id="rejoindre" className="flex min-h-svh items-center bg-black">

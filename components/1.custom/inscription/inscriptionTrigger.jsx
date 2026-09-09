@@ -1,13 +1,10 @@
-"use client"; // ilot : le declencheur porte l'etat d'ouverture, la page reste serveur
+"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { CTA } from "@/components/1.custom/CTA";
 import { InscriptionForm } from "./inscriptionForm";
 
-// CTA primaire + pop-up d'inscription, deployable tel quel n'importe ou sur la page.
-// Mecanisme repris du POC de CTABar : overlay en portal, 2 phases sur mobile
-// (carte 300ms puis plein ecran), fermeture non interruptible (240ms = 0.8 x 300).
 export const InscriptionTrigger = ({ children, className, variant }) => {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -21,9 +18,6 @@ export const InscriptionTrigger = ({ children, className, variant }) => {
     }, 240);
   }, []);
 
-  // Echap + verrou de scroll STRICT : overflow:hidden ne tient pas sur iOS quand
-  // le clavier s'ouvre → on fige le body (position:fixed a la position courante)
-  // et on restaure la position au demontage.
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => {
@@ -54,8 +48,6 @@ export const InscriptionTrigger = ({ children, className, variant }) => {
     };
   }, [open, close]);
 
-  // Phase 2 (mobile) : a la fin de la phase 1 (300ms), passage plein ecran.
-  // Le gate max-md du CSS rend ce toggle sans effet sur desktop.
   useEffect(() => {
     if (!open) {
       setPhase2(false);
@@ -77,9 +69,6 @@ export const InscriptionTrigger = ({ children, className, variant }) => {
 
       {open &&
         createPortal(
-          /* Clic hors de la carte = fermer ; l'equivalent clavier est Echap (gere plus haut). */
-          // biome-ignore lint/a11y/noStaticElementInteractions: clic-dehors d'une modale, Echap couvre le clavier
-          // biome-ignore lint/a11y/useKeyWithClickEvents: idem, Echap est l'equivalent clavier
           <div
             data-state={closing ? "closed" : "open"}
             className="fixed inset-0 z-(--z-modal) grid place-items-center overscroll-contain bg-stone-800/90 opacity-100 transition-opacity duration-300 ease-[ease] starting:opacity-0 data-[state=closed]:opacity-0 data-[state=closed]:duration-240 motion-reduce:transition-none"
@@ -87,8 +76,7 @@ export const InscriptionTrigger = ({ children, className, variant }) => {
               if (event.target === event.currentTarget) close();
             }}
           >
-            {/* Morph carte → plein ecran (mobile) : width/height animes, jamais scale
-                (motion2, exception conteneur a contenu) ; le parent centre en continu. */}
+            {}
             <div
               role="dialog"
               aria-modal="true"

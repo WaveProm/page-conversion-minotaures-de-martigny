@@ -12,9 +12,6 @@ const AVATAR_COLORS = [
 const pickColor = (name) =>
   AVATAR_COLORS[name.charCodeAt(0) % AVATAR_COLORS.length];
 
-// Forme commune des pastilles (avatar initiale + pastille "+N") : taille, rond et
-// ombre en une seule source — les deux doivent rester identiques. Le reste (fond,
-// couleur de texte) vit chez l'appelant.
 const AVATAR_SHELL =
   "flex size-10 shrink-0 items-center justify-center rounded-full text-[1.1rem] font-medium shadow-blue-950/50 shadow-sm";
 

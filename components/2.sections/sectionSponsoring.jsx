@@ -1,11 +1,5 @@
 import { MARQUEE_SOUTIENS } from "@/config/marquee";
 
-// Ordre d'affichage voulu, rangee par rangee en desktop (3 colonnes) :
-//   martigny | nzone  | boucherie
-//   biar     | sunset | maret
-//   lawrence |        |
-// Decision de presentation locale : la config reste la source des donnees.
-// Un nouveau sponsor dans la config doit aussi etre ajoute ici pour apparaitre.
 const GRID_ORDER = [
   "/marquee/martigny-ville.svg",
   "/marquee/nzoneequipment.png",
@@ -39,23 +33,14 @@ export const SectionSponsoring = () => {
             Chacune de nos victoires est aussi la leur.
           </p>
         </div>
-        {/* Grille statique : 1 colonne mobile, 3x2 desktop. MEME maille que
-            l'en-tete (grid-cols-3 + gutter-wide) : colonne 1 a la marge gauche
-            comme le titre, colonne 2 alignee sur le copy, colonne 3 suit. Logos
-            alignes a gauche de leur cellule, bornes en hauteur ET en largeur
-            (formats heterogenes), centres verticalement dans leur rangee. */}
+        {}
         <div className="my-34 grid w-full grid-cols-1 gap-gutter lg:grid-cols-3 lg:gap-x-gutter-wide">
           {SPONSORS.map((logo) => (
             <div
               key={logo.src}
               className="flex h-28 items-center justify-start lg:h-36"
             >
-              {/* `w-full max-w-[75%]` donne au lien une largeur DEFINIE, egale
-                  a la bride que portait l'image. Indispensable : boucherie et
-                  biar sont des SVG sans dimensions propres, ils se dimensionnent
-                  sur la largeur disponible. Un lien qui s'ajuste a son contenu
-                  les faisait retomber a zero. Le bandeau defilant, lui, n'est
-                  pas cliquable : viser un logo qui bouge est penible. */}
+              {}
               <a
                 href={logo.url}
                 target="_blank"

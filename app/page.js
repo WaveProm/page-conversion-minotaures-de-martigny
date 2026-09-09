@@ -43,10 +43,6 @@ export const metadata = {
   },
 };
 
-// Données structurées (schema.org) — multi-type [SportsClub, SportsOrganization] :
-// SportsClub (LocalBusiness) porte adresse/géo/priceRange ; "sport" n'existe QUE sur SportsOrganization.
-// NAP repris tel quel du site (footer + config/adresses.js). Coordonnées géo :
-// Stade d'Octodure, Rue du Levant 97, géocodage réel recoupé (Google + OSM).
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["SportsClub", "SportsOrganization"],
@@ -110,7 +106,6 @@ const Page = () => {
     <>
       <script
         type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD échappé (<)
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}

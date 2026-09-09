@@ -1,17 +1,9 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-// Diaporama plein cadre du hero. Server Component pur (zéro JS envoyé).
-// Fond croisé 100 % CSS. Chaque visuel passe par next/image (fill) : Next fabrique
-// l'AVIF/WebP + les tailles responsive à partir du JPG source. Tous preload (hero =
-// premier écran) ; la slide 1 est l'élément LCP et garde la priorité haute.
-
 const CYCLE = 10;
 const FADE = 0.5;
 
-// Un visuel = une donnée. `position` = cadrage responsive du sujet (object-position)
-// par palier : { base, sm, md, lg }. base = mobile ; un palier omis hérite du précédent.
-// L'ORDRE porte le reste : 1er = LCP, décalage du fondu = index.
 const SLIDES = [
   {
     src: "/hero/minotaures-player-4.jpg",
@@ -30,17 +22,12 @@ const SLIDES = [
   },
 ];
 
-// Cadrage responsive → variables CSS lues par .hero-slide (globals.css). On n'émet que
-// les paliers définis ; la cascade de fallback côté CSS (mobile-first) gère les manquants.
 const OP_VAR = { base: "--op", sm: "--op-sm", md: "--op-md", lg: "--op-lg" };
 const positionVars = (position) =>
   Object.fromEntries(
     Object.entries(position).map(([bp, value]) => [OP_VAR[bp], value]),
   );
 
-// Les points-clés du fondu dépendent du NOMBRE de slides (fenêtre visible = 1/N du
-// cycle). On génère le @keyframes depuis la config : impossible de désynchroniser le
-// timing en changeant SLIDES.
 const fadeKeyframes = (count, cycle, fade) => {
   const slot = cycle / count;
   const at = (t) => +((t / cycle) * 100).toFixed(3);

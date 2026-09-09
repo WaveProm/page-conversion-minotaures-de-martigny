@@ -2,17 +2,6 @@ import Image from "next/image";
 import { CTAGroup } from "@/components/1.custom/CTA";
 import { GrainGradientVeil } from "@/lib/shaders/grainGradientVeil";
 
-// Mobile : titre + copy au-dessus, visuel bord a bord en dessous (ordre du DOM).
-// A partir de lg : visuel en fond plein ecran, contenu en overlay en bas a gauche,
-// texte libre sur toute la largeur.
-//
-// TROIS COUCHES distinctes, de bas en haut : image (z-0), voile (z-1), contenu
-// (z-10). Le voile est EPINGLE au haut de l'ECRAN pendant que le reste defile
-// (patron de sectionCommunity) : sa trame de 2px scintille si elle defile. La
-// section ne faisant qu'un ecran, sa couche deborde d'un ecran en haut et en bas
-// pour donner de la course au sticky ; la section rogne avec overflow-clip (clip,
-// jamais hidden : hidden casserait l'epinglage). Le sticky ne porte AUCUN fond
-// (Safari echantillonne les fonds des elements epingles pour teinter sa toolbar).
 export const SectionAutorite = () => {
   return (
     <section
@@ -23,8 +12,7 @@ export const SectionAutorite = () => {
         <div className="flex flex-col">
           <h2 className="font-semibold text-[48px] tracking-tighter leading-none text-white mb-8">
             Plus qu'un club,
-            {/* Coupe apres la virgule, mobile seulement : display:none sur un
-                <br> supprime le saut de ligne a partir de lg. */}
+            {}
             <br className="lg:hidden" /> une{" "}
             <span className="text-[#ff0000]">famille</span>
           </h2>
@@ -32,10 +20,7 @@ export const SectionAutorite = () => {
             Un club où le banc de touche n'existe pas.
           </p>
 
-          {/* Palmares — les lettrages sont des images de texte : l'alt porte le
-              sens. Lettrages tres allonges (~12:1), donc brides en largeur pour
-              ne pas deborder sur mobile ; le 15 se dimensionne en hauteur pour
-              s'aligner avec le "+" et le "ans" qui l'encadrent. */}
+          {}
           <div className="flex flex-col gap-4 my-6">
             <img
               src="/champions2023.svg"

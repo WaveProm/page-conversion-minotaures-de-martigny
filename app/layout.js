@@ -3,14 +3,11 @@ import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
-// Polices :
-// - Apple ? system-ui / -apple-system : fallback Geist `preload: false`
-
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist",
   display: "swap",
-  preload: false, // On Hero
+  preload: false,
 });
 
 const basementGrotesque = localFont({
@@ -18,13 +15,10 @@ const basementGrotesque = localFont({
   variable: "--font-basement",
   weight: "900",
   display: "swap",
-  preload: true, // On Hero
+  preload: true,
 });
 
 export const metadata = {
-  // Domaine definitif. minotaures.ch redirige (308) vers www : la base porte le
-  // www, sinon chaque URL canonique declencherait une redirection.
-  // Tout le reste des URLs reste relatif à cette base.
   metadataBase: new URL("https://www.minotaures.ch"),
   title: {
     default: "La référence du Baseball en Valais · Les Minotaures de Martigny",

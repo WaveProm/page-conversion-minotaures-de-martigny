@@ -15,10 +15,6 @@ export const CTAWrap = ({ children, className }) => {
   );
 };
 
-// Chevron des CTA. Trace inline plutot que charge en <img> : il herite ainsi de
-// la couleur du texte, donc blanc sur le bouton rouge et #111 sur le bouton
-// blanc, sans second fichier ni filtre d'inversion. Les trois opacites font
-// partie du dessin d'origine.
 export const CTAIcon = ({ className }) => {
   return (
     <svg
@@ -39,7 +35,6 @@ export const CTAIcon = ({ className }) => {
   );
 };
 
-// Always tailwind-merge on this component (override)
 export const ctaVariants = cva(
   "group max-h-fit max-w-fit w-fit inline-flex gap-xs items-center text-sm px-m py-1.5 rounded-lg [transition:background-color_var(--duration-100)_ease,translate_var(--duration-100)_var(--ease-out-quad),scale_var(--duration-100)_var(--ease-out-quad)] active:translate-y-px active:scale-(--scale-press)",
   {
@@ -77,17 +72,11 @@ export const CTA = ({
   );
 };
 
-// Teinte des bordures et du texte secondaire selon le fond de la section.
-// Seule variable entre les deux variantes : le reste est identique.
 const ctaGroupStyles = {
   light: { border: "border-white/20" },
   dark: { border: "border-white/20" },
 };
 
-// Groupe CTA complet, pret a poser sous un bloc de copy : carte transparente qui
-// empile un CTA primaire (ouvre le pop-up d'inscription) et un secondaire (numero).
-// `variant` "light" (fond clair) ou "dark" (fond sombre) ; `className` porte le
-// placement (marge). Empiles pleine largeur sur mobile, cote a cote a partir de md.
 export const CTAGroup = ({ variant = "light", className }) => {
   const styles = ctaGroupStyles[variant];
   const buttonBase =

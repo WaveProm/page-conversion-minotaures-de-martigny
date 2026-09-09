@@ -1,4 +1,3 @@
-/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
   allowedDevOrigins: ["172.20.10.2", "192.168.0.64"],

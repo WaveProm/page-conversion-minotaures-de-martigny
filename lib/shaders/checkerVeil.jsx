@@ -1,6 +1,3 @@
-// CheckerVeil — 3ᵉ type de voile : un DAMIER de carrés pleins alternés
-// transparent / opaque (au lieu de la grille de lignes du GrainVeil).
-
 export const CheckerVeil = ({
   square = 2,
   color = "0, 0, 0",

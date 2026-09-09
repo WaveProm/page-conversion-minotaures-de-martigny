@@ -1,4 +1,3 @@
-/* Animation seule : elle vit avec le composant. Le reste est en className. */
 @keyframes marquee {
   to {
     transform: translateX(-50%);

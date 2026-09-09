@@ -1,37 +1,5 @@
 import { cn } from "@/lib/utils";
 
-// Signature d'agence, posee sous le footer.
-//
-// Ce composant prend toujours la couleur de fond du footer de la page sur
-// laquelle il se trouve : il ne porte aucun fond a lui. La couleur du texte et
-// du logo est soit noire soit blanche — une seule teinte pour les deux, portee
-// par `currentColor`, donc reglee d'une seule classe chez l'appelant :
-//
-//   <AgencyCredit className="text-white" />   sous un footer sombre
-//   <AgencyCredit className="text-black" />   sous un footer clair
-//
-// Embarquable tel quel : le trace du logo vit ici, il n'y a aucun fichier a
-// copier a cote. `flex-wrap` : sur un ecran tres etroit le logo passe a la
-// ligne plutot que de deborder.
-//
-// Le corps est ecrit `text-[length:var(--text-cap)]` et non `text-cap` : la
-// fusion de classes prend `text-cap` pour une couleur, la met en conflit avec
-// le `text-white` de l'appelant et la supprime. L'indication `length:` leve
-// l'ambiguite. L'interligne accompagne le corps, la forme longue ne l'apporte
-// pas toute seule.
-//
-// CALAGE DU LOGO SUR LE TEXTE — trois reglages qui travaillent ensemble :
-//   viewBox   recadree sur la bande des capitales du lettrage (haut du W a la
-//             ligne d'ecriture), mesuree dans le trace : y 38.11 -> 97.68. La
-//             boite du svg epouse donc exactement la hauteur des lettres.
-//   h-[1cap]  `cap` = hauteur d'une capitale de la police REELLEMENT rendue.
-//             Le lettrage suit le corps du texte a tout moment, y compris quand
-//             `--text-cap` change avec la largeur d'ecran, et meme si la police
-//             de secours s'affiche. Un calage en `em` casserait dans ces cas.
-//   items-baseline  pose le bas de la boite — donc la ligne d'ecriture du
-//             lettrage — sur celle du texte.
-// La marque, plus haute que les lettres, depasse au-dessus de la boite :
-// `overflow-visible` l'empeche d'etre rognee.
 export const AgencyCredit = ({ className }) => {
   return (
     <p

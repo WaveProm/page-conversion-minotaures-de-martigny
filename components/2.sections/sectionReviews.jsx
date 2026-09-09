@@ -1,6 +1,6 @@
 import {
-  WidgetGoogleReview,
   AvatarGroup,
+  WidgetGoogleReview,
 } from "@/components/1.custom/widget-google/widget.googleReview";
 import Stars from "@/components/1.custom/widget-google/widget.stars";
 

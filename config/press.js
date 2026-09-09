@@ -9,7 +9,6 @@ export const PRESS = [
         url: "https://www.rts.ch/sport/video/sport-dimanche/14111880-que-vaut-le-baseball-suisse.html",
       },
       {
-        // Couleurs locales.
         title:
           "La Suisse romande compte six clubs de baseball : découverte à Martigny, en Valais",
         date: "29.08.2025",

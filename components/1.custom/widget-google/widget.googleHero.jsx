@@ -1,6 +1,6 @@
+import { cn } from "@/lib/utils";
 import FrostedCard from "../frostedCard";
 import Stars from "./widget.stars";
-import { cn } from "@/lib/utils";
 
 const WidgetGoogleHero = ({ note = "5", className }) => {
   return (

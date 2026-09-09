@@ -1,10 +1,10 @@
 export const GrainGradientVeil = ({
-  strength = 0.5, // opacité de fond entre les points (comme GrainVeil)
-  grain = 2, // finesse de la trame, en px
-  color = "0, 0, 0", // couleur, en RGB
-  from = "bottom", // bord dense : "bottom" | "top" | "left" | "right"
-  start = 50, // % (depuis `from`) où l'opacité commence à descendre
-  end = 100, // % où les grains atteignent 0
+  strength = 0.5,
+  grain = 2,
+  color = "0, 0, 0",
+  from = "bottom",
+  start = 50,
+  end = 100,
   className = "",
   style,
 }) => {
@@ -15,7 +15,6 @@ export const GrainGradientVeil = ({
     right: "to left",
   }[from];
 
-  // Rampe d'alpha des grains : pleine jusqu'à start %, 0 à end %.
   const alphaRamp = `linear-gradient(${dir}, #000 ${start}%, transparent ${end}%)`;
 
   return (

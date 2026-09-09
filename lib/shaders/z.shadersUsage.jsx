@@ -5,8 +5,6 @@ const GrainScrim = () => (
     grain={2}
     style={{
       opacity: "min(1, calc(var(--p) * 2))",
-      // Couche GPU dédiée : la trame est rasterisée une fois puis seulement
-      // fondue par le compositeur → plus de redessin par image = plus de flash.
       transform: "translateZ(0)",
       willChange: "opacity",
     }}

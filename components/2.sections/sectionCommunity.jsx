@@ -14,7 +14,7 @@ const GrainScrim = () => (
     style={{
       opacity: "min(1, calc(var(--p) * 2))",
 
-      transform: "translateZ(0)", // Couche GPU dédiée, ne pas supprimer
+      transform: "translateZ(0)",
       willChange: "opacity",
     }}
   />
@@ -31,10 +31,7 @@ const Label = ({ children }) => {
 export const SectionCommunity = () => {
   return (
     <ImmersiveScroll className="relative bg-transparent">
-      {/* lvh + inset bas, jamais svh : une boite svh laisse une bande sous la
-          toolbar iOS 26 des qu'elle se retracte (meme correctif que le hero).
-          PinAtEnd garde son propre calcul en svh : c'est le declencheur du gel
-          (bord bas visible), pas la couverture de peinture — ne pas unifier. */}
+      {}
       <div
         className="sticky top-0 z-0 overflow-hidden"
         style={{
@@ -55,10 +52,7 @@ export const SectionCommunity = () => {
         <GrainScrim />
       </div>
 
-      {/* Rythme vertical : la gouttiere pose 3rem entre chaque bloc. Les deux
-          ecarts qui s'en ecartent ajoutent leur delta en padding — 1rem sous la
-          presse (soit 4rem entre les deux parties), 7rem sous les cartes pour
-          fermer la section. */}
+      {}
       <PinAtEnd className="dark bg-transparent z-10 flex flex-col justify-center min-h-svh max-w-content mx-auto gap-[3rem] px-page">
         <h2
           id="le-club-en-valais"
@@ -161,10 +155,7 @@ export const SectionCommunity = () => {
         </div>
       </PinAtEnd>
 
-      {/* La VRAIE section suivante joue le couvercle : opaque (z-20), elle remonte
-          par-dessus la scène figée et la recouvre. Rien ne translate tant que
-          c'est visible → zéro repaint, zéro flash. Hors du `dark` du contenu,
-          donc elle garde son thème clair. */}
+      {}
       <div className="relative z-20">
         <SectionClub />
       </div>
